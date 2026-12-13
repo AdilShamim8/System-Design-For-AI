@@ -35,7 +35,7 @@ Read the precision numbers slowly. They look tiny; they are *normal*. Held-out l
 
 - **Runtime:** Python 3.10+ · laptop CPU, no GPU
 - **Pinned deps:** `labs/requirements.txt` (numpy, pandas, scikit-learn at the pinned versions)
-- **Dataset:** MovieLens ml-latest-small (100K ratings) via the [dataset card](../DATA.md) — swap in ml-25m for the large variant
+- **Dataset:** MovieLens ml-latest-small (100K ratings) via the [dataset card](./DATA.md) — swap in ml-25m for the large variant
 - **Seeds:** none needed (the dataset is fixed); random splits should still set `random_state` for comparability
 - **Run:** follow the README parts in order; expected wall time 10–20 min
 - **Expected shape (not exact numbers):** top-decile items take ~50% of ratings; item-item CF beats popularity on hit-rate for users with ≥10 ratings; coverage narrows under pure popularity — the *shape* is the lesson, your exact values will wobble by a few points
