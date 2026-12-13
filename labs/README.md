@@ -79,6 +79,21 @@ Labs assume the [setup](./setup/) is done (Python 3.10+, one venv for everything
 | [cap2 — Multi-Tenant RAG Platform](./capstones/cap2/) | The platform version: isolation, quotas, billing |
 | [cap3 — Coding Agent](./capstones/cap3/) | A small agent that runs code safely |
 
+## Runnable flagship modules (tested, no APIs needed)
+
+The Markdown labs are the *reasoning*; [`labs/code/`](./code/) is the same flagship systems as **executable, tested Python** — item-item CF, hybrid search + RRF, the RAG eval harness with a "confident liar" injection, the agent loop with budgets and gates, and the serving + load-test pipeline with admission control. All seeded, all offline, all finish in seconds:
+
+```bash
+python -m labs.code.recommender.run    # hit@10: CF vs popularity vs exploration quota
+python -m labs.code.hybrid_search.run  # NDCG@10: BM25 vs mock-vector vs RRF fusion
+python -m labs.code.rag_eval.run        # faithfulness: grounded vs liar generators
+python -m labs.code.agent.run           # budgets, gates, +1-step recovery
+python -m labs.code.server.run          # p50/p95/p99 under 1x/2x/4x concurrency
+python -m pytest tests/ -q              # the whole suite (15 tests)
+```
+
+Every run writes a `[measured]` artifact to `docs/audit/artifacts/` with the commit SHA — the course's numbers-with-provenance rule, applied to its own code.
+
 ## Difficulty and prerequisites
 
 Labs are ordered within each track and get harder; each `README.md` names its prerequisite chapters at the top. If a lab feels impossible, the prerequisite list is telling you what to re-read. Expect to be confused for the first 20 minutes of any lab — that's normal and it passes.
