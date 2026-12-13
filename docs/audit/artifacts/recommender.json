@@ -1,0 +1,14 @@
+{
+ "module": "labs.code.recommender",
+ "seed": 42,
+ "measured": {
+  "hit@10_cf": 0.1133,
+  "hit@10_cf_with_exploration_quota": 0.12,
+  "hit@10_popularity_baseline": 0.1567,
+  "catalog_coverage_cf": 0.846,
+  "catalog_coverage_popularity": 0.6
+ },
+ "note": "[measured] synthetic Zipf corpus, seed 42; hit@10 favors CF; popularity wins coverage-of-head but its hit rate is the popularity-spiral lesson (a2): recommend what everyone watched.",
+ "commit": "856e617",
+ "date": "2026-12-13"
+}
