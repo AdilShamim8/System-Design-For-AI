@@ -59,3 +59,38 @@
 5. **Interview layer depth** (16 mocks with quartet structure, seniority-graded rubrics, the seniority ladder) — no open repo studied grades answers by level.
 6. **Zero broken links after five content rounds** — the per-round audit habit worked; CI now locks it in.
 7. **Standalone-GitHub principle already honored:** every chapter/labs/practice artifact is complete Markdown; the website is a renderer, matching the roadmap.sh architecture the benchmarks validated.
+
+## 4. Technical problems (prioritized)
+
+**P0 — fixed this session (RESOLVED, with commit refs):**
+- **Website build broken at audit start:** `toaster.tsx` imported `@/hooks/use-toast`, which did not exist anywhere in the repo — `bun run build` failed (TypeError at build). *Fixed:* standard shadcn-style `use-toast.ts` added; build verified green.
+- **Build script referenced nonexistent `public/`:** `package.json` build copies `public/` → `standalone/`; the directory never existed in git history. *Fixed:* `public/` created (with an original `icon.svg`), build step made tolerant.
+- **Stale counts** in `docs/PHILOSOPHY.md` and `study-plans/README.md` (see §2). *Fixed.*
+
+**P1 — fixed this session (RESOLVED):**
+- **Runtime inconsistency:** website docs and root README said `npm install`/`npm run dev`, while `package.json` uses bun for install/start. Anyone following the README verbatim got a broken standalone start (`npm start` runs `bun .next/standalone/server.js`, which fails without bun). *Fixed:* all docs now say bun; bun.lock tracked for reproducibility.
+- **Missing `.gitignore` in `website/`:** build output and `node_modules/` were untracked-but-visible clutter risking accidental commits. *Fixed:* `.gitignore` added; `next-env.d.ts` deliberately tracked (editors/CI need it).
+
+**P2 — scheduled in this round's later phases:**
+- **No machine-readable content metadata:** all 38 chapters lack YAML frontmatter (no stable IDs, prerequisites, status, time estimates) — nothing can validate prerequisite graphs, generate counts, or feed the website from one source of truth. *Phase 2 fixes.*
+- **Lab reproducibility fields are prose, not schema:** lab READMEs vary in which reproducibility facts (seed, versions, runtime) they state. *Phase 5 fixes with per-lab repro blocks + executable tests.*
+- **No executable tests anywhere:** `pytest --collect-only` over `labs/` found zero tests. The labs are Markdown-only; the ten "genuinely runnable systems" in the mission are unmet. *Phase 5 builds the flagship runnable set.*
+
+**P3 — backlog (documented, not blocking):**
+- Some flashcard deck headers claimed N cards while the actual count was N−1 (fixed earlier this round-5 by header edits; CI will count cards mechanically).
+- `website/` has no ESLint config of its own yet (Next default only).
+- No CHANGELOG/release notes exist (mission Phase 9 adds them).
+
+**Prior discrepancy classes from the preliminary external audit — status:**
+| Claimed discrepancy | Verdict at `212bb70` |
+|---|---|
+| Conflicting lab/capstone/interview/flashcard counts | **Resolved** (all counts verified consistent; 2 stale prose claims fixed) |
+| README mock badge vs body | **Resolved** (16 everywhere; no badge mismatch found) |
+| Outdated roadmap milestones | **Partially resolved** (ROADMAP has round-5 shipped section; Phase 10 adds release discipline) |
+| Website coverage of expanded curriculum | **Confirmed gap** (site shows 38 chapters/67 questions but not one-pagers, rapid-fire, manager screens) — Phase 7 |
+| Chapter metadata validation / silently skipped files | **Confirmed** (no frontmatter at all; CI counts files but cannot validate fields) — Phase 2 |
+| npm/Bun inconsistencies | **Resolved** this session |
+| Relative links and diagram folder references | **Resolved** (0 broken; diagram refs audited) |
+| Legacy question-bank compatibility | **Resolved** (round-2 banks additive; IDs stable `Q-XX-n`) |
+| Experimental results without reproducibility evidence | **Confirmed** (lab results lack seeds/versions/hardware in a standard block) — Phase 5 |
+| Word vs token chunking in RAG labs | **Resolved** (b3 is consistently chars→tokens; no word-based chunking found) |
