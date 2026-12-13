@@ -1,6 +1,8 @@
 # Website — System Design for AI
 
-The Next.js website that renders the curriculum with an interactive system visualizer.
+**Live at [adilshamim8.github.io/System-Design-For-AI](https://adilshamim8.github.io/System-Design-For-AI/)** — deployed from this directory via GitHub Pages (workflow: `.github/workflows/deploy-pages.yml`).
+
+The Next.js website that renders the curriculum with an interactive roadmap, searchable content, progress tracking, and an engineering playground. Static export: no server, no API routes — all content ships as build-time JSON generated from the repo's Markdown by `scripts/generate-content.mjs`.
 
 ## Quick start
 
