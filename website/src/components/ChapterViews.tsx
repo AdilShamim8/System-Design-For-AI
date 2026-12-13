@@ -6,7 +6,7 @@ import { loadContent } from "@/lib/content";
 import { useProgress } from "@/lib/progress";
 import { MarkdownDoc } from "@/components/MarkdownDoc";
 
-type Chapter = {
+export type Chapter = {
   chapter_id: string; title: string; topic: string; track: string; trackLabel: string;
   est_read_minutes: number; prerequisites: string[]; teaching_goal: string; status: string;
   slug: string; file: string; github: string;
