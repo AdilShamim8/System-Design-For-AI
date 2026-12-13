@@ -129,3 +129,45 @@
 2. **A documented content-ingestion pipeline** — turning messy source material into site content is a repeatable, teachable process.
 
 **What it does badly:** the README is for maintainers, not learners — no front door. Counter-principle: **a course repo's README is the front door; maintainer docs live elsewhere.**
+
+---
+
+## 11. Synthesis — what System Design for AI adopts, and what it refuses
+
+**Adopted principles (each mapped to concrete work in this repository):**
+
+| # | Principle (source) | How we adapt it (original work) |
+|---|---|---|
+| A1 | Per-topic files, repo as source of truth, site as renderer (roadmap.sh, free-programming-books) | Already our architecture (canonical Markdown, Next.js reads it). The audit enforces it: no content lives only on the website. |
+| A2 | Intent-based navigation (ai-system-design-guide) | A "Start here by goal" table at the top of the README and in `00-start-here` — routing by job-to-be-done, not only by chapter order. |
+| A3 | Workload estimates in every row (ossu) | Chapter/lab metadata carries time estimates; the coverage matrix and curriculum index show them. |
+| A4 | Enforced per-item contract (ai-agents-for-beginners' "each lesson includes…") | The lab contract (README/DATA/SOLUTION + reproducibility fields) becomes a validated schema, not a convention. |
+| A5 | Exercises + answers as first-class (primer, chip's repo) | Already ours (labs + banks); extended by making solutions carry self-checks and provenance. |
+| A6 | Complete ops scaffolding incl. AGENTS.md (microsoft) | We add SECURITY.md, CHANGELOG.md, issue forms, PR template, and an AGENTS.md this round. |
+| A7 | Front door is for learners; maintainer docs elsewhere (counter-example driven) | Root README restructured learner-first; audit/build docs live in `docs/`. |
+| A8 | Boring, reproducible tooling; no build artifacts in tree (chip counter-example) | Pip + venv + pinned `requirements.txt`; standalone Next.js build; no committed build output. |
+| A9 | Honest expectations (mlops-zoomcamp) | Prerequisites stated per path; unverified numbers labeled as such; the audit documents what we could not verify. |
+| A10 | Freshness as a visible feature (ai-system-design-guide) | Provenance dates on measurements; a change log; release notes. |
+
+**Refused (explicit counter-principles):** single-file monoliths (primer, build-your-own-x); README-as-ad for an external site (roadmap.sh); client-side-rendered diagrams that show "Loading" on GitHub (ai-system-design-guide); translations in-repo (microsoft); vendor-locked prerequisites (microsoft); committed build artifacts (chip); promotion above content (ai-system-design-guide); link-rot to external MOOCs for the core path (ossu).
+
+**Stars are not validation.** Three of the ten (primer, chip, full-stack) show that reach can persist for years *after* maintenance stops — reach measures past usefulness, not current quality. Our decisions below cite the principle, not the star count.
+
+---
+
+## 12. Verification log
+
+| Repository | Fetched | Source |
+|---|---|---|
+| donnemartin/system-design-primer | 2026-12-13 | github.com repo page + /commits |
+| codecrafters-io/build-your-own-x | 2026-12-13 | github.com repo page + /commits |
+| kamranahmedse/developer-roadmap | 2026-12-13 | github.com repo page + /commits |
+| EbookFoundation/free-programming-books | 2026-12-13 | github.com repo page + /commits |
+| ossu/computer-science | 2026-12-13 | github.com repo page + /commits |
+| chiphuyen/machine-learning-systems-design | 2026-12-13 | github.com repo page + /commits |
+| DataTalksClub/mlops-zoomcamp | 2026-12-13 | github.com repo page + /commits |
+| microsoft/ai-agents-for-beginners | 2026-12-13 | github.com repo page + /commits |
+| ombharatiya/ai-system-design-guide | 2026-12-13 | github.com repo page + /commits |
+| the-full-stack/the-full-stack-website | 2026-12-13 | github.com repo page + /commits |
+
+Star counts are GitHub-displayed values at fetch time and drift; the durable facts are the structural findings and the recency dates. No content, code, diagrams, or branding from any of these repositories was copied — only principles, each adapted with original work and original writing.
