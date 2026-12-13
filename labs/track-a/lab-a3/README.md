@@ -119,6 +119,16 @@ Fraud isn't weather; it *responds* to your model. Two adversarial realities, one
 - **Cost-sensitive training:** `class_weight` in the model vs. threshold tuning after — implement both, compare cost curves. Two philosophies, same goal.
 - **Anomaly detection baseline:** IsolationForest trained *only on legit* transactions. When would an unsupervised approach beat supervised, and what does it cost you in calibration?
 
+### Extension D — From batch scorer to streaming fraud system (design, 30 min)
+
+The lab scores a static file; production fraud scores a *stream* inside a ~50–100ms budget that includes feature fetch. Sketch (on paper — this is a design extension, not code) the three additions the batch version hides:
+
+1. **Streaming features.** `velocity_*` counts (transactions per card per hour) are windows over an event stream, not columns in a file. Each card's counters live in a hot store (Redis-class) updated on every event; the scorer reads them at decision time. The design question: *what happens when the update and the read race?* (You may score a transaction against a window that doesn't include the previous transaction yet — a small, acceptable staleness you should name, not a bug you discover.)
+2. **The decision path's budget math.** Feature fetch ~10ms, model score ~5–15ms (your Part-2 GBT is this fast), rules/velocity checks ~5ms — the budget is feature *availability*, not model compute. Name the degradation: if the feature store times out, score with the model's fallback features and flag for review rather than approve-by-default (a fraud system that fails open is a gift to attackers).
+3. **Labels arrive days late.** Chargebacks mature for weeks; your PR curve is always measured against *last month's* truth. Connect this to Lab a6's point-in-time discipline: the training join must use labels as they were *known then*, and the monitoring layer (a7) must track drift on the feature side, not just the label side.
+
+This extension is the bridge to [Mock 3](../../interview-prep/mock-interviews/mock-3-design-a-realtime-fraud-system.md)'s full walkthrough — the mock assumes you can already name these three additions.
+
 ## What you can now claim in an interview
 
 "I pick thresholds from a cost matrix, not from F1; I evaluate fraud with PR curves and time-based splits; and I can explain label maturity, adversarial drift, and why my offline metrics overstate production performance — with a cost curve I computed myself."
