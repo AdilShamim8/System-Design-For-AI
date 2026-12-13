@@ -49,3 +49,13 @@
 | Website stats bar (`page.tsx`) | 38 chapters · 6 tracks · 67 questions | ✅ all accurate |
 
 **Count-claim false positives, documented for honesty:** the first harness pass flagged 7 "stale counts" of which 5 were correct claims caught by a too-loose regex (per-bank headers saying "9 scenario questions" for banks with 9 questions, and the README's "42" for the round-1 total). Two were real and are fixed: `docs/PHILOSOPHY.md` (8 mocks → 16; added coding count), `interview-prep/study-plans/README.md` (8 → 12 coding problems). The harness regex will be tightened in Phase 8 CI to count `## Q-` per file instead of trusting prose.
+
+## 3. Strengths to preserve (explicitly)
+
+1. **The five-stage method (READ → DO → BREAK → PERFORM → REVIEW)** is applied with unusual consistency — every chapter links labs, every lab links banks, every bank answer cites its chapter. No benchmark repo studied has bidirectional chapter↔practice links at this density.
+2. **Numbers with provenance.** Labs carry measured results; field notes separate measured/observed from heuristics; the citation discipline (`docs/CITATIONS.md`, REFERENCES.md) is stronger than any of the ten benchmarks except full-stack-deep-learning.
+3. **The lab anatomy (README/DATA/SOLUTION)** is a genuinely good contract — the gap is enforcement (frontmatter/schema), not design.
+4. **Original diagrams** (ASCII in chapters; Mermaid on the website) — no plagiarism exposure found; benchmark research confirmed the originals are ours.
+5. **Interview layer depth** (16 mocks with quartet structure, seniority-graded rubrics, the seniority ladder) — no open repo studied grades answers by level.
+6. **Zero broken links after five content rounds** — the per-round audit habit worked; CI now locks it in.
+7. **Standalone-GitHub principle already honored:** every chapter/labs/practice artifact is complete Markdown; the website is a renderer, matching the roadmap.sh architecture the benchmarks validated.
