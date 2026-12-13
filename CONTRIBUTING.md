@@ -73,3 +73,20 @@ Question banks round 2 and the coding problems are the highest-value contributio
 ## Round-5 contribution surfaces
 
 The depth pass opened three new contribution lanes: (1) **one-pagers** — a new classic system page must follow the six-block skeleton (three sentences, spine, numbers, failure modes, arms-you-for, AI twist) and cite its sources the way the existing ten do; (2) **rapid-fire kernels** — new questions need the one-sentence kernel and a home deck; (3) **mocks 17+** — the quartet skeleton is mandatory, and the rubric must grade junior/mid/senior/staff (see STYLING.md round-5 conventions).
+
+## Definition of done (the checklist every PR is reviewed against)
+
+A change is done when ALL of these are true:
+
+1. `python3 scripts/validate_content.py` — green (frontmatter, links, fences, counts match `content-stats.json`)
+2. `python -m pytest tests/ -q` — green (if you touched `labs/code/`, add/extend a test)
+3. Website touched? `cd website && bun run build` — green (CI smoke-tests it too)
+4. Counts changed? You ran `validate_content.py --write-stats` AND `sync_website_stats.py`, and prose claims were regenerated from them, not hand-edited
+5. New performance claims carry an evidence tag (`docs/STYLING.md`); `[measured]` claims have a REPRO block or an artifact in `docs/audit/artifacts/`
+6. Stable IDs untouched (chapters, questions, labs, banks); new content extended the numbering, never renumbered
+7. New content justified by a row in `docs/COVERAGE_MATRIX.md`
+8. Diff reads as repairs and additions — no cosmetic rewrites of stable files (the no-churn rule)
+9. New files linked from their index/README (nothing is orphaned)
+10. CHANGELOG.md "Unreleased" section updated for anything user-facing
+
+Reviewers: this list is the review. If any box is unchecked, that's the PR feedback.
