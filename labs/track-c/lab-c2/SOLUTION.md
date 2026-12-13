@@ -27,3 +27,15 @@
 
 - "Tool descriptions are APIs for a client that can't read docs — I measured a 30–40 point gauntlet improvement from a bare docstring to a full contract, and the remaining failures needed system-prompt policy and approval gates: guardrails are layers, and the contract is the innermost one."
 - "I place every tool on a reversibility × cost grid and gate accordingly — token-confirm for irreversible-cheap, human approval for irreversible-expensive, log-only for reversible. It's the same governance instinct as payment APIs, applied to agents."
+
+---
+
+## REPRO — reproducing this lab's numbers
+
+- **Runtime:** Python 3.10+ · no model API needed for the contract/registry parts; any OpenAI-compatible endpoint for the full loop
+- **Pinned deps:** `labs/requirements.txt`
+- **Dataset/fixtures:** the lab's mock tools; real tools are the extension
+- **Seeds:** the loop is deterministic when the model is scripted; with a real model, log and re-run traces instead of seeding
+- **Expected shape:** a failed tool costs one step (+1-step recovery), the money gate refuses without approval, and a runaway loop stops at the step budget — three behaviors, not vibes
+- **Executable mirror:** `python -m labs.code.agent.run` — budgets outside the model, the six-item contract, errors-as-data, scripted policy; 5 tests lock the behaviors
+- **Measured artifact:** `docs/audit/artifacts/agent.json` (recovery_worked=true, denied gate, runaway stopped at max_steps)
