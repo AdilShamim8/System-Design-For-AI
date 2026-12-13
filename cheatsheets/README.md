@@ -18,5 +18,6 @@ One page per topic, dense on purpose, numbers date-stamped where they rot. These
 | 12 | [Phone screen & onsite day](./12-phone-screen-onsite.md) | the day-of card: round pre-briefs, first 60 seconds, recovery moves |
 | 13 | [The manager round](./13-manager-round.md) | the hiring-manager screen: kernels, the closing five, cross-functional variants |
 | 14 | [Rapid-fire kernels](./14-rapid-fire-kernels.md) | the 40 kernels for the machine-gun stretch, one card |
+| 15 | [Quantization & serving](./15-quantization-serving.md) | the tier lever: precision, memory, the eval gate |
 
 **How to study them:** don't read them in order — pull the one matching what you just built, during the lab's Review step. Before interviews, drill the flashcards (`interview-prep/flashcards/`) and keep #5 and #7 within arm's reach until the numbers are yours.
