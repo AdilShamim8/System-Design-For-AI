@@ -28,3 +28,16 @@ Read the precision numbers slowly. They look tiny; they are *normal*. Held-out l
 
 - "I quantified popularity bias in MovieLens: top decile of movies takes ~half the ratings, which is why my popularity baseline beat my fancy model on precision and lost catastrophically on coverage."
 - "My offline evaluation uses time-split, per-user top-K metrics, and catalog coverage — and I still don't trust it more than an A/B test, because my own numbers showed rank order flipping between offline and simulated-online."
+
+---
+
+## REPRO — reproducing this lab's numbers
+
+- **Runtime:** Python 3.10+ · laptop CPU, no GPU
+- **Pinned deps:** `labs/requirements.txt` (numpy, pandas, scikit-learn at the pinned versions)
+- **Dataset:** MovieLens ml-latest-small (100K ratings) via the [dataset card](../DATA.md) — swap in ml-25m for the large variant
+- **Seeds:** none needed (the dataset is fixed); random splits should still set `random_state` for comparability
+- **Run:** follow the README parts in order; expected wall time 10–20 min
+- **Expected shape (not exact numbers):** top-decile items take ~50% of ratings; item-item CF beats popularity on hit-rate for users with ≥10 ratings; coverage narrows under pure popularity — the *shape* is the lesson, your exact values will wobble by a few points
+- **Executable mirror:** `python -m labs.code.recommender.run` runs the same algorithms (item-item CF, popularity, exploration quota) on seeded synthetic data in ~2s, with tests in `tests/test_flagship_modules.py` — use it to check your *implementation* when your data-scale numbers confuse you
+- **Measured artifact from the executable module:** `docs/audit/artifacts/recommender.json` (hit@10 CF 0.113 vs popularity 0.157 on the synthetic Zipf fixture — the popularity-spiral effect, made mechanical)
