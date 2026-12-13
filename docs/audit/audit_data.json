@@ -1,0 +1,222 @@
+{
+ "commit": "532f5670d6a92538bccb741bfd3825c9c1a30d66",
+ "short": "532f567",
+ "date": "2026-12-13",
+ "issues": [
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "interview-prep/README.md",
+   "what": "stale count claim: '42 scenario questions'",
+   "evidence": ""
+  },
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "interview-prep/03-genai-questions.md",
+   "what": "stale count claim: '9 scenario questions'",
+   "evidence": ""
+  },
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "interview-prep/05-cross-cutting-questions.md",
+   "what": "stale count claim: '8 scenario questions'",
+   "evidence": ""
+  },
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "interview-prep/02-ml-questions.md",
+   "what": "stale count claim: '9 scenario questions'",
+   "evidence": ""
+  },
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "interview-prep/04-agentic-questions.md",
+   "what": "stale count claim: '8 scenario questions'",
+   "evidence": ""
+  },
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "interview-prep/study-plans/README.md",
+   "what": "stale count claim: '8 coding problems'",
+   "evidence": ""
+  },
+  {
+   "prio": "P0",
+   "cat": "counts",
+   "where": "docs/PHILOSOPHY.md",
+   "what": "stale count claim: '8 mock interviews'",
+   "evidence": ""
+  },
+  {
+   "prio": "P1",
+   "cat": "tooling",
+   "where": "website/README.md vs website/package.json",
+   "what": "runtime inconsistency: docs say npm, start script uses bun",
+   "evidence": ""
+  },
+  {
+   "prio": "P2",
+   "cat": "metadata",
+   "where": "chapters (38 files)",
+   "what": "no YAML frontmatter \u2014 no machine-readable ID/prereqs/status",
+   "evidence": ""
+  }
+ ],
+ "stats": {
+  "inventory_by_top_dir": {
+   "README.md": 1,
+   "CODE_OF_CONDUCT.md": 1,
+   "REFERENCES.md": 1,
+   "CONTRIBUTING.md": 1,
+   "PROGRESS.md": 1,
+   "SECURITY.md": 1,
+   "ROADMAP.md": 1,
+   "LICENSE": 1,
+   "GLOSSARY.md": 1,
+   "interview-prep": 107,
+   "chapters": 38,
+   "field-notes": 13,
+   "paths": 7,
+   "labs": 93,
+   "cheatsheets": 15,
+   "datasets": 13,
+   "docs": 4,
+   "diagrams": 10,
+   "ai-stack": 8
+  },
+  "markdown_files": 314,
+  "total_commits": 515,
+  "bank_questions": 67,
+  "mocks": 16,
+  "coding": 12,
+  "flash_decks": 10,
+  "flash_cards": 232,
+  "cheatsheets": 14,
+  "chapters": 38,
+  "labs": 28,
+  "capstones": 3,
+  "datasets": 13,
+  "fieldnotes": 13,
+  "one_pagers": 10,
+  "broken_links": [],
+  "unclosed_fences": []
+ },
+ "files": {
+  "mock_claims_in_readme": [
+   "16"
+  ],
+  "count_mismatches": [
+   [
+    "interview-prep/README.md",
+    "42 scenario questions"
+   ],
+   [
+    "interview-prep/03-genai-questions.md",
+    "9 scenario questions"
+   ],
+   [
+    "interview-prep/05-cross-cutting-questions.md",
+    "8 scenario questions"
+   ],
+   [
+    "interview-prep/02-ml-questions.md",
+    "9 scenario questions"
+   ],
+   [
+    "interview-prep/04-agentic-questions.md",
+    "8 scenario questions"
+   ],
+   [
+    "interview-prep/study-plans/README.md",
+    "8 coding problems"
+   ],
+   [
+    "docs/PHILOSOPHY.md",
+    "8 mock interviews"
+   ]
+  ],
+  "runtime": {
+   "bun_in_package": true,
+   "npm_in_website_readme": true
+  },
+  "labs/track-b/lab-b3/README.md": {
+   "word_units": false,
+   "token_units": true
+  },
+  "labs/track-b/lab-b3/SOLUTION.md": {
+   "word_units": false,
+   "token_units": true
+  },
+  "chapters_without_frontmatter": [
+   "chapters/00-start-here/0.0-the-friday-night-problem.md",
+   "chapters/00-start-here/0.1-why-ai-breaks-differently.md",
+   "chapters/00-start-here/0.2-six-words-that-unlock-everything.md",
+   "chapters/00-start-here/0.3-boxes-arrows-and-what-theyre-telling-you.md",
+   "chapters/01-ml-system-design/A.0-the-model-that-got-worse-on-monday.md",
+   "chapters/01-ml-system-design/A.1-the-recipe-box-everyone-cooks-from.md",
+   "chapters/01-ml-system-design/A.2-the-front-page-mind-reader.md",
+   "chapters/01-ml-system-design/A.3-the-search-bar-that-almost-understands-you.md",
+   "chapters/01-ml-system-design/A.4-the-penny-that-decides-a-billion-dollars.md",
+   "chapters/01-ml-system-design/A.5-the-3am-fraud-alarm.md",
+   "chapters/01-ml-system-design/A.6-two-models-walk-into-production.md",
+   "chapters/01-ml-system-design/A.7-why-did-the-model-get-worse.md",
+   "chapters/02-genai-system-design/B.0-the-box-that-predicts-the-next-word.md",
+   "chapters/02-genai-system-design/B.1-prompting-as-a-design-surface.md",
+   "chapters/02-genai-system-design/B.2-the-librarian-who-never-forgets.md",
+   "chapters/02-genai-system-design/B.3-the-index-that-speaks-in-numbers.md",
+   "chapters/02-genai-system-design/B.4-splitting-knowledge-without-losing-it.md",
+   "chapters/02-genai-system-design/B.5-the-second-pair-of-eyes.md",
+   "chapters/02-genai-system-design/B.6-picking-the-brain-you-can-afford.md",
+   "chapters/02-genai-system-design/B.7-beyond-text.md",
+   "chapters/02-genai-system-design/B.8-it-sounds-right-is-not-good-enough.md",
+   "chapters/03-agentic-system-design/C.0-the-bot-that-thinks-vs-the-bot-that-talks.md",
+   "chapters/03-agentic-system-design/C.1-the-loop-that-wont-stop.md",
+   "chapters/03-agentic-system-design/C.2-the-tools-in-the-toolbox.md",
+   "chapters/03-agentic-system-design/C.3-the-team-in-the-same-room.md",
+   "chapters/03-agentic-system-design/C.4-the-memory-that-forgets-on-purpose.md",
+   "chapters/03-agentic-system-design/C.5-the-guardrail-problem.md",
+   "chapters/03-agentic-system-design/C.6-the-agent-that-drives-your-computer.md",
+   "chapters/04-cross-cutting/X.0-the-pipes-behind-the-magic.md",
+   "chapters/04-cross-cutting/X.1-two-competitors-one-backend.md",
+   "chapters/04-cross-cutting/X.2-confidently-wrong.md",
+   "chapters/04-cross-cutting/X.3-the-stethoscope-on-the-system.md",
+   "chapters/04-cross-cutting/X.4-the-bill-nobody-warned-you-about.md",
+   "chapters/04-cross-cutting/X.5-when-production-breaks.md",
+   "chapters/05-design-studio/S.1-design-a-customer-support-ai.md",
+   "chapters/05-design-studio/S.2-design-a-multi-tenant-rag-platform.md",
+   "chapters/05-design-studio/S.3-design-a-coding-agent.md",
+   "chapters/05-design-studio/S.4-design-a-voice-assistant.md"
+  ],
+  "working_tree_clean": true,
+  "website_stats": [
+   [
+    "38",
+    "Chapters"
+   ],
+   [
+    "6",
+    "Tracks"
+   ],
+   [
+    "67",
+    "Practice Questions"
+   ]
+  ],
+  "unpinned_deps": [],
+  "ci_jobs": [
+   "on",
+   "push",
+   "pull_request",
+   "jobs",
+   "audit",
+   "steps",
+   "with"
+  ],
+  "datasets_without_license_field": []
+ }
+}
