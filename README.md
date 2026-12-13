@@ -109,7 +109,7 @@ Everything you built becomes interview material in [`interview-prep/`](./intervi
 The repo includes a Next.js companion site that renders the chapters with an interactive system visualizer:
 
 ```bash
-cd website && npm install && npm run dev    # then open http://localhost:3000
+cd website && bun install && bun run dev    # then open http://localhost:3000
 ```
 
 Everything is also plain markdown — GitHub renders it all, including the diagrams.
