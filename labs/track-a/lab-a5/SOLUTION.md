@@ -31,3 +31,16 @@ The pattern to internalize: **no single retriever wins everywhere.** Semantic wi
 
 - "I measured lexical vs semantic vs RRF-hybrid on ANTIQUE: hybrid won NDCG@10 by 3–8 points over the best single system, at the cost of running both indexes — and I can tell you which queries each system fails on, because I read them."
 - "At 1000× scale my brute-force matmul dies; the design answer is ANN (IVF/HNSW) plus BM25 via an inverted index, fused with RRF, reranked by a cross-encoder on top-50 — I've built every stage at lab scale."
+
+---
+
+## REPRO — reproducing this lab's numbers
+
+- **Runtime:** Python 3.10+ · CPU only (BM25 is pure Python; embeddings optional at this lab's scale)
+- **Pinned deps:** `labs/requirements.txt` (rank-bm25 pinned)
+- **Dataset:** the lab's fixture corpus or SQuAD slice per the [dataset card](../DATA.md)
+- **Seeds:** fix every split/seed; NDCG comparisons are meaningless across different test sets
+- **Run:** README parts in order; 30–60 min
+- **Expected shape:** hybrid + RRF lands within or above the best single system, and the win concentrates on vocabulary-mismatch queries (paraphrases) and rare-entity queries (codes, names) — the two systems fail on *different* queries, which is the whole reason fusion works
+- **Executable mirror:** `python -m labs.code.hybrid_search.run` — BM25 + mock-vector + RRF on a 12-doc graded fixture, NDCG@10 per query, ~1s; tests lock the RRF formula and the rescue-the-miss behavior
+- **Measured artifact:** `docs/audit/artifacts/hybrid_search.json` (fusion 0.763 vs vector 0.773 vs BM25 0.487 — fusion *matches* the best single here and rescues BM25's zero-score queries; the mechanism lesson at visible size)
