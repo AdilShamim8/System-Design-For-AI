@@ -15,8 +15,8 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 | Queues & async | ✅ | Q-BR-2/7, lab x3 backlog |
 | Capacity planning & cost estimation | ✅ | drills 07/07b (24 drills), `X.4`, lab b1 |
 | Scalability math (10x questions) | ✅ | every mock's curveballs, drills |
-| **APIs & networking for AI systems** | ❌ → **filled: [F1]** | new: `chapters/00-start-here/0.4-networks-apis-and-the-request.md` |
-| **Load balancing** | 🟡 → **filled: F1 §** | bridge bank mentions only; F1 gives it a canonical section |
+| **APIs & networking for AI systems** | ✅ **filled F1** | `chapters/00-start-here/0.4-networks-apis-and-the-request.md` |
+| **Load balancing** | ✅ **filled F1** | `0.4` load-balancer section + bridge bank |
 
 ## ML Systems
 
@@ -30,7 +30,7 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 | Online vs batch inference | ✅ | lab a4/x2, diagrams 01 |
 | Recommendation systems | ✅ | `A.2`, labs a2/a8, one-pager 01 |
 | Search ranking | ✅ | `A.3`, lab a5, coding-11, one-pager 02 |
-| Fraud detection | ✅ | `A.5`, lab a4, mock 3 — plus **[F2]** hardens the systems treatment |
+| Fraud detection | ✅ | `A.5`, lab a3 (+F2 streaming extension), a4 calibration, mock 3 |
 | Forecasting | ✅ | lab b4-adjacent drills, one-pager 03 |
 | Monitoring & drift | ✅ | `A.7`, lab a7, X.1 |
 | Experimentation | ✅ | lab a8, Q-ML-14, mock 6 |
@@ -54,8 +54,8 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 | Economics | ✅ | `X.4`, lab b1, deck 10 |
 | Fine-tuning & adaptation | ✅ | `B.6`, mock 10 |
 | Evaluation | ✅ | `B.8`, lab b8, diagrams 08 |
-| **Quantization** | 🟡 → **filled: [F3]** | named in x2; F3 canonicalizes |
-| **MCP / tool protocols** | ❌ → **filled: [F4]** | F4 inside the agents track |
+| **Quantization** | ✅ **filled F3** | `cheatsheets/15-quantization-serving.md` + lab x2 |
+| **MCP / tool protocols** | ✅ **filled F4** | `C.2` + `C.6b` (MCP as infrastructure) |
 
 ## Agentic AI Systems
 
@@ -71,8 +71,8 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 | Human approval gates | ✅ | c2's grid, mock 8 |
 | Bounded execution (budgets) | ✅ | lab c1 |
 | Observability & trajectories | ✅ | lab x3/c5 |
-| **Sandboxing & permissions** | ❌ → **filled: [F5]** | F5 extends the c2 grid |
-| Interoperability protocols (MCP) | ❌ → **filled: F4** | (same fill as GenAI row) |
+| **Sandboxing & permissions** | ✅ **filled F5** | c2 grid + `interview-prep/sandboxing-and-permissions.md` |
+| Interoperability protocols (MCP) | ✅ **filled F4** | (same fill as GenAI row) |
 
 ## Infrastructure & Production
 
@@ -108,10 +108,4 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 
 | ID | Fill | Type | Lands |
 |---|---|---|---|
-| F1 | `0.4-networks-apis-and-the-request.md` — one canonical foundations chapter: requests, APIs, load balancers, retries (the bridge the bridge-bank assumed) | chapter | Phase 3 |
-| F2 | Fraud-detection systems hardening: extend lab a4's DATA.md with the streaming-feature design notes the mock-3 answer assumes | lab extension | Phase 3 |
-| F3 | Quantization & serving efficiency: canonical section added to the x2 lane as a cheatsheet-anchored note (`cheatsheets/15-quantization-serving.md`) | cheatsheet | Phase 3 |
-| F4 | MCP & tool protocols explained: `chapters/03-agentic-system-design/C.6-mcp-and-tool-protocols.md` | chapter | Phase 3 |
-| F5 | Sandboxing & permissions: extend the c2 grid — `interview-prep/` companion + chapter section | doc + section | Phase 3 |
-
-Each fill updates this matrix's row to ✅ in the same commit, so the matrix is never stale.
+All five fills landed (F1: `0.4` chapter · F2: lab a3 extension D · F3: cheatsheet 15 · F4: chapter `C.6b` · F5: `interview-prep/sandboxing-and-permissions.md`). Rows above are ✅; the matrix and reality were updated in the same round — the validator keeps links honest from here.
