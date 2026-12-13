@@ -1,60 +1,73 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SITE_URL } from "@/lib/content";
 
-const geistSans = Geist({
+const inter = Inter({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "System Design for AI — Free, from zero to production",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "System Design for AI — free, from zero to production",
+    template: "%s · System Design for AI",
+  },
   description:
-    "A free, open-source, beginner-to-expert curriculum covering how AI systems are actually designed and built. ML, GenAI, and Agentic AI system design, taught like a story.",
+    "A free, open-source course: design AI systems by building them — recommenders, RAG, agents — with labs on real data, then defend your design in interviews.",
   keywords: [
-    "system design",
-    "AI",
-    "ML",
-    "LLM",
-    "RAG",
-    "agents",
-    "free curriculum",
-    "open source",
+    "system design", "AI", "machine learning", "LLM", "RAG", "AI agents",
+    "MLOps", "interview preparation", "free course", "open source",
   ],
-  authors: [{ name: "System Design for AI contributors" }],
+  authors: [{ name: "Adil Shamim" }],
   openGraph: {
     title: "System Design for AI",
-    description:
-      "System design for AI, taught like a story — free, from zero to production.",
+    description: "System design for AI, taught like a story — free, from zero to production.",
     type: "website",
+    url: SITE_URL,
+    siteName: "System Design for AI",
   },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+const themeBootstrap = `
+(function () {
+  try {
+    var t = localStorage.getItem("sd4ai:theme");
+    if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
-        {/* Skip-to-content: first tab stop for keyboard users (WCAG 2.4.1) */}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
+      <body className={`${inter.variable} flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100`}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
-        {children}
-        <Toaster />
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );
