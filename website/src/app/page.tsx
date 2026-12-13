@@ -82,6 +82,11 @@ type Tab = "home" | "curriculum" | "reader" | "visualizer" | "questions";
 // TRACK CONFIG
 // ============================================================================
 
+// Content stats: generated snapshot of docs/content-stats.json (the repo's
+// single source of truth, maintained by scripts/validate_content.py --write-stats).
+// Regenerate with: python3 scripts/validate_content.py && python3 scripts/sync_website_stats.py
+import { CONTENT_STATS } from "@/lib/content-stats";
+
 const TRACKS: Record<
   string,
   { label: string; color: string; icon: typeof BookOpen }
@@ -380,9 +385,9 @@ function HomeView({ onStart }: { onStart: (t: Tab) => void }) {
       {/* Stats */}
       <section className="py-6 sm:py-8 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         {[
-          { value: "38", label: "Chapters" },
-          { value: "6", label: "Tracks" },
-          { value: "67", label: "Practice Questions" },
+          { value: CONTENT_STATS.chapters ?? "40", label: "Chapters" },
+          { value: CONTENT_STATS.mocks ?? "16", label: "Mock Interviews" },
+          { value: CONTENT_STATS.bank_questions ?? "67", label: "Practice Questions" },
           { value: "$0", label: "Forever" },
         ].map((s) => (
           <div key={s.label} className="text-center">
@@ -540,7 +545,7 @@ function CurriculumView({
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">Curriculum Map</h1>
       <p className="text-sm sm:text-base text-slate-600 mb-4">
-        38 chapters across 6 tracks. Click any chapter to read it.
+        ${CONTENT_STATS.chapters ?? 40} chapters across 6 tracks. Click any chapter to read it.
       </p>
 
       {/* Filters */}
