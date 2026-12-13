@@ -7,7 +7,7 @@ bloom_stage: ["remember", "understand", "apply", "analyze", "evaluate", "create"
 est_read_minutes: 28
 prerequisites: ["0.0", "B.0"]
 teaching_goal: "Learner can design a production RAG pipeline, explain why naive context-stuffing fails, identify the retrieval-quality bottleneck, and cite the foundational papers."
-primary_diagram: assets/diagrams/B.2/rag-pipeline.mmd
+primary_diagram: "diagrams/02-rag-reference.md"
 common_misconception: "RAG = 'search the docs and stuff them into the prompt.'"
 status: stable
 last_updated: 2026-08-10
