@@ -19,3 +19,15 @@
 
 - "I ramp-test with per-stage timing and read the plateau before the p99 spike: in my lab the single event loop was the cliff — blocking retrieval calls froze every request — and the fix (async client + more workers) moved the cliff 5×."
 - "My capacity playbook opens with a number — safe operating point at half the cliff — and ends with a degradation ladder whose middle rung is cache-only: the semantic cache we built for cost becomes the availability plan, at 50ms a hit."
+
+---
+
+## REPRO — reproducing this lab's numbers
+
+- **Runtime:** Python 3.10+ · laptop CPU; locust optional (the in-process driver below needs no extra tooling)
+- **Pinned deps:** `labs/requirements.txt` (fastapi, httpx, locust pinned)
+- **Target:** the lab's toy server or any OpenAI-compatible endpoint you stand up locally
+- **Seeds:** fix the load generator's request mix and think-times, or runs aren't comparable
+- **Expected shape:** at concurrency ~1x slots, p50 ≈ service time; at ~2x, the queue absorbs and p50 roughly doubles; at ~4x, the tail quadruples or the 503 path engages — queue depth *becomes* tail latency
+- **Executable mirror:** `python -m labs.code.server.run` — fake model with seeded lognormal latency + real bounded-queue admission control; prints p50/p95/p99 at 1x/2x/4x in ~15s; 2 tests lock the ladder
+- **Measured artifact:** `docs/audit/artifacts/server.json` (p50 83ms → 168ms → 335ms at 1x/2x/4x — the cleanest queueing lesson you'll print this week)
