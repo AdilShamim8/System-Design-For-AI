@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Chapters: 38](https://img.shields.io/badge/Chapters-38-brightgreen)](#the-curriculum-at-a-glance)
 [![Labs: 28](https://img.shields.io/badge/Hands--on_Labs-28-blue)](#the-curriculum-at-a-glance)
-[![Mocks: 8](https://img.shields.io/badge/Interview_Mocks-8-orange)](#get-interview-ready)
+[![Mocks: 16](https://img.shields.io/badge/Interview_Mocks-16-orange)](#get-interview-ready)
 [![Price: $0](https://img.shields.io/badge/Cost-$0-success)](#faq)
 
 **Beginner friendly · no GPU needed · $0–5 total API spend · 30/60/90-day plans · free forever (MIT)**
@@ -35,7 +35,7 @@ Every topic follows the same five steps. This structure is the whole course:
 |---|---|---|---|
 | 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 38 chapters |
 | 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) | 25 labs + 3 capstones (28 total) |
-| 3. **Break** | [`field-notes/`](./field-notes/) | Study a real, documented AI failure — Amazon's biased hiring tool, the chatbot that lost in court — and the lesson it teaches | 12 incidents |
+| 3. **Break** | [`field-notes/`](./field-notes/) | Study a real, documented AI failure — Amazon's biased hiring tool, the chatbot that lost in court — and the lesson it teaches | 13 incidents |
 | 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 67 questions · 12 coding problems · 16 mocks |
 | 5. **Review** | [`cheatsheets/`](./cheatsheets/) + [`flashcards/`](./interview-prep/flashcards/) | One-page reference cards and 232 flashcards so it sticks | 14 cards · 10 decks |
 
