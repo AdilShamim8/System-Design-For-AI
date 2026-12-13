@@ -127,7 +127,7 @@ The lab scores a static file; production fraud scores a *stream* inside a ~50–
 2. **The decision path's budget math.** Feature fetch ~10ms, model score ~5–15ms (your Part-2 GBT is this fast), rules/velocity checks ~5ms — the budget is feature *availability*, not model compute. Name the degradation: if the feature store times out, score with the model's fallback features and flag for review rather than approve-by-default (a fraud system that fails open is a gift to attackers).
 3. **Labels arrive days late.** Chargebacks mature for weeks; your PR curve is always measured against *last month's* truth. Connect this to Lab a6's point-in-time discipline: the training join must use labels as they were *known then*, and the monitoring layer (a7) must track drift on the feature side, not just the label side.
 
-This extension is the bridge to [Mock 3](../../interview-prep/mock-interviews/mock-3-design-a-realtime-fraud-system.md)'s full walkthrough — the mock assumes you can already name these three additions.
+This extension is the bridge to [Mock 3](../../../interview-prep/mock-interviews/mock-3-design-a-fraud-detection-system.md)'s full walkthrough — the mock assumes you can already name these three additions.
 
 ## What you can now claim in an interview
 
