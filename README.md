@@ -12,6 +12,22 @@
 
 ---
 
+
+## Jump straight to what you need
+
+| I want to… | Go to | Time |
+|---|---|---|
+| **Just start learning** | [`00-start-here`](./chapters/00-start-here/0.0-the-friday-night-problem.md) — the first chapter | 20 min |
+| **See the whole curriculum** | [The curriculum at a glance](#the-curriculum-at-a-glance) | 5 min |
+| **Pick a path for MY background** | [Pick your path](#pick-your-path-step-2-expanded) | 5 min |
+| **Get hands-on right now** | [`labs/`](./labs/) — pick any lab with its dataset | 1–2 h each |
+| **Prepare for interviews** | [`interview-prep/`](./interview-prep/) — framework, 67 questions, 16 mocks, coding drills | start [here](./interview-prep/01-the-framework.md) |
+| **Cram for an interview THIS week** | [the 7-day sprint](./interview-prep/17-the-7-day-sprint.md) | 7 days |
+| **Read a real AI failure story** | [`field-notes/`](./field-notes/) — 12 documented incidents | 10 min each |
+| **Skim one concept fast** | [`cheatsheets/`](./cheatsheets/) — 14 one-page cards | 2 min each |
+| **Study classic system designs** | [one-pagers](./interview-prep/one-pagers/) — 10 classics, one page each | 10 min each |
+| **Contribute** | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | — |
+
 ## What is this course, in plain words?
 
 **System design** means planning how the pieces of software fit together — before you build it wrong. This course teaches you to do that for **AI systems**: the recommendation feeds behind apps like Netflix and Spotify, the chatbots that answer questions from company documents (called **RAG**), and the AI agents that use tools to finish tasks.
