@@ -1,0 +1,16 @@
+{
+ "module": "labs.code.agent",
+ "measured": {
+  "happy_path_steps": 5,
+  "happy_path_stop": "complete",
+  "first_refund_attempt_ok": false,
+  "retry_attempt_ok": true,
+  "recovery_worked": true,
+  "denied_gate": "denied: no human approval",
+  "runaway_steps": 8,
+  "runaway_stop_reason": "max_steps"
+ },
+ "note": "[measured] deterministic script, no model API: the +1-step recovery (refund tool fails once, policy retries via the retry_hint, succeeds), the money gate refusing without approval, and the step budget stopping a runaway loop at 8 \u2014 the three c1/c2 mechanics as executable facts.",
+ "commit": "383a2b4",
+ "date": "2026-12-13"
+}
