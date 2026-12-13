@@ -6,8 +6,8 @@ The Next.js website that renders the curriculum with an interactive system visua
 
 ```bash
 cd website
-npm install
-npm run dev
+bun install
+bun run dev
 # Open http://localhost:3000
 ```
 
@@ -57,8 +57,8 @@ To add a new chapter: just add a markdown file to `../chapters/` with proper fro
 ## Building for production
 
 ```bash
-npm run build
-npm start
+bun run build
+bun run start
 ```
 
 ## Customization
