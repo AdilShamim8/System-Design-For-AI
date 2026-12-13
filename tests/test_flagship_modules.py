@@ -117,3 +117,23 @@ def test_rag_retrieval_bridge_lifts_hit_rate():
 def test_rag_refuses_when_no_context():
     out = rg.generate_grounded("anything", [])
     assert out["answer"] == "I don't have that information." and out["cites"] == []
+
+
+# ---------------- server / load test (x2, x3) ----------------
+def test_server_admission_control_and_percentiles():
+    from labs.code.server import run as srv
+    r = srv.load_test(n_requests=40, concurrency=4, max_server=4)
+    assert r["served"] + r["rejected_503"] == 40
+    assert r["p50_ms"] is not None and r["p50_ms"] < r["p95_ms"] < 1000
+    # the queue absorbs at 1x: nobody rejected
+    assert r["rejected_503"] == 0
+
+
+def test_server_503_when_overloaded_beyond_wait():
+    from labs.code.server import run as srv
+    # 12x concurrency with a tiny wait budget -> some requests must 503
+    r = srv.load_test(n_requests=60, concurrency=12, max_server=1)
+    assert r["served"] + r["rejected_503"] == 60
+    # with 1 slot and short waits, saturation shows up (served or rejected —
+    # the mechanism is what's under test, not the exact split)
+    assert r["served"] < 60
