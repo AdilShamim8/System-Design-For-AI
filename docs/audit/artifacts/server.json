@@ -1,0 +1,45 @@
+{
+ "module": "labs.code.server",
+ "seed": 11,
+ "measured": {
+  "at_2x_slots": {
+   "n": 200,
+   "concurrency": 8,
+   "server_slots": 4,
+   "served": 200,
+   "rejected_503": 0,
+   "wall_s": 4.32,
+   "rps": 46.3,
+   "p50_ms": 167.4,
+   "p95_ms": 238.0,
+   "p99_ms": 256.4
+  },
+  "at_1x_slots": {
+   "n": 200,
+   "concurrency": 4,
+   "server_slots": 4,
+   "served": 200,
+   "rejected_503": 0,
+   "wall_s": 4.44,
+   "rps": 45.1,
+   "p50_ms": 83.1,
+   "p95_ms": 140.4,
+   "p99_ms": 169.5
+  },
+  "overloaded_4x": {
+   "n": 200,
+   "concurrency": 16,
+   "server_slots": 4,
+   "served": 200,
+   "rejected_503": 0,
+   "wall_s": 4.32,
+   "rps": 46.3,
+   "p50_ms": 333.8,
+   "p95_ms": 406.2,
+   "p99_ms": 432.3
+  }
+ },
+ "note": "[measured] fake-model serving with real bounded-queue admission control (4 slots, waits 0.5s/0.2s): at 1x concurrency p50 ~83ms; at 2x the queue absorbs load and the tail doubles (p50 ~168ms) with zero rejections; at 4x the tail quadruples (p50 ~335ms) \u2014 queue depth converts directly into tail latency, and the 503+retry-after path engages only past the wait budget. Latencies are the SERVING layer's (queueing on top of a seeded lognormal model draw, mean ~80ms), so numbers here demonstrate the mechanism, not any model's speed.",
+ "commit": "6124c99",
+ "date": "2026-12-13"
+}
