@@ -67,3 +67,65 @@
 2. **Learner scaffolding:** per-course prerequisites, "alternative" links when a course disappears, and fork-and-✅ progress tracking.
 
 **What it does badly:** heavy dependence on external MOOCs that can paywall or vanish (the README itself concedes this), and a flat one-file curriculum. Counter-principle: **self-contained labs beat linked-out dependencies for the core path.**
+
+---
+
+## 6. chiphuyen/machine-learning-systems-design
+
+**Stars/recency (2026-12-13):** ~10.8k · last commit Jun 22, 2022 (~4.5 years stale) · 9 commits.
+
+**Structure.** Minimal README: Contribute, Acknowledgment, a dangling empty "Citation" heading. Content is the booklet (built via a Node/magicbook toolchain) plus `answers/` — 27 open-ended system-design questions with community answers. Build artifacts (`build/`) committed into the tree.
+
+**What it does well (adaptable):**
+1. **Scope disambiguation in the description** — "NOT the repo for the book *Designing Machine Learning Systems* (that's `dmls-book`)" — telling readers what a repo is *not* prevents the most common confusion.
+2. **Exercises with a dedicated answers folder** — active-recall built into the material.
+
+**What it does badly:** abandoned and uncurated; build output committed; a hard-to-reproduce custom toolchain. Counter-principles: **keep generated artifacts out of the tree; keep the README alive; use boring, reproducible tooling.**
+
+## 7. DataTalksClub/mlops-zoomcamp
+
+**Stars/recency (2026-12-13):** ~15.7k · last commit Dec 9, 2026 (4 days old) · 651 commits.
+
+**Structure.** README as a course hub: Quick Links table, explicit prerequisites (Python, Docker, CLI, ML background), a Live-vs-Self-Paced expectations table, syllabus linking 1:1 to numbered folders `01-intro` … `07-project`, each module with homework, final project, certificate, FAQ. Some broken badge image links; internal scaffolding (`.tmp/`, `generate/`, `research/`) sits at top level.
+
+**What it does well (adaptable):**
+1. **README as course hub with a 1:1 numbered-folder ↔ syllabus mapping** — learners can predict where anything lives.
+2. **Honest expectations management** — explicit prerequisites, an honest "no live cohort planned" statement, self-paced guidance.
+
+**What it does badly:** tooling directories mixed with learner-facing modules; empty badge links. Counter-principle: **separate the scaffolding from the learning surface.**
+
+## 8. microsoft/ai-agents-for-beginners
+
+**Stars/recency (2026-12-13):** ~83.0k · last commit Dec 13, 2026 (day of verification) · 2,426 commits · MIT.
+
+**Structure.** 18 numbered lesson dirs (`00-course-setup` … `18-securing-ai-agents`), each lesson = README + video + Python/.NET samples + extra resources, indexed in a Lessons table (Text & Code / Video / Extra Learning columns). Full ops scaffolding: CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, SUPPORT, CHANGELOG, **AGENTS.md**, STUDY_GUIDE.md. ~52 translations stored in-repo with sparse-checkout instructions to mitigate clone bloat.
+
+**What it does well (adaptable):**
+1. **A stated, enforced per-lesson contract** ("each lesson includes…") indexed consistently — the reader always knows what a lesson contains before opening it.
+2. **The most complete community/ops scaffolding of the ten**, including an AGENTS.md so AI agents preserve quality — plus a separate STUDY_GUIDE for pathing while lessons stay standalone.
+
+**What it does badly:** ~52 translations in-repo massively inflating clones (they need the sparse-checkout docs *because of the bloat*), and vendor lock-in for prerequisites (Microsoft Foundry/Azure). Counter-principles: **translations out-of-repo or on a branch; tool-agnostic setup for the default path.**
+
+## 9. ombharatiya/ai-system-design-guide
+
+**Stars/recency (2026-12-13):** ~5.0k · last commit Nov 10, 2026 (~1 month old) · 214 commits · MIT. Self-describes as a "Living Book" with dated refresh batches.
+
+**Structure.** 20 numbered chapter dirs (`00-interview-prep` … `19-multimodal-generation`) plus PATTERNS, GLOSSARY, RESEARCH-RADAR, TRANSITION_GUIDE. README: a **Quick Navigation table routing by learner intent** ("I want to… prep interviews / learn RAG / agents / evals / FinOps"), a path flowchart, a self-comparison table vs printed books, an ASCII directory tree, a 15-case case-study index, FAQ, Living Book freshness section.
+
+**What it does well (adaptable):**
+1. **Intent-based navigation** — routing by learner goal rather than chapter order; the strongest navigation idea of the ten for a multi-topic reference.
+2. **Explicit freshness** — dated refresh batches and a "Living Book" section make content recency a visible feature.
+
+**What it does badly:** the two key mermaid diagrams rendered only as "Loading" placeholders (client-side mermaid fragility) and promotion links before any content. Counter-principles: **diagrams must render statically on GitHub; the first screenful must teach, not sell.**
+
+## 10. the-full-stack/the-full-stack-website (formerly full-stack-deep-learning/website)
+
+**Stars/recency (2026-12-13):** ~1.4k · last commit Dec 5, 2026 (8 days old) · 642 commits. The old org URL still works via GitHub redirect.
+
+**Structure.** Site-as-repo: mkdocs + Makefile (`make setup` with uv, `make serve`, `make deploy`), content in `docs/`, `mkdocs.yml` as the single nav config, automated deploy via GitHub Action. The README orients site developers only — build tooling and a pandoc/sed lecture-notes ingestion pipeline; zero course overview, no navigation into content.
+
+**What it does well (adaptable):**
+1. **One-command reproducible publishing** — `make setup/serve/deploy` with content isolated from tooling; the site is trivially rebuildable.
+2. **A documented content-ingestion pipeline** — turning messy source material into site content is a repeatable, teachable process.
+
+**What it does badly:** the README is for maintainers, not learners — no front door. Counter-principle: **a course repo's README is the front door; maintainer docs live elsewhere.**
