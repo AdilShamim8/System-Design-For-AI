@@ -3,7 +3,7 @@
 > **A free, open-source course that teaches you to design AI systems by actually building them — recommenders, RAG chatbots, agents — on real data, then shows you how to explain your designs in interviews.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Chapters: 38](https://img.shields.io/badge/Chapters-38-brightgreen)](#the-curriculum-at-a-glance)
+[![Chapters: 40](https://img.shields.io/badge/Chapters-40-brightgreen)](#the-curriculum-at-a-glance)
 [![Labs: 28](https://img.shields.io/badge/Hands--on_Labs-28-blue)](#the-curriculum-at-a-glance)
 [![Mocks: 16](https://img.shields.io/badge/Interview_Mocks-16-orange)](#get-interview-ready)
 [![Price: $0](https://img.shields.io/badge/Cost-$0-success)](#faq)
@@ -49,7 +49,7 @@ Every topic follows the same five steps. This structure is the whole course:
 
 | Step | Folder | What you do | Roughly |
 |---|---|---|---|
-| 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 38 chapters |
+| 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 40 chapters |
 | 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) | 25 labs + 3 capstones (28 total) |
 | 3. **Break** | [`field-notes/`](./field-notes/) | Study a real, documented AI failure — Amazon's biased hiring tool, the chatbot that lost in court — and the lesson it teaches | 12 incidents |
 | 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 67 questions · 12 coding problems · 16 mocks |
@@ -82,11 +82,11 @@ Not sure? If you can write a for-loop, pick the closest match and don't overthin
 
 ## The curriculum at a glance
 
-**38 chapters · 28 hands-on labs (25 labs + 3 capstones) · 12 real failure case studies · a full interview layer.** Every chapter pairs with labs, every lab uses a real dataset, every concept shows up again in the interview layer.
+**40 chapters · 28 hands-on labs (25 labs + 3 capstones) · 12 real failure case studies · a full interview layer.** Every chapter pairs with labs, every lab uses a real dataset, every concept shows up again in the interview layer.
 
 | Track | Read (chapters) | Do (labs) | You finish able to… |
 |---|---|---|---|
-| **Module 0 — Start Here** | 4 | setup | speak the language: latency, throughput, tradeoffs, the four questions |
+| **Module 0 — Start Here** | 5 | setup | speak the language: latency, throughput, tradeoffs, the four questions |
 | **Track A — Classical ML** | 8 | 8 | build recommenders, fraud detection, search ranking, forecasts — and know when they rot |
 | **Track B — GenAI / LLM** | 9 | 8 | build a RAG chatbot from scratch, evaluate it honestly, and control its cost |
 | **Track C — Agentic AI** | 7 | 5 | build an agent loop by hand (no framework), design tool contracts, add guardrails |
