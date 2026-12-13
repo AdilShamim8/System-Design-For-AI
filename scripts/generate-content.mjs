@@ -14,7 +14,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT = process.cwd();
+// Resolve the repo root regardless of where the script is invoked from:
+// walk up from this file's directory until we see chapters/ + website/.
+import { fileURLToPath } from "node:url";
+let ROOT = path.dirname(fileURLToPath(import.meta.url));
+for (let i = 0; i < 3; i++) {
+  if (fs.existsSync(path.join(ROOT, "chapters")) && fs.existsSync(path.join(ROOT, "website"))) break;
+  ROOT = path.dirname(ROOT);
+}
 const OUT = path.join(ROOT, "website", "public", "content");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -97,7 +104,7 @@ for (const track of TRACKS) {
       teaching_goal: fm.teaching_goal || "",
       status: fm.status || "stable",
       bloom_stage: (fm.bloom_stage || "").replace(/[\[\]"]/g, "").split(",").map((s) => s.trim()).filter(Boolean),
-      slug: `${track.dir}/${f.replace(/\.md$/, "")}`,
+      slug: `${track.dir.split("/").slice(1).join("/")}/${f.replace(/\.md$/, "")}`,
       file: `${track.dir}/${f}`,
       github: absoluteGitHubUrl(`${track.dir}/${f}`),
       toc: extractToc(body),
@@ -135,9 +142,9 @@ for (const g of LAB_GROUPS) {
       if (m) meta[m[1]] = m[2].trim();
     }
     labs.push({
-      slug: `${g.dir}/${d}`,
+      slug: `${g.dir.split("/").pop()}/${d}`,
       id: d,
-      group: g.dir,
+      group: g.dir.split("/").pop(),
       github: absoluteGitHubUrl(`${g.dir}/${d}/README.md`),
       hasSolution: !!files.SOLUTION,
       hasData: !!files.DATA,
@@ -158,7 +165,7 @@ const caseStudies = [];
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md") && x !== "README.md").sort()) {
       const body = read(`case-studies/${f}`);
       caseStudies.push({
-        slug: `case-studies/${f.replace(/\.md$/, "")}`,
+        slug: f.replace(/\.md$/, ""),
         title: (body.match(/^# (.*)$/m) || [, f])[1],
         subtitle: (body.match(/^\*(.*)\*$/m) || [, ""])[1],
         github: absoluteGitHubUrl(`case-studies/${f}`),
@@ -299,7 +306,7 @@ const searchIndex = [];
 const push = (type, title, path, extra = "") =>
   searchIndex.push({ type, title, path, extra: extra.toLowerCase().slice(0, 300) });
 for (const c of chapters) push("chapter", c.title, c.slug, `${c.topic} ${c.teaching_goal}`);
-for (const l of labs) push("lab", l.id, l.slug, `${l["You will build"] || ""} ${l.Dataset || ""}`);
+for (const l of labs) push("lab", `${l.id} — ${String(l["You will build"] ?? "").slice(0, 60)}`, l.slug, `${l["You will build"] || ""} ${l.Dataset || ""}`);
 for (const s of caseStudies) push("case-study", s.title, s.slug, s.subtitle);
 for (const b of banks) b.questions.forEach((q) => push("question", q.id, `interview-prep/${b.file}`, ""));
 for (const d of decks) push("deck", d.title, `flashcards/${d.slug}`, `${d.cardCount} cards`);
