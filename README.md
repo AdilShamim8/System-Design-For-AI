@@ -26,6 +26,7 @@
 | **Read a real AI failure story** | [`field-notes/`](./field-notes/) — 12 documented incidents | 10 min each |
 | **Skim one concept fast** | [`cheatsheets/`](./cheatsheets/) — 14 one-page cards | 2 min each |
 | **Study classic system designs** | [one-pagers](./interview-prep/one-pagers/) — 10 classics, one page each | 10 min each |
+| **Read how it's actually BUILT** | [case-studies/](./case-studies/) — 10 reference architectures with APIs, data models, budgets | 20 min each |
 | **Contribute** | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | — |
 
 ## What is this course, in plain words?
