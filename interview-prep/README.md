@@ -13,6 +13,7 @@ Everything before this folder made you capable. This folder makes you *demonstra
 | [07-estimation-drills.md](./07-estimation-drills.md) | 12 capacity-math drills with full solutions | Do all on paper before any interview |
 | [07b-estimation-drills-round2.md](./07b-estimation-drills-round2.md) | 12 more, AI-native: bills, indexes, GPU fleets, canaries — priced | After round 1; the AI-economics set |
 | [08-curveball-questions.md](./08-curveball-questions.md) | The follow-ups interviewers actually ask | After the banks; pairs with mocks |
+| [sandboxing-and-permissions.md](./sandboxing-and-permissions.md) | Agent security mechanics: the four isolation patterns, enforcement levels | With lab c2 and Q-AG-6 |
 | [08b-rapid-fire.md](./08b-rapid-fire.md) | 40 rapid-fire questions with answer kernels | With a partner, 30 seconds each — the reflex layer |
 | [09-behavioral-questions.md](./09-behavioral-questions.md) | AI-engineer behavioral questions + your lab stories | T-1 week |
 | [09a-star-story-bank.md](./09a-star-story-bank.md) | Six STAR stories built from this course's labs, with follow-up drills | Write yours alongside; rehearse out loud |
