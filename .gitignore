@@ -6,3 +6,4 @@ website/.next/
 website/node_modules/
 website/*.log
 website/.env*
+website/tsconfig.tsbuildinfo
