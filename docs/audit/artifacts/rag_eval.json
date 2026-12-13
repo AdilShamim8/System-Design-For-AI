@@ -1,0 +1,20 @@
+{
+ "module": "labs.code.rag_eval",
+ "measured": {
+  "grounded_generator": {
+   "retrieval_hit@2": 0.9,
+   "faithfulness": 1.0,
+   "citation_correct": 0.5,
+   "answer_contains_key_fact": 0.3
+  },
+  "confident_liar_generator": {
+   "retrieval_hit@2": 0.9,
+   "faithfulness": 0.0,
+   "citation_correct": 0.3,
+   "answer_contains_key_fact": 0.0
+  }
+ },
+ "note": "[measured] deterministic fixture (10 golden cases, 5-doc KB): the grounded generator passes faithfulness; the 'confident liar' (invents a plausible answer, cites anyway) FAILS faithfulness and answer-contains-key-fact while looking superficially fine \u2014 b8's argument as executable code: you need faithfulness+fact checks, not vibes, and a liar with citations still lies.",
+ "commit": "6b10201",
+ "date": "2026-12-13"
+}
