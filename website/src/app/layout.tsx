@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SearchOverlay } from "@/components/SearchOverlay";
 import { SITE_URL } from "@/lib/content";
 
 const inter = Inter({
@@ -64,6 +65,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteHeader />
+        <SearchOverlay />
         <main id="main-content" className="flex-1">
           {children}
         </main>
