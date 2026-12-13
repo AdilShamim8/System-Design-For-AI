@@ -7,7 +7,7 @@ bloom_stage: ["remember", "understand", "apply", "analyze", "evaluate", "create"
 est_read_minutes: 26
 prerequisites: ["0.0", "B.0"]
 teaching_goal: "Learner can identify the four cost levers, redesign a system for 1/10th cost, and cite real provider pricing as of 2026."
-primary_diagram: assets/diagrams/X.4/cost-levers.mmd
+primary_diagram: "diagrams/08-eval-loop.md"
 common_misconception: "Just use a cheaper model."
 status: stable
 last_updated: 2026-08-10
