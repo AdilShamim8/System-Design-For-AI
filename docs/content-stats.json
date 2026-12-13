@@ -1,0 +1,16 @@
+{
+ "generated": "by scripts/validate_content.py",
+ "bank_questions": 67,
+ "mocks": 16,
+ "coding_problems": 12,
+ "flashcard_decks": 10,
+ "flashcard_cards": 232,
+ "cheatsheets": 14,
+ "chapters": 38,
+ "labs": 28,
+ "capstones": 3,
+ "one_pagers": 10,
+ "dataset_cards": 13,
+ "field_notes": 13,
+ "diagram_notes": 9
+}
