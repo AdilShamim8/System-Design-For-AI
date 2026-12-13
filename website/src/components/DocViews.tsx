@@ -20,20 +20,19 @@ export type LabDoc = SimpleDoc & {
 
 /**
  * DocIndex — a filterable card list over any content collection.
- * Reader tabs (main/extra pages) are handled by DocReader below.
+ * Server pages pass a VARIANT (not functions — functions can't cross the
+ * server->client boundary). Variants define how cards render per collection.
  */
 export function DocIndex({
   collection,
   heading,
   blurb,
-  detailPath,
-  renderCard,
+  variant,
 }: {
   collection: string;
   heading: string;
   blurb: string;
-  detailPath: (d: Record<string, unknown>) => string;
-  renderCard?: (d: Record<string, unknown>) => React.ReactNode;
+  variant: "generic" | "labs" | "case-studies" | "coding" | "one-pagers";
 }) {
   const [docs, setDocs] = useState<Record<string, unknown>[]>([]);
   const [q, setQ] = useState("");
@@ -43,9 +42,24 @@ export function DocIndex({
   }, [collection]);
 
   const filtered = docs.filter((d) => {
-    const hay = `${d.title ?? ""} ${d.slug ?? ""} ${JSON.stringify(d).slice(0, 500)}`.toLowerCase();
+    const hay = `${d.title ?? ""} ${d.slug ?? ""} ${d.id ?? ""} ${JSON.stringify(d).slice(0, 600)}`.toLowerCase();
     return hay.includes(q.toLowerCase());
   });
+
+  const hrefFor = (d: Record<string, unknown>): string => {
+    switch (variant) {
+      case "labs":
+        return `/labs/${d.group}/${d.id}`;
+      case "case-studies":
+        return `/case-studies/${d.slug}`;
+      case "coding":
+        return `/interview/coding/${d.slug}`;
+      case "one-pagers":
+        return `/interview/one-pagers/${d.slug}`;
+      default:
+        return `/${collection}/${d.slug}`;
+    }
+  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -64,12 +78,29 @@ export function DocIndex({
         {filtered.map((d) => (
           <Link
             key={String(d.slug)}
-            href={detailPath(d)}
+            href={hrefFor(d)}
             className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300 hover:shadow dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-700"
           >
-            {renderCard ? (
-              renderCard(d)
-            ) : (
+            {variant === "labs" && (
+              <>
+                <p className="text-xs font-medium text-sky-600 dark:text-sky-400">{String(d.id)}</p>
+                <p className="mt-0.5 font-semibold text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
+                  {String(d["You will build"] ?? "Lab").slice(0, 90)}
+                </p>
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+                  {String(d.Dataset ?? "").slice(0, 60)} · {String(d["Est. time"] ?? "2-3h")}
+                </p>
+              </>
+            )}
+            {variant === "case-studies" && (
+              <>
+                <p className="font-semibold text-slate-900 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300">
+                  {String(d.title).replace(/^Case Study: /, "")}
+                </p>
+                <p className="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{String(d.subtitle ?? "")}</p>
+              </>
+            )}
+            {(variant === "generic" || variant === "coding" || variant === "one-pagers") && (
               <>
                 <p className="font-semibold text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
                   {String(d.title ?? d.slug)}
@@ -91,9 +122,10 @@ export function DocIndex({
   );
 }
 
+
 /**
  * DocReader — one markdown doc with optional extra tabs (e.g. lab SOLUTION/DATA).
- * Back-link, edit/report links, and a provenance footer.
+ * Back-link, edit link, provenance-safe rendering.
  */
 export function DocReader({
   collection,
@@ -128,7 +160,9 @@ export function DocReader({
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold">Not found</h1>
-        <p className="mt-2 text-slate-500">No document <code>{slug}</code> in {collection}.</p>
+        <p className="mt-2 text-slate-500">
+          No document <code>{slug}</code> in {collection}.
+        </p>
       </div>
     );
 
@@ -136,8 +170,8 @@ export function DocReader({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <Link href="." className="text-sm text-sky-600 hover:underline dark:text-sky-400">
-        ← {blurb ?? "Back to index"}
+      <Link href=".." className="text-sm text-sky-600 hover:underline dark:text-sky-400">
+        &larr; {blurb ?? "Back to index"}
       </Link>
       <h1 className="mt-4 text-3xl font-bold tracking-tight">{String(doc.title ?? title)}</h1>
 
@@ -150,11 +184,7 @@ export function DocReader({
                 role="tab"
                 aria-selected={tab === t.key}
                 onClick={() => setTab(t.key)}
-                className={`px-3 py-1.5 text-sm font-medium ${
-                  tab === t.key
-                    ? "rounded-lg bg-sky-600 text-white"
-                    : "text-slate-600 hover:text-sky-600 dark:text-slate-300"
-                }`}
+                className={`px-3 py-1.5 text-sm font-medium ${tab === t.key ? "rounded-lg bg-sky-600 text-white" : "text-slate-600 hover:text-sky-600 dark:text-slate-300"}`}
               >
                 {t.label}
               </button>
