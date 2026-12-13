@@ -28,3 +28,15 @@
 ## Interview lines this lab earns you
 
 - "I measured cross-modal retrieval both ways: text→image hit@5 ≈ 0.25 on Flickr8k with 2K distractors, image→image much stronger — the modality gap, in numbers I collected. My failure taxonomy — attributes, counting, relations, distractor twins — maps directly onto mitigation choices: metadata filters, rerankers, or human review."
+
+---
+
+## REPRO — reproducing this lab's numbers
+
+- **Runtime:** Python 3.10+; judge models via any OpenAI-compatible endpoint (the course default is a local/Ollama model — no paid API required)
+- **Pinned deps:** `labs/requirements.txt` (openai client pinned); judge prompt is versioned in the lab files
+- **Dataset:** the lab's golden set + your own; keep the two tiers (large retrieval set, small generation set)
+- **Seeds:** judge temperature 0; run-to-run variance should be near zero for the scripted checks
+- **Expected shape:** grounded generation passes faithfulness; a "confident liar" (invents a plausible answer, cites anyway) fails faithfulness and fact checks while *looking* fine — that contrast is why judge-as-code beats vibes
+- **Executable mirror:** `python -m labs.code.rag_eval.run` — deterministic 10-case golden set, no model API needed: grounded vs liar generators, faithfulness 1.0 vs 0.0; tests lock it
+- **Measured artifact:** `docs/audit/artifacts/rag_eval.json`
