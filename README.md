@@ -123,13 +123,15 @@ Everything you built becomes interview material in [`interview-prep/`](./intervi
 
 ## Prefer a website?
 
-The repo includes a Next.js companion site that renders the chapters with an interactive system visualizer:
+**The official site is live at [adilshamim8.github.io/System-Design-For-AI](https://adilshamim8.github.io/System-Design-For-AI/)** — the full curriculum, an interactive roadmap, a searchable curriculum with progress tracking, the interview layer (banks with hidden solutions, timed mocks, flip-card decks), and an engineering playground (RAG retrieval, token cost, inference batching), all deployed from this repo via GitHub Pages.
+
+To run it locally:
 
 ```bash
 cd website && bun install && bun run dev    # then open http://localhost:3000
 ```
 
-Everything is also plain markdown — GitHub renders it all, including the diagrams.
+Everything is also plain markdown — GitHub renders it all, including the diagrams. The site and the repo share one source of truth: the Markdown you're reading.
 
 ## FAQ
 
