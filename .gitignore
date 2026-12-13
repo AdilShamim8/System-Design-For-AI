@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+website/public/content/
+website/out/
+website/.next/
+website/node_modules/
+website/*.log
+website/.env*
