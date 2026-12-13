@@ -27,3 +27,25 @@
 **Total tracked Markdown outside `website/`:** 314. **Git state at audit start:** clean tree, 515 commits, single `main` branch, all history under the maintainer account.
 
 **Inspected-file coverage:** the harness read 100% of `chapters/`, `labs/`, `cheatsheets/`, `field-notes/`, `datasets/`, and `interview-prep/` file names and validated structure; 100% of governance docs were read in full; the website's `src/` was read at module level. No uninspected files remain in the audited surfaces.
+
+## 2. Verified statistics (machine-counted at `212bb70`)
+
+| Claim | Verified value | Status |
+|---|---|---|
+| Scenario questions (banks) | 42 round-1 (`02`–`06` round-1 files) + 25 round-2 = **67** | ✅ matches all claims |
+| Mock interviews | **16** files, quartet structure intact | ✅ |
+| Coding problems | **12** dirs (README+SOLUTION each) | ✅ (2 stale claims fixed this round) |
+| Flashcards | **232 cards, 10 decks** | ✅ |
+| Cheatsheets | **14** | ✅ |
+| Chapters | **38** + 6 track READMEs | ✅ |
+| Labs | **28** (8+8+5+4+3), all with README/DATA/SOLUTION | ✅ |
+| Estimation drills | **24** (12 + 12 round-2) | ✅ |
+| Rapid-fire kernels | **40** | ✅ |
+| Manager screens | **10** (M-1..M-10) | ✅ |
+| One-pagers | **10** + index | ✅ |
+| Dataset cards / field notes | 13 / 13 | ✅ |
+| Broken relative links | **0** across 314 Markdown files | ✅ |
+| Unclosed code fences | **0** | ✅ |
+| Website stats bar (`page.tsx`) | 38 chapters · 6 tracks · 67 questions | ✅ all accurate |
+
+**Count-claim false positives, documented for honesty:** the first harness pass flagged 7 "stale counts" of which 5 were correct claims caught by a too-loose regex (per-bank headers saying "9 scenario questions" for banks with 9 questions, and the README's "42" for the round-1 total). Two were real and are fixed: `docs/PHILOSOPHY.md` (8 mocks → 16; added coding count), `interview-prep/study-plans/README.md` (8 → 12 coding problems). The harness regex will be tightened in Phase 8 CI to count `## Q-` per file instead of trusting prose.
