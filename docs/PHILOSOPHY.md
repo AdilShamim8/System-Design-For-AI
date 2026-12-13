@@ -45,7 +45,7 @@ system-design-for-ai/
 ├── labs/              DO    — 24 labs + 3 capstones on real datasets
 ├── datasets/          DO    — catalog of every real-world dataset the labs use
 ├── field-notes/       BREAK — 12 documented production AI failures
-├── interview-prep/    PERFORM — framework, 9 question banks, 8 mock interviews,
+├── interview-prep/    PERFORM — framework, 9 question banks, 16 mock interviews, 12 coding problems,
 │                                   seniority ladder, study plans, flashcards
 ├── cheatsheets/       REVIEW — 11 one-page references
 ├── ai-stack/          REVIEW — the modern AI engineering tool landscape
