@@ -43,3 +43,20 @@ The interview layer's newer files (round-2 banks, coding problems, STAR bank, pr
 ## Round-5 conventions (the depth pass)
 
 The round-5 files add two more patterns: (1) **one-pagers are self-contained** — each classic-system page must survive being read cold, with no dependency on the bridge bank (the bank links TO them, never the reverse being required); (2) **rapid-fire kernels are the unit** — answers are graded kernel-hit or kernel-miss, and the kernel line in 08b is always one sentence; (3) **mock files stay quartet-shaped** — prompt, walkthrough, curveballs, rubric, grounding — sixteen files, identical skeleton, no exceptions.
+
+## The evidence-claims rule (2026-12-13, mission-driven extension)
+
+The 2026-12 audit round added one enforceable rule on top of "numbers carry provenance": **every performance claim is labeled with its evidence class**, in one of exactly four tags:
+
+1. **[measured]** — a number from a run whose config lives in a REPRO block (runtime, versions, seed, date, commit) or in `docs/audit/artifacts/`. Re-runnable by a reader.
+2. **[observed]** — a pattern reported by a named public source (incident, postmortem, paper) — cite it; the citation policy in `docs/CITATIONS.md` applies.
+3. **[heuristic]** — a rule of thumb the field repeats; fine to teach, always named as such ("the field's rule of thumb is…").
+4. **[illustrative]** — a worked example with synthetic or assumed numbers, used for scale intuition; must be presented as "derive it like this," never as a result.
+
+The forbidden things, explicitly: presenting [illustrative] as [measured]; implying [heuristic] is [observed]; and "production-ready," "enterprise-grade," or "scalable" as unqualified adjectives (a sentence using them must carry the evidence that licenses them — or name the missing evidence).
+
+**Enforcement:** the content validator checks that lab `SOLUTION.md` files containing result tables carry a REPRO block (Phase 5 rollout); reviewers apply the four tags in code review for docs PRs. New chapters written after 2026-12-13 use the tags inline; legacy content adopts them opportunistically when touched, not in bulk rewrites (the no-churn rule below).
+
+## The no-churn rule
+
+Stable files are not rewritten to sound different. When a round touches a file, it fixes what is wrong, adds what is missing, and labels claims per the evidence rule — nothing else. Cosmetic rewrites bloat diffs, break translators' work, and hide real changes; the `git log` for a file should read as a list of *repairs and additions*, never restatements.
