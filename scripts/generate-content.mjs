@@ -336,4 +336,32 @@ const total = {
   cheatsheets: cheatsheets.length, fieldNotes: fieldNotes.length, glossary: glossary.length,
   onePagers: onePagers.length, datasets: datasets.length, searchEntries: searchIndex.length,
 };
+
+// ---------- sitemap.xml + robots.txt (static export has no runtime) ----------
+{
+  const SITE = "https://adilshamim8.github.io/System-Design-For-AI";
+  const urls = [
+    `${SITE}/`,
+    `${SITE}/learn`, `${SITE}/roadmap`, `${SITE}/labs`, `${SITE}/case-studies`,
+    `${SITE}/interview`, `${SITE}/interview/banks`, `${SITE}/interview/coding`,
+    `${SITE}/interview/mocks`, `${SITE}/interview/flashcards`, `${SITE}/interview/one-pagers`,
+    `${SITE}/cheatsheets`, `${SITE}/field-notes`, `${SITE}/datasets`, `${SITE}/glossary`,
+    `${SITE}/playground`,
+  ];
+  for (const c of chapters) urls.push(`${SITE}/learn/${c.slug}`);
+  for (const s of caseStudies) urls.push(`${SITE}/case-studies/${s.slug}`);
+  const today = new Date().toISOString().slice(0, 10);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+  fs.writeFileSync(path.join(ROOT, "website", "public", "sitemap.xml"), xml);
+  fs.writeFileSync(
+    path.join(ROOT, "website", "public", "robots.txt"),
+    `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`
+  );
+  console.log("sitemap:", urls.length, "urls");
+}
+
 console.log("content generated:", JSON.stringify(total));
