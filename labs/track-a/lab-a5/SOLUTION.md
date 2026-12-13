@@ -38,7 +38,7 @@ The pattern to internalize: **no single retriever wins everywhere.** Semantic wi
 
 - **Runtime:** Python 3.10+ · CPU only (BM25 is pure Python; embeddings optional at this lab's scale)
 - **Pinned deps:** `labs/requirements.txt` (rank-bm25 pinned)
-- **Dataset:** the lab's fixture corpus or SQuAD slice per the [dataset card](../DATA.md)
+- **Dataset:** the lab's fixture corpus or SQuAD slice per the [dataset card](./DATA.md)
 - **Seeds:** fix every split/seed; NDCG comparisons are meaningless across different test sets
 - **Run:** README parts in order; 30–60 min
 - **Expected shape:** hybrid + RRF lands within or above the best single system, and the win concentrates on vocabulary-mismatch queries (paraphrases) and rare-entity queries (codes, names) — the two systems fail on *different* queries, which is the whole reason fusion works
