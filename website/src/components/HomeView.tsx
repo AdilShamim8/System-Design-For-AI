@@ -215,14 +215,14 @@ export function Home() {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { id: "lab-a2", name: "The recommender", d: "Item-item CF on real movie ratings — and the popularity spiral it must escape.", track: "Track A" },
-              { id: "lab-b2", name: "RAG from scratch", d: "Embed, index, retrieve, cite — build the whole librarian yourself.", track: "Track B" },
-              { id: "lab-c1", name: "The agent loop", d: "A bounded agent by hand, no framework — budgets outside the model.", track: "Track C" },
-              { id: "lab-b3", name: "Chunking on a 10-K", d: "Measure chunking strategies on the messiest real document there is.", track: "Track B" },
-              { id: "lab-a3", name: "The fraud system", d: "99.83% accuracy, 100% useless — measure with PR curves, decide with money.", track: "Track A" },
-              { id: "lab-x3", name: "Load-test the server", d: "Watch queue depth become tail latency, then fix the ladder.", track: "Cross-cutting" },
+              { id: "lab-a2", group: "track-a", name: "The recommender", d: "Item-item CF on real movie ratings — and the popularity spiral it must escape.", track: "Track A" },
+              { id: "lab-b2", group: "track-b", name: "RAG from scratch", d: "Embed, index, retrieve, cite — build the whole librarian yourself.", track: "Track B" },
+              { id: "lab-c1", group: "track-c", name: "The agent loop", d: "A bounded agent by hand, no framework — budgets outside the model.", track: "Track C" },
+              { id: "lab-b3", group: "track-b", name: "Chunking on a 10-K", d: "Measure chunking strategies on the messiest real document there is.", track: "Track B" },
+              { id: "lab-a3", group: "track-a", name: "The fraud system", d: "99.83% accuracy, 100% useless — measure with PR curves, decide with money.", track: "Track A" },
+              { id: "lab-x3", group: "cross-cutting", name: "Load-test the server", d: "Watch queue depth become tail latency, then fix the ladder.", track: "Cross-cutting" },
             ].map((l) => (
-              <Link key={l.id} href={`/labs/${l.id.split("-")[0] === "lab" ? (l.id.startsWith("lab-x") ? "labs/cross-cutting" : l.id.startsWith("lab-a") ? "labs/track-a" : l.id.startsWith("lab-b") ? "labs/track-b" : "labs/track-c") : l.id}/${l.id}`}
+              <Link key={l.id} href={`/labs/${l.group}/${l.id}`}
                 className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow dark:border-slate-800 dark:bg-slate-950 dark:hover:border-emerald-700">
                 <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">{l.track}</p>
                 <p className="mt-2 font-semibold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">{l.name}</p>
