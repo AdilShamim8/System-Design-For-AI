@@ -7,7 +7,7 @@ bloom_stage: ["analyze", "create"]
 est_read_minutes: 18
 prerequisites: ["C.5", "X.2"]
 teaching_goal: "Analyze real public AI incidents, extract the design pattern that would have prevented each, and apply those patterns forward."
-primary_diagram: assets/diagrams/X.5/
+primary_diagram: "diagrams/07-streaming-inference.md"
 common_misconception: "See chapter body"
 status: stable
 last_updated: 2026-08-10
