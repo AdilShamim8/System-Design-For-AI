@@ -72,7 +72,7 @@
 - **Missing `.gitignore` in `website/`:** build output and `node_modules/` were untracked-but-visible clutter risking accidental commits. *Fixed:* `.gitignore` added; `next-env.d.ts` deliberately tracked (editors/CI need it).
 
 **P2 — scheduled in this round's later phases:**
-- **No machine-readable content metadata:** all 38 chapters lack YAML frontmatter (no stable IDs, prerequisites, status, time estimates) — nothing can validate prerequisite graphs, generate counts, or feed the website from one source of truth. *Phase 2 fixes.*
+- **~~No machine-readable content metadata~~ (audit-harness false positive, corrected):** all 38 chapters DO carry rich YAML frontmatter (chapter_id, title, track, prerequisites, est_read_minutes, status, last_updated — verified byte-level after the first pass missed it via a bad regex). The REAL gap: no schema validation exists (no check that IDs are unique, prerequisites resolve, status enums are legal), and labs/mocks/banks lack frontmatter entirely. *Phase 2 fixes: a frontmatter validator + extending metadata where missing.*
 - **Lab reproducibility fields are prose, not schema:** lab READMEs vary in which reproducibility facts (seed, versions, runtime) they state. *Phase 5 fixes with per-lab repro blocks + executable tests.*
 - **No executable tests anywhere:** `pytest --collect-only` over `labs/` found zero tests. The labs are Markdown-only; the ten "genuinely runnable systems" in the mission are unmet. *Phase 5 builds the flagship runnable set.*
 
