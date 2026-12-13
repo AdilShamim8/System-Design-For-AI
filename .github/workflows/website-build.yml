@@ -1,0 +1,54 @@
+name: website-build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "docs/content-stats.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "docs/content-stats.json"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build (Next.js + standalone packaging)
+        run: bun run build
+
+      - name: Smoke test (start standalone server, hit homepage + chapters API)
+        run: |
+          bun run start &
+          SERVER_PID=$!
+          sleep 5
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 || true)
+            [ "$code" = "200" ] && break
+            sleep 3
+          done
+          echo "homepage: $code"
+          if [ "$code" != "200" ]; then kill $SERVER_PID; exit 1; fi
+          api=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/chapters || true)
+          echo "chapters API: $api"
+          if [ "$api" != "200" ]; then kill $SERVER_PID; exit 1; fi
+          body=$(curl -s http://localhost:3000 | grep -c "Skip to content" || true)
+          echo "skip-link present: $body"
+          kill $SERVER_PID
+          echo "website smoke test passed"
