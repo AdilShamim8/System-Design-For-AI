@@ -6,7 +6,7 @@
 
 - **Description (128 chars max):** "Free, open-source course: design AI systems by building them — recommenders, RAG, agents — then defend your design in interviews. 40 chapters, 28 labs."
 - **Topics:** `system-design` `ai` `machine-learning` `llm` `rag` `ai-agents` `mlops` `interview-preparation` `free-course` `open-source` `curriculum` `tech-ed`
-- **Homepage:** the website URL. **License:** MIT (visible badge matters).
+- **Homepage:** https://adilshamim8.github.io/System-Design-For-AI/ (the official GitHub Pages site). **License:** MIT (visible badge matters).
 
 ## The one-at-a-time sharing guide
 
