@@ -25,7 +25,7 @@ Memory is the binding constraint (a 7B model doesn't fit on one 16GB card at FP1
 
 1. **Post-training quantization (PTQ)** — convert a trained model; minutes, no retraining. The default. Quality drop evaluated on your golden set.
 2. **Quantization-aware training (QAT)** — train with fake-quant ops so the model *learns around* the coarseness. Better quality at 4-bit, costs a training run. The "we measured PTQ losing 3 points and couldn't ship it" story.
-3 **Mixed precision / per-layer** — quantize the layers that survive it, keep sensitive layers (norms, first/last) in FP16. Most production deployments are quietly this.
+3. **Mixed precision / per-layer** — quantize the layers that survive it, keep sensitive layers (norms, first/last) in FP16. Most production deployments are quietly this.
 
 ## The numbers to carry (from Lab x2's shape of results)
 
