@@ -296,6 +296,8 @@ function Nav({
           <div className="flex md:hidden items-center gap-1">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
               className="p-2 rounded-md text-slate-600 hover:bg-slate-100"
             >
               {mobileOpen ? (
@@ -1591,7 +1593,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Nav active={tab} onChange={setTab} />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {tab === "home" && <HomeView onStart={setTab} />}
         {tab === "curriculum" && (
           <CurriculumView chapters={chapters} onSelect={handleSelectChapter} />
