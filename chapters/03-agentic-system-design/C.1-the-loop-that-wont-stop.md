@@ -7,7 +7,7 @@ bloom_stage: ["remember", "understand", "apply", "analyze", "evaluate", "create"
 est_read_minutes: 26
 prerequisites: ["0.0", "B.0"]
 teaching_goal: "Learner can describe the plan-act-observe loop, name five termination conditions, design a budget problem, and cite the ReAct paper."
-primary_diagram: assets/diagrams/C.1/agent-loop.mmd
+primary_diagram: "diagrams/04-agent-loop.md"
 common_misconception: "Agents are just LLMs with a while loop."
 status: stable
 last_updated: 2026-08-10
