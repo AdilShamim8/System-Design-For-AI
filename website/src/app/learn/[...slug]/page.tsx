@@ -16,7 +16,7 @@ export async function generateStaticParams() {
     if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir)) {
       if (f.endsWith(".md")) {
-        params.push({ slug: [`chapters/${t}/${f.replace(/\.md$/, "")}`] });
+        params.push({ slug: [t, f.replace(/\.md$/, "")] });
       }
     }
   }
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const path = await import("node:path");
     const ROOT = path.join(process.cwd(), "..");
     // slug arrives pre-encoded; decode for the filesystem
-    const raw = fs.readFileSync(path.join(ROOT, decodeURIComponent(joined) + ".md"), "utf8");
+    const raw = fs.readFileSync(path.join(ROOT, "chapters", decodeURIComponent(joined) + ".md"), "utf8");
     const title = (raw.match(/^title:\s*"?(.+?)"?$/m) || [, joined])[1];
     const topic = (raw.match(/^topic:\s*"?(.+?)"?$/m) || [, ""])[1];
     return {
