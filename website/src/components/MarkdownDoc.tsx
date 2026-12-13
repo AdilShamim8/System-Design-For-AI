@@ -108,12 +108,16 @@ export function MarkdownDoc({
   }, [toc]);
 
   const headings: { level: number; title: string; slug: string }[] =
-    toc ??
-    (body.match(/^#{2,3} .+$/gm || []).map((h) => ({
-      level: h.startsWith("###") ? 3 : 2,
-      title: h.replace(/^#+\s/, ""),
-      slug: h.replace(/^#+\s/, "").toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-"),
-    })) as never);
+    toc && toc.length > 0
+      ? toc
+      : (body.match(/^#{2,3} .+$/gm) ?? []).map((h) => {
+          const title = h.replace(/^#+\s/, "");
+          return {
+            level: h.startsWith("###") ? 3 : 2,
+            title,
+            slug: title.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-"),
+          };
+        });
 
   const registerHeading = (slug: string) => (el: Element | null) => {
     if (el) headingRefs.current.set(slug, el);
@@ -125,7 +129,7 @@ export function MarkdownDoc({
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            code({ className, children, ...props }: CodeProps & Record<string, unknown>) {
+            code({ className, children, ...props }: CodeProps) {
               const text = String(children).replace(/\n$/, "");
               const match = /language-(\w+)/.exec(className || "");
               if (match && match[1] === "mermaid") return <MermaidBlock chart={text} dark={dark} />;
