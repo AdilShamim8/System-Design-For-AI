@@ -7,7 +7,7 @@ bloom_stage: ["remember", "understand", "apply", "analyze", "evaluate", "create"
 est_read_minutes: 28
 prerequisites: ["0.0"]
 teaching_goal: "Learner can design a two-stage recommendation pipeline, explain the cold-start problem, reason about the candidate pool tradeoff, and cite the foundational papers."
-primary_diagram: assets/diagrams/A.2/recsys-pipeline.mmd
+primary_diagram: "diagrams/01-classical-ml-serving.md"
 common_misconception: "The model just predicts what you'll click."
 status: stable
 last_updated: 2026-08-10
