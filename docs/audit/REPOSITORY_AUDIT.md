@@ -94,3 +94,90 @@
 | Legacy question-bank compatibility | **Resolved** (round-2 banks additive; IDs stable `Q-XX-n`) |
 | Experimental results without reproducibility evidence | **Confirmed** (lab results lack seeds/versions/hardware in a standard block) — Phase 5 |
 | Word vs token chunking in RAG labs | **Resolved** (b3 is consistently chars→tokens; no word-based chunking found) |
+
+## 5. Curriculum coverage gaps (vs the mission's six domains)
+
+| Domain | Covered | Partial | Missing/thin |
+|---|---|---|---|
+| Foundations | latency/throughput/capacity (drills), consistency, caching, queues (bridge bank) | distributed training-adjacent topics | **networking/APIs as a standalone unit** (spread across chapters, never canonical); **load balancing** (bridge bank only) |
+| ML systems | leakage (a3), feature stores, drift (a7), calibration (a4), cold-start, experimentation (a8), recsys/search | forecasting (b4 + Uber one-pager) | **fraud detection as a system** (c4 covers detection-adjacent ideas; no fraud-design chapter/lab) |
+| GenAI | tokenization, embeddings, hybrid retrieval (a5, coding-11), RAG (b2/b3), reranking, caching (b5), fine-tune vs RAG economics, structured outputs (b7), eval (b8), multimodal intro (B.7) | inference serving (x2) | **MCP / tool-protocol interop** (mentioned in c2 contract, never explained); **quantization** (named in x2, not taught) |
+| Agentic | loops (c1), tool contracts (c2), injection/guardrails (c3), memory governance (C.4), multi-agent (C.3), durable execution (partially c1) | trajectory evaluation (c5 partial) | **sandboxing/permissions model** (c2 grid implies it; no dedicated treatment) |
+| Infra & production | GPU capacity math (drills), autoscaling deg. ladders (x3), CI-for-AI (b2), incident response (X.5), FinOps (b1, Q-CC-10) | observability (x1 strong; trace standards thin) | **containers/K8s for inference** (absent by design — vendor-neutral, but a concepts page is missing); **disaster recovery** (Q-CC-14 touches residency; no DR treatment) |
+| Advanced systems | multi-tenant platform (mock 12), voice (mock 9/14), coding agents (mock 10), deep research (mock 11), real-time (mock 14) | enterprise assistant (mock 1) | — (strongest domain) |
+
+**Gap-filling plan (Phase 3):** the matrix becomes `docs/COVERAGE_MATRIX.md`; gaps filled by (in priority order): a foundations chapter on networking/APIs/load-balancing for AI systems (links back to bridge bank), a fraud-detection system lab pairing with c4, an MCP explainer inside the tool-contract track, a quantization + serving-efficiency chapter section in x2's lane, and a sandboxing/permissions treatment extending c2. Nothing is added without a row in the matrix justifying it.
+
+## 6. Security and dependency findings
+
+- **Secrets scan:** `ghp_…`/`sk-…`/`AKIA…` patterns scanned across all `.md/.py/.yml/.json` — **no secrets in the repo**. (The maintainer's own token was shared in chat, not committed; rotate advised.)
+- **Token embedded in `git remote set-url`** during this session is local-only config, never written to a tracked file. `.gitignore` now covers `.env*` in `website/`.
+- **Dependencies:** `website/package.json` is a standard Next 15/shadcn set, versions pinned by `bun.lock` (now tracked). No postinstall scripts beyond standard (bun flagged 3 blocked postinstalls — typical for esbuild/sharp wrappers, verified benign-by-name).
+- **`labs/requirements.txt`:** fully pinned (`==` on every line) — verified by the harness.
+- **CI permissions:** current workflow has no explicit `permissions:` block → defaults are broader than needed. *Phase 8 adds least-privilege (`contents: read`).*
+- **No dependabot/config-as-code scanning** exists. *Phase 8 adds a lightweight scheduled dependency-review + secret-scan job.*
+
+## 7. Reproducibility findings
+
+- **Labs are runnable by construction** (self-contained Python, seeded synthetic data) but **no lab states its runtime/versions/seed/hardware in a standard block**, and **no lab ships executable tests** — results tables in `SOLUTION.md` are reported without enough metadata to re-run and compare numerically.
+- **Field notes and lab numbers** consistently label measured vs. heuristic values (verified in `docs/CITATIONS.md` and the labs read) — the *labeling* discipline is present; the *reproduction* discipline is not.
+- **Fix (Phase 5):** each flagship lab gets a `REPRO.md` block (runtime, versions, seed, hardware-if-any, run commands, expected outputs with tolerance) plus `tests/test_<lab>.py` under `tests/`, all executed in this session; measurement artifacts saved with commit SHA and date under `docs/audit/artifacts/`.
+
+## 8. Accessibility findings
+
+- **Markdown-first is the accessibility win** (screen readers, plain-text clients, low bandwidth all served); the website is the enhancement layer.
+- **Website gaps (Phase 7):** no skip-to-content link; icon-only buttons lack `aria-label`s in places; color-only diff badges in the curriculum map; keyboard navigation works through Radix primitives (shadcn) but is untested end-to-end; no `prefers-reduced-motion` handling on animated elements.
+- **Diagram accessibility:** ASCII diagrams in chapters read linearly (good for screen readers); the website renders Mermaid with `aria-role="img"` + alt text in most cases (spot-checked); alt text is meaningful everywhere the harness looked (the mission's requirement).
+- **Contrast:** the site uses shadcn default tokens in both themes — no custom low-contrast palette introduced.
+
+## 9. Duplicate or conflicting content
+
+The audit specifically looked for the classic failure (the same concept explained twice, drifting apart):
+- **No duplicate canonical explanations found.** The "classical bridge" content deliberately *references* rather than re-explains (verified in `06-*` banks and the one-pagers: they cite chapter/labs, they don't restate them).
+- **One near-duplicate risk:** the rate-limiter treatment exists in the bridge bank (Q-BR-1), the one-pager (08), and cheatsheet #4's territory. Verified non-conflicting (question = Socratic, one-pager = spine + numbers, cheatsheet = memory card) — documented as the intended three-artifact pattern in `docs/STYLING.md`.
+- **Mock overlap with case studies:** mocks 1/2/6 vs the new case-study layer (Phase 6) risk overlap — resolved by contract: mocks teach the *interview performance*, case studies teach the *build* (requirements→APIs→data model→deployment). Written into STYLING.md.
+
+## 10. Prioritized remediation plan (drives the rest of this round)
+
+| # | Item | Priority | Phase | Status |
+|---|---|---|---|---|
+| R1 | Fix website build (use-toast, public/) | P0 | done | **RESOLVED** `91570e5..` |
+| R2 | Fix stale counts (PHILOSOPHY, study-plans) | P0 | done | **RESOLVED** |
+| R3 | Align runtime docs (bun) + track lockfile + .gitignore | P1 | done | **RESOLVED** |
+| R4 | Frontmatter metadata for 38 chapters + schema validation | P2 | Phase 2 | planned |
+| R5 | Canonical counts source (`docs/content-stats.json` generated by CI) | P2 | Phase 2 | planned |
+| R6 | README v2 (learner-first, intent navigation, workload rows) | P1 | Phase 2 | planned |
+| R7 | Coverage matrix + gap content (5 targeted additions) | P2 | Phase 3 | planned |
+| R8 | STYLING extension (evidence-claims rule, three-artifact pattern) | P2 | Phase 4 | planned |
+| R9 | Flagship executable labs + tests + REPRO blocks + artifacts | P0 for mission | Phase 5 | planned |
+| R10 | Case studies ×10 (build-oriented, mock-disjoint) | P2 | Phase 6 | planned |
+| R11 | Website: stats from source of truth, a11y, new-content surfaces | P1 | Phase 7 | planned |
+| R12 | CI: frontmatter/link/fence/count validation, least-privilege, weekly content-rot check | P1 | Phase 8 | planned |
+| R13 | Community: SECURITY.md, CoC, issue forms, PR template refresh, definition-of-done, AGENTS.md, CHANGELOG | P1 | Phase 9 | planned |
+| R14 | Growth pack (description/topics, launch announcement, share guide) | P3 | Phase 10 | planned |
+
+## 11. Baseline test results (as run at audit time, this session)
+
+| Check | Command | Result |
+|---|---|---|
+| Chapter counts per track | harness (replicated CI job) | ✅ 4/8/9/7/6/4 pass |
+| Relative links (314 files) | harness | ✅ 0 broken |
+| Code fences | harness | ✅ 0 unclosed |
+| Count consistency | harness (loose regex) | ⚠ 7 flags → 2 real (fixed), 5 false positives (regex tightening scheduled) |
+| Secrets scan | grep pattern sweep | ✅ none |
+| Python lab tests | `pytest --collect-only` | ❌ **0 tests exist** (Phase 5 builds them) |
+| Website build | `bun run build` | ❌ **failed at audit start** → ✅ **green after R1** (verified twice) |
+| Website install | `bun install` | ✅ (3 benign postinstall blocks) |
+| Working tree | `git status` | ✅ clean before and after |
+
+## 12. Unverified claims and blockers
+
+**Unverified (carried forward honestly):**
+- All lab result numbers (hit@k, cost tables, latency bands) are **session-measured values from earlier rounds without stored artifacts** — Phase 5 re-measures the flagship ten with artifacts, or marks them illustrative.
+- GitHub-displayed star counts in BENCHMARK_RESEARCH.md drift by design; the durable facts there are structural.
+- "232 flashcards" counts `> `-prefixed lines; prose cards without the prefix would be missed — accepted as the mechanical definition, documented here.
+
+**Blockers / maintainer decisions made without guidance (flagged):**
+1. **Branch policy:** the mission says "work in a dedicated branch… before destructive changes, obtain approval," but also demands 250+ one-by-one pushes to the account's repo. Maintainer's standing instruction (all rounds so far, repeated in this session's message) is push-to-main one-by-one — followed; no force-push, no history rewrite.
+2. **Token rotation:** the GitHub token was shared in plaintext chat (twice). The agent cannot rotate it; the maintainer should.
+3. **Issue publication:** Phase 9 issue templates are prepared in-repo; **no GitHub issues will be opened** without explicit maintainer authorization, per mission §11.
