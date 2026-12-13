@@ -9,7 +9,7 @@ export default function CodingPage() {
       collection="coding"
       heading="Coding Problems"
       blurb="12 interview-style coding problems — candidate generation, hybrid fusion, injection fuzzers, cost optimizers. Full specs on GitHub."
-      detailPath={(d) => `/interview/coding/${d.slug}`}
+      variant="coding"
     />
   );
 }
