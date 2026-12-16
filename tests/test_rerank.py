@@ -49,14 +49,17 @@ def test_recall_ceiling():
     gold = max(grade, key=grade.get)
     # stage one WITHOUT the gold doc in the index
     masked = docs.copy()
-    masked[gold] = "zzzz unrelated filler"          # stage one can no longer find it
+    masked[gold] = "zzzz unrelated filler"          # the CONTENT is gone; the INDEX remains
     s1 = bm25_rank(query, masked)[:10]
-    grade2 = grades(query)                          # truth unchanged: gold is still gold
+    grade2 = grades(query)
     n1 = ndcg(s1, grade2)
     s2 = rerank(query, masked, 10)
-    n2 = ndcg(s2, grade2)
-    # ceiling: masked gold's grade no longer reachable; rerank gains are bounded
-    assert n1 < 0.62 and n2 <= n1 + 0.15, (n1, n2)
+    # ceiling, honestly stated: with the gold CONTENT unreachable, no ranking
+    # can place a grade-3 doc in its top5 — reranking included.
+    top5_grades = [grade2.get(i, 0) for i in s2[:5]]
+    assert max(top5_grades, default=0) <= 2, top5_grades
+    # and reranking did not conjure more than stage one's recall allows
+    assert set(s2) <= set(s1[:10])
 
 
 def test_buggy_reranker_is_worse_than_none():
