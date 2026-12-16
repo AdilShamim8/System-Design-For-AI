@@ -1,6 +1,6 @@
 # Your Progress Tracker
 
-Fork this repo (or copy this file) and check boxes off as you go. This file is your single source of truth for where you are. Total commitment: **40 chapters · 28 labs (25 + 3 capstones) · 12 field notes · 10 question banks · 16 mock interviews · 12 coding problems**.
+Fork this repo (or copy this file) and check boxes off as you go. This file is your single source of truth for where you are. Total commitment: **49 chapters · 32 labs (29 + 3 capstones) · 12 field notes · 11 question banks · 16 mock interviews · 12 coding problems**.
 
 **Legend:** `[ ]` todo · `[x]` done · `[~]` in progress. Every module is done when all its boxes are checked AND you can complete its "explain it back" without re-reading.
 
@@ -29,6 +29,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] A.5 The 3AM Fraud Alarm (fraud detection)
 - [ ] A.6 Two Models Walk Into Production (deployment)
 - [ ] A.7 Why Did the Model Get Worse? (drift)
+- [ ] A.8 The Model That Learns on the Job (continual learning)
 
 **Labs (do each after its chapter):**
 
@@ -55,7 +56,9 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] B.5 The Second Pair of Eyes (reranking)
 - [ ] B.6 Picking the Brain You Can Afford (model selection/cost)
 - [ ] B.7 Beyond Text (multimodal)
+- [ ] B.8
 - [ ] B.8 "It Sounds Right" Is Not Good Enough (evaluation)
+- [ ] B.9 Teaching the Model to Spell (BPE from scratch)
 
 **Labs:**
 
@@ -72,7 +75,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 
 ---
 
-## Track C — Agentic System Design (8 chapters · 5 labs)
+## Track C — Agentic System Design (9 chapters · 6 labs)
 
 - [ ] C.0 The Bot That Thinks vs. The Bot That Talks
 - [ ] C.1 The Loop That Won't Stop (the agent loop)
@@ -82,6 +85,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] C.5 The Guardrail Problem
 - [ ] C.6 The Agent That Drives Your Computer
 - [ ] C.6b The Universal Adapter (MCP)
+- [ ] C.7 The Checkpoint and the Resume (durable execution)
 
 **Labs:**
 
@@ -119,6 +123,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] S.2 Design a Multi-Tenant RAG Platform
 - [ ] S.3 Design a Coding Agent
 - [ ] S.4 Design a Voice Assistant
+- [ ] S.5 The Assistant That Survives Restarts (flagship capstone)
 
 - [ ] Capstone cap1 — Ship a Customer Support AI (`labs/capstones/cap1/`)
 - [ ] Capstone cap2 — Multi-Tenant RAG Platform (`labs/capstones/cap2/`)
@@ -142,6 +147,19 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] FN-12 Bing/Sydney: the persona drift incident (2023)
 
 ---
+
+
+## Track D — Distributed Systems (5 chapters · 2 labs)
+
+- [ ] D.0 Three Copies of the Truth (replication & quorums)
+- [ ] D.1 One Key, Three Doors (consistent hashing & hot partitions)
+- [ ] D.2 The Two-Phase Promise (2PC & sagas)
+- [ ] D.3 The Committee That Cannot Lie (consensus & Raft)
+- [ ] D.4 The Log That Never Forgets (streams & exactly-once)
+- [ ] Lab d1 — the ring-sharded store
+- [ ] Lab d2 — quorums & exactly-once, measured
+
+**Track D done when:** you can derive R+W>N freshness, explain why modulo sharding is a migration bomb, narrate a Raft election with real terms, and say what exactly-once effect actually costs.
 
 ## Interview Preparation
 
