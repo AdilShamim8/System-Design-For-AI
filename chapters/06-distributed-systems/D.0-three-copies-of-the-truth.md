@@ -130,7 +130,7 @@ The bridge to the interview layer: the deepest treatment of read-your-writes in 
 
 ---
 
-**DO** — build it: [Lab d2](../../labs/labs/track-d/lab-d2/README.md) turns this chapter into a running N=3 store with R/W dials you can set, kills replicas, and measures how often stale reads actually occur.
+**DO** — build it: [Lab d2](../../labs/track-d/lab-d2/README.md) turns this chapter into a running N=3 store with R/W dials you can set, kills replicas, and measures how often stale reads actually occur.
 
 **PERFORM** — say it out loud: "My store runs single-primary with N=3, W=2, R=1. That means acknowledged writes survive one replica loss, and my reads are fast but can lag. My consistency-sensitive endpoint reads with R=2." If you can say that about *your own* system, you've got this chapter.
 

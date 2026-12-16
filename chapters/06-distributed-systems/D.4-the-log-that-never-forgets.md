@@ -69,7 +69,7 @@ The moment your consumer's effect is external — writes to Postgres, an HTTP ca
 ## Where you'll meet this in the AI stack
 
 - **Ingestion → index** is the canonical log pipeline (the [S.5](../05-design-studio/S.5-the-assistant-that-survives-restarts.md) capstone is built on it). Re-embedding a corpus after a model upgrade is *rewinding an offset*, not a re-crawl.
-- **Feature pipelines.** A.1's online features are events computed from logs; the log is what lets you backfill a new feature for last month (point-in-time correctness — the leakage protection from [lab a3](../../labs/labs/track-a/lab-a3/README.md) — is only possible because the log remembers the past as it was, not as it is now).
+- **Feature pipelines.** A.1's online features are events computed from logs; the log is what lets you backfill a new feature for last month (point-in-time correctness — the leakage protection from [lab a3](../../labs/track-a/lab-a3/README.md) — is only possible because the log remembers the past as it was, not as it is now).
 - **Billing.** Token-usage events on a log; the billing job is a consumer; exactly-once *billing* is dedupe-keyed aggregation, because money must be exactly-once even though delivery never is.
 - **Agent telemetry.** Every tool call as an event: replayable incident analysis (X.3's post-mortems become "seek to 14:02 and watch"), and the audit trail regulators will ask for.
 - **Feedback loops.** Clicks/impressions as events feed both training (A.2's spiral) and evaluation (B.8's regression suite) from the same log — one substrate, two consumer groups, zero producer changes.
@@ -84,7 +84,7 @@ The moment your consumer's effect is external — writes to Postgres, an HTTP ca
 
 ---
 
-**DO** — [lab d2](../../labs/labs/track-d/lab-d2/README.md)'s final section builds a two-stage log pipeline with a crash-injecting consumer; you'll watch duplicates appear without dedupe and disappear with an event-ID table.
+**DO** — [lab d2](../../labs/track-d/lab-d2/README.md)'s final section builds a two-stage log pipeline with a crash-injecting consumer; you'll watch duplicates appear without dedupe and disappear with an event-ID table.
 
 **PERFORM** — Q-DS-7 through Q-DS-9 in the [distributed-systems bank](../../interview-prep/07-distributed-systems-questions.md) grade exactly-once narration, consumer-lag budgeting, and partition-key choice.
 

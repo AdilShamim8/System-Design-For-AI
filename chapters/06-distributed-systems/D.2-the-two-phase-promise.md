@@ -114,7 +114,7 @@ The rule of thumb this course endorses: **use atomic commit when all the data li
 
 ---
 
-**DO** — extend it: [lab d1](../../labs/labs/track-d/lab-d1/README.md)'s final exercise wraps a two-store write in both patterns and kills the coordinator between phases; you'll watch the 2PC path block and the saga path compensate.
+**DO** — extend it: [lab d1](../../labs/track-d/lab-d1/README.md)'s final exercise wraps a two-store write in both patterns and kills the coordinator between phases; you'll watch the 2PC path block and the saga path compensate.
 
 **PERFORM** — whiteboard exercise: take the billing story above, draw both protocols on the board, and explain to an imaginary skeptical staff engineer why you picked the saga. (Q-DS-3 in the new [distributed-systems bank](../../interview-prep/07-distributed-systems-questions.md) grades this exact performance.)
 

@@ -88,7 +88,7 @@ You rarely *run* Raft; you rent it. But you should know when you're leaning on i
 
 ---
 
-**DO** — [lab d1](../../labs/labs/track-d/lab-d1/README.md)'s consensus exercise runs a term-based mini-election with three simulated nodes and a partition you control: you'll watch the minority side refuse writes (the correct behavior!) and the returning ex-leader discard its uncommitted entries.
+**DO** — [lab d1](../../labs/track-d/lab-d1/README.md)'s consensus exercise runs a term-based mini-election with three simulated nodes and a partition you control: you'll watch the minority side refuse writes (the correct behavior!) and the returning ex-leader discard its uncommitted entries.
 
 **PERFORM** — Q-DS-5 and Q-DS-6 in the [distributed-systems bank](../../interview-prep/07-distributed-systems-questions.md) ask you to narrate a full election and to explain, to a skeptical interviewer, why "just use heartbeats" is not an answer.
 

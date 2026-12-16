@@ -76,11 +76,11 @@ Even a perfectly balanced ring gives you balanced *storage*, not balanced *load*
 1. **Salting hot keys.** `big-tenant:events` becomes `big-tenant:events:{0..9}` — ten keys, ten partitions, ten times the peak capacity. Cost: reads that need *all* of the tenant's events now scatter-gather 10 partitions and merge. You've traded hot-spot throughput for read fan-out — the same trade the sharded-inverted-index makes in [B.3](../02-genai-system-design/B.3-the-librarians-competition.md).
 2. **Load-aware placement.** The cluster tracks per-vnode QPS and moves hot vnodes to idle machines (vnodes make this move small — that's why they exist).
 3. **Tiered caching in front of the shard.** The hot partition is hot *because* everyone asks the same question; a cache converts that repetition into hits. Works until the hot key changes — then the cache floods misses at the same shard (the thundering herd from [0.4](../00-start-here/0.4-networks-apis-and-the-request.md)'s retry-storm discussion).
-4. **Admission control at the front door.** When the shard is saturated anyway, reject or queue early rather than piling latency — the bounded-queue ladder from [lab x3](../../labs/labs/cross-cutting/lab-x3/README.md) is the same mechanism pointed at shard overload.
+4. **Admission control at the front door.** When the shard is saturated anyway, reject or queue early rather than piling latency — the bounded-queue ladder from [lab x3](../../labs/cross-cutting/lab-x3/README.md) is the same mechanism pointed at shard overload.
 
 ## Where you'll meet this in the AI stack
 
-- **Vector databases** (FAISS IVF's `nlist`, Milvus, Vespa, pgvector with declarative sharding): the IVF clusters you met in [lab a5](../../labs/labs/track-a/lab-a5/README.md) are shards in miniature — and the `nprobe` setting is a per-query *scatter-gather fan-out* decision, the same trade as salting.
+- **Vector databases** (FAISS IVF's `nlist`, Milvus, Vespa, pgvector with declarative sharding): the IVF clusters you met in [lab a5](../../labs/track-a/lab-a5/README.md) are shards in miniature — and the `nprobe` setting is a per-query *scatter-gather fan-out* decision, the same trade as salting.
 - **Kafka partitions.** A topic's partitions are a ring (Kafka uses keyed assignment rather than hashing, but the hot-key problem is identical: one `customer_id` key → one partition → one consumer's queue grows unboundedly while others idle).
 - **Feature stores.** Entity keys (`user_id`) shard the online store. The whale users — the ones your business cares most about — are precisely the skewed keys. Salt or accept their partition sizing.
 - **Agent scratch state.** C.7's durable checkpoints shard by `episode_id`. One long-running, tool-heavy episode is a hot key; state stores cap per-episode size and spill to blob storage — a per-key TTL/size limit, not a ring problem, but the same "one key, all the traffic" shape.
@@ -88,14 +88,14 @@ Even a perfectly balanced ring gives you balanced *storage*, not balanced *load*
 ## The five questions this chapter should have planted
 
 1. What rule maps my keys to my machines — and does that rule depend on the *count* of machines? (If yes, resizes are migrations.)
-2. When I add a node, what fraction of data moves, and who told me so? (~1/N for a ring with vnodes; measure it — that's [lab d1](../../labs/labs/track-d/lab-d1/README.md)'s core assertion.)
+2. When I add a node, what fraction of data moves, and who told me so? (~1/N for a ring with vnodes; measure it — that's [lab d1](../../labs/track-d/lab-d1/README.md)'s core assertion.)
 3. Are my vnodes spread enough that storage is even? (Check the min/max vnode arc spread, not the average.)
 4. What's my hottest key right now, and which partition holds it? (If you can't answer from a dashboard, the first outage will answer it for you.)
 5. When that key gets 100× hotter, which mitigation fires first — salt, move, cache, or reject — and who decided?
 
 ---
 
-**DO** — build it: [Lab d1](../../labs/labs/track-d/lab-d1/README.md) builds `distkv`, a ring-sharded key-value store with vnodes; you'll measure the ~1/N remap claim yourself and break it with a hot key.
+**DO** — build it: [Lab d1](../../labs/track-d/lab-d1/README.md) builds `distkv`, a ring-sharded key-value store with vnodes; you'll measure the ~1/N remap claim yourself and break it with a hot key.
 
 **PERFORM** — say it out loud: "We ring-hash with 150 vnodes per node, so a resize moves ~1/N of keys and the hottest arc is bounded by vnode size. Our hottest key is tenant 881; at 10× its current QPS the plan is salting to 16 sub-keys and accepting the read fan-out."
 
