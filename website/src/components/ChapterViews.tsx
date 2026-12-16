@@ -15,7 +15,7 @@ export type Chapter = {
 };
 type Track = { dir: string; id: string; label: string; color: string };
 
-const TRACK_ORDER = ["foundations", "ml", "genai", "agentic", "cross-cutting", "capstone"];
+const TRACK_ORDER = ["foundations", "ml", "genai", "agentic", "cross-cutting", "capstone", "distributed"];
 
 export function ChapterIndex() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -128,6 +128,7 @@ const TRACK_BADGE: Record<string, string> = {
   agentic: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
   "cross-cutting": "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
   capstone: "bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300",
+  distributed: "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
 };
 
 export function ChapterReader({ slug }: { slug: string }) {
