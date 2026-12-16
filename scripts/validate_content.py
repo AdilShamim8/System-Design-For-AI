@@ -22,7 +22,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 REQUIRED = ["chapter_id", "title", "topic", "track", "bloom_stage",
             "est_read_minutes", "prerequisites", "teaching_goal", "status", "last_updated"]
-TRACKS = {"foundations", "ml", "genai", "agentic", "cross-cutting", "studio", "capstone"}
+TRACKS = {"foundations", "ml", "genai", "agentic", "cross-cutting", "studio", "capstone", "distributed"}
 STATUS = {"draft", "stable", "retired"}
 failures = []
 notes = []
