@@ -1,0 +1,218 @@
+# research/source-registry.yaml — verified sources for the research-driven upgrade
+# Every entry was verified on 2026-12-16 against public catalog listings, publisher
+# metadata, and the authors' official sites. NO authenticated/paywalled book content
+# was accessed, copied, or paraphrased. Books serve as concept lineages only; all
+# explanations, examples, diagrams, and code in this repository are original.
+# Integrity rules: never invent a chapter title, page number, or quotation. Anything
+# not confirmed is marked UNVERIFIED.
+
+books:
+  - id: ddia-2e
+    title: "Designing Data-Intensive Applications, 2nd Edition"
+    subtitle: "The Big Ideas Behind Reliable, Scalable, and Maintainable Systems"
+    authors: ["Martin Kleppmann", "Chris Riccomini"]
+    publisher: "O'Reilly Media"
+    edition: "2nd Edition"
+    publication_status: "Published (final release)"
+    publication_date: "2026-03"
+    pages: 672
+    ebook_isbn: "9781098119058"
+    print_isbn: "9781098119065"
+    source_url: "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
+    access_status: "public catalog + TOC only (direct fetches bot-blocked; verified via indexed catalog listings and martin.kleppmann.com)"
+    verified_toc:  # chapter titles transcribed from the public O'Reilly catalog TOC
+      - "1. Trade-Offs in Data Systems Architecture"
+      - "2. Defining Nonfunctional Requirements"
+      - "3. Data Models and Query Languages"
+      - "4. Storage and Retrieval"
+      - "5. Encoding and Evolution"
+      - "6. Replication"
+      - "7. Sharding"
+      - "8. Transactions"
+      - "9. The Trouble with Distributed Systems"
+      - "10. Consistency and Consensus"
+      - "11. Batch Processing"
+      - "12. Stream Processing"
+      - "13. A Philosophy of Streaming Systems"
+      - "14. Doing the Right Thing"
+    companion_repo:
+      url: "https://github.com/ept/ddia-references"
+      license: "CC BY-NC 4.0"
+      usage: "reference links only; not copied (and it tracks the 1st edition)"
+    concepts_used_for:  # lineage only — all our content is original
+      - { chapter: "D.0", concept: "replication modes, quorum reads/writes, leader failure (ch. 6 lineage)" }
+      - { chapter: "D.1", concept: "sharding, consistent hashing, hot spots (ch. 7 lineage)" }
+      - { chapter: "D.2", concept: "distributed transactions, 2PC, sagas (ch. 8 lineage)" }
+      - { chapter: "D.3", concept: "consensus, Raft (ch. 10 lineage)" }
+      - { chapter: "D.4", concept: "stream processing, exactly-once (ch. 12 lineage)" }
+    verification_date: "2026-12-16"
+
+  - id: dmls
+    title: "Designing Machine Learning Systems"
+    subtitle: "An Iterative Process for Production-Ready Applications"
+    authors: ["Chip Huyen"]
+    publisher: "O'Reilly Media"
+    edition: "1st Edition"
+    publication_status: "Published"
+    publication_date: "2022-05"
+    pages: 386
+    ebook_isbn: "9781098107956"
+    print_isbn: "9781098107963"
+    source_url: "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/"
+    access_status: "public catalog + TOC only"
+    verified_toc:
+      - "1. Overview of Machine Learning Systems"
+      - "2. Introduction to Machine Learning Systems Design"
+      - "3. Data Engineering Fundamentals"
+      - "4. Training Data"
+      - "5. Feature Engineering"
+      - "6. Model Development and Offline Evaluation"
+      - "7. Model Deployment and Prediction Service"
+      - "8. Data Distribution Shifts and Monitoring"
+      - "9. Continual Learning and Test in Production"
+      - "10. Infrastructure and Tooling for MLOps"
+      - "11. The Human Side of Machine Learning"
+    companion_repo:
+      url: "https://github.com/chiphuyen/dmls-book"
+      license: "none — all rights reserved (no LICENSE file)"
+      usage: "NOT used as a source beyond confirming the TOC; no content copied"
+    concepts_used_for:
+      - { chapter: "A.8", concept: "continual learning, test in production (ch. 9 lineage)" }
+    verification_date: "2026-12-16"
+
+  - id: llm-engineers-handbook
+    title: "LLM Engineer's Handbook"
+    subtitle: "Master the art of engineering large language models from concept to production"
+    authors: ["Paul Iusztin", "Maxime Labonne"]
+    publisher: "Packt Publishing (distributed on the O'Reilly platform)"
+    edition: "1st Edition"
+    publication_status: "Published"
+    publication_date: "2024-10-22"
+    pages: 522
+    source_url: "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/"
+    access_status: "public catalog + TOC + Packt's official preview PDF only"
+    verified_toc:
+      - "1. Understanding the LLM Twin Concept and Architecture"
+      - "2. Tooling and Installation"
+      - "3. Data Engineering"
+      - "4. RAG Feature Pipeline"
+      - "5. Supervised Fine-tuning"
+      - "6. Fine-tuning with Preference Alignment"
+      - "7. Evaluating LLMs"
+      - "8. Inference Optimization"
+      - "9. RAG Inference Pipeline"
+      - "10. Inference Pipeline Deployment"
+      - "11. MLOps and LLMOps"
+      - "Appendix: MLOps Principles"
+    companion_repo:
+      url: "https://github.com/PacktPublishing/LLM-Engineers-Handbook"
+      license: "MIT"
+      usage: "license checked; architecture ideas (LLM Twin end-to-end shape) studied for our ORIGINAL capstone design — no code copied"
+    concepts_used_for:
+      - { chapter: "S.5", concept: "end-to-end LLM system architecture, feature vs inference pipelines (ch. 1/4/9 lineage)" }
+    verification_date: "2026-12-16"
+
+  - id: ai-engineering
+    title: "AI Engineering"
+    subtitle: "Building Applications with Foundation Models"
+    authors: ["Chip Huyen"]
+    publisher: "O'Reilly Media"
+    edition: "1st Edition"
+    publication_status: "Published"
+    publication_date: "2025-01-07"
+    pages: 532
+    ebook_isbn: "9781098166298"
+    print_isbn: "9781098166304"
+    source_url: "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+    access_status: "public catalog + TOC only (TOC cross-checked against the author's own ToC.md in chiphuyen/aie-book)"
+    verified_toc:
+      - "1. Introduction to Building AI Applications with Foundation Models"
+      - "2. Understanding Foundation Models"
+      - "3. Evaluation Methodology"
+      - "4. Evaluate AI Systems"
+      - "5. Prompt Engineering"
+      - "6. RAG and Agents"
+      - "7. Finetuning"
+      - "8. Dataset Engineering"
+      - "9. Inference Optimization"
+      - "10. AI Engineering Architecture and User Feedback"
+    companion_repo:
+      url: "https://github.com/chiphuyen/aie-book"
+      license: "none — all rights reserved (no LICENSE file)"
+      usage: "NOT used as a source beyond confirming the TOC; no content copied"
+    concepts_used_for:
+      - { chapter: "B.9", concept: "tokenization mechanics framing (ch. 2 lineage)" }
+      - { chapter: "S.5", concept: "AI engineering architecture, user feedback loops (ch. 10 lineage)" }
+    verification_date: "2026-12-16"
+
+  - id: agentic-reliability-engineering
+    title: "Agentic Reliability Engineering"
+    subtitle: "Building Agentic Systems that Think, Adapt, and Recover"
+    authors: ["Dávid Jámbor"]
+    publisher: "O'Reilly Media"
+    edition: "1st Edition"
+    publication_status: "Published on the O'Reilly platform (2026-12); print street date 2027-01-12"
+    pages: 429
+    product_id: "0642572294809 (O'Reilly product ID, not an ISBN)"
+    print_isbn: "9798341673137"
+    source_url: "https://www.oreilly.com/library/view/agentic-reliability-engineering/0642572294809/"
+    access_status: "public catalog + TOC only"
+    verified_toc:
+      - "1. The Shift to Agentic Engineering"
+      - "2. Foundations of Agentic Observability"
+      - "3. The Agentic Resilience Engine"
+      - "4. The Agentic Reliability Architecture"
+      - "5. Agent-Driven Incident Response Pipeline"
+      - "6. From Change to Confidence: Agentic Delivery Pipelines"
+      - "7. Autonomous Chaos Engineering"
+      - "8. Observability Augmentation and Preincident Intelligence"
+      - "9. Decision Intelligence"
+      - "10. Agent Reasoning Patterns"
+      - "11. Governed Autonomy"
+      - "12. Simulation-Driven Reliability"
+      - "13. Agentic Identity and the SRE-to-ARE Operating Model"
+      - "14. The Multiagent Reliability Architecture"
+      - "15. The Agentic Reliability Ecosystem"
+    verified_parts:
+      - "I. Why Reliability Must Evolve (ch. 1-3)"
+      - "II. Applying Agentic Reliability to Core Workflows (ch. 4-8)"
+      - "III. Making Systems Reason (ch. 9-12)"
+      - "IV. From SRE to ARE (ch. 13-15)"
+    companion_repo:
+      url: null
+      license: "N/A — no public companion repository exists (verified 2026-12-16)"
+      usage: "N/A"
+    concepts_used_for:
+      - { chapter: "C.7", concept: "reliability engineering for agents: resilience, recovery, observability (Part II lineage — concepts only)" }
+    verification_date: "2026-12-16"
+
+# ---------- primary sources used directly (openly verifiable) ----------
+primary_sources:
+  - id: raft-paper
+    title: "In Search of an Understandable Consensus Algorithm (Extended Version)"
+    authors: ["Diego Ongaro", "John Ousterhout"]
+    venue: "Stanford University (USENIX ATC 2014 talk companion)"
+    source_url: "https://raft.github.io/raft.pdf"
+    license: "free academic preprint; cited, not copied"
+    used_for: { chapter: "D.3", note: "Raft terms (leader, term, log, election timeout) explained in our own words with original diagrams" }
+  - id: dynamo-paper
+    title: "Dynamo: Amazon's Highly Available Key-value Store"
+    authors: ["Giuseppe DeCandia et al."]
+    venue: "SOSP 2007"
+    source_url: "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp-2007.pdf"
+    license: "free academic paper; cited, not copied"
+    used_for: { chapter: "D.1", note: "consistent hashing lineage; our implementation and diagrams are original" }
+  - id: kafka-exactly-once
+    title: "Exactly-once Semantics in Apache Kafka"
+    authors: ["Confluent (engineering blog)"]
+    source_url: "https://www.confluent.io/blog/exactly-once-semantics-are-here-are-they-here/"
+    license: "public blog post; cited, not copied"
+    used_for: { chapter: "D.4", note: "idempotent producer + transactional consumer framing" }
+
+# ---------- access-integrity statement ----------
+integrity:
+  - "No book chapters, sections, exercises, diagrams, or code were copied or reproduced."
+  - "No chapter-by-chapter paraphrases that could substitute for any book."
+  - "Companion repositories were license-checked: MIT (LLM Engineer's Handbook) permits study; unlicensed repos (dmls-book, aie-book) were used only to CONFIRM public TOCs, never as content sources."
+  - "Direct oreilly.com fetches are bot-blocked from this environment; verification used search-indexed catalog listings, the authors' official sites, publisher metadata, and Packt's official preview. Marked access_status reflects that."
+  - "Unverified items: foreword authors of the LLM Engineer's Handbook; whether the DDIA 2e print edition has physical part dividers. Neither affects any claim in our content."
