@@ -1,17 +1,18 @@
 # Your Progress Tracker
 
-Fork this repo (or copy this file) and check boxes off as you go. This file is your single source of truth for where you are. Total commitment: **38 chapters · 28 labs (25 + 3 capstones) · 12 field notes · 10 question banks · 16 mock interviews · 12 coding problems**.
+Fork this repo (or copy this file) and check boxes off as you go. This file is your single source of truth for where you are. Total commitment: **40 chapters · 28 labs (25 + 3 capstones) · 12 field notes · 10 question banks · 16 mock interviews · 12 coding problems**.
 
 **Legend:** `[ ]` todo · `[x]` done · `[~]` in progress. Every module is done when all its boxes are checked AND you can complete its "explain it back" without re-reading.
 
 ---
 
-## Module 0 — Start Here (4 chapters)
+## Module 0 — Start Here (5 chapters)
 
 - [ ] 0.0 The Friday Night Problem — what system design is
 - [ ] 0.1 Why AI Breaks Differently
 - [ ] 0.2 Six Words That Unlock Everything
 - [ ] 0.3 Boxes, Arrows, and What They're Telling You
+- [ ] 0.4 Networks, APIs, and the Request
 - [ ] Lab 0 — environment setup (`labs/setup/`)
 
 **Module 0 done when:** you can explain, without notes, the four questions every system design answers and the difference between latency and throughput with a real number for each.
@@ -71,7 +72,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 
 ---
 
-## Track C — Agentic System Design (7 chapters · 5 labs)
+## Track C — Agentic System Design (8 chapters · 5 labs)
 
 - [ ] C.0 The Bot That Thinks vs. The Bot That Talks
 - [ ] C.1 The Loop That Won't Stop (the agent loop)
@@ -80,6 +81,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] C.4 The Memory That Forgets on Purpose
 - [ ] C.5 The Guardrail Problem
 - [ ] C.6 The Agent That Drives Your Computer
+- [ ] C.6b The Universal Adapter (MCP)
 
 **Labs:**
 
