@@ -1,6 +1,6 @@
 # Labs — Learn by Doing
 
-This is where the course stops being something you read and becomes something you build. **24 labs + 3 capstones**, every one on a real-world dataset, every one ending with a system-design question — because the point of each lab is not the model, it's the system around it.
+This is where the course stops being something you read and becomes something you build. **25 labs + 3 capstones**, every one on a real-world dataset, every one ending with a system-design question — because the point of each lab is not the model, it's the system around it.
 
 > If you skip one layer of this course, don't let it be this one. Chapters make sense; labs make skill.
 
