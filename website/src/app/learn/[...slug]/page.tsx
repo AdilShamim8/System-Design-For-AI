@@ -9,7 +9,7 @@ export async function generateStaticParams() {
   const fs = await import("node:fs");
   const path = await import("node:path");
   const ROOT = path.join(process.cwd(), "..");
-  const tracks = ["00-start-here", "01-ml-system-design", "02-genai-system-design", "03-agentic-system-design", "04-cross-cutting", "05-design-studio"];
+  const tracks = ["00-start-here", "01-ml-system-design", "02-genai-system-design", "03-agentic-system-design", "04-cross-cutting", "05-design-studio", "06-distributed-systems"];
   const params: { slug: string[] }[] = [];
   for (const t of tracks) {
     const dir = path.join(ROOT, "chapters", t);
