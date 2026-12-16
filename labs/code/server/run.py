@@ -49,6 +49,7 @@ def create_app(model=None, max_concurrency: int = 4):
     model = model or FakeModel()
     semaphore = threading.Semaphore(max_concurrency)
     counters = {"served": 0, "rejected_503": 0, "queued": 0}
+    in_flight = {"now": 0}  # public replacement for semaphore._value
 
     @app.get("/health")
     def health():
@@ -68,8 +69,12 @@ def create_app(model=None, max_concurrency: int = 4):
                                 status_code=503)
         try:
             counters["served"] += 1
-            out = model.predict(payload)
-            return {"result": out, "queue_depth": max_concurrency - semaphore._value}
+            in_flight["now"] += 1
+            try:
+                out = model.predict(payload)
+                return {"result": out, "queue_depth": in_flight["now"]}
+            finally:
+                in_flight["now"] -= 1
         finally:
             semaphore.release()
 
