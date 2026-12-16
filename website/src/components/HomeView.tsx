@@ -17,6 +17,7 @@ const TRACKS: { id: string; label: string; desc: string; color: string; bar: str
   { id: "agentic", label: "Track C · Agentic AI", desc: "Loops, tool contracts, guardrails, memory, multi-agent.", color: "text-rose-600 dark:text-rose-400", bar: "bg-rose-500" },
   { id: "cross-cutting", label: "Cross-Cutting", desc: "Observability, cost, deployment, incident response.", color: "text-violet-600 dark:text-violet-400", bar: "bg-violet-500" },
   { id: "capstone", label: "Capstone Studio", desc: "Ship something real: support bot, platform, coding agent.", color: "text-cyan-600 dark:text-cyan-400", bar: "bg-cyan-500" },
+  { id: "distributed", label: "Track D · Distributed Systems", desc: "Replication, quorums, hashing, 2PC, Raft, streams — the substrate.", color: "text-slate-600 dark:text-slate-300", bar: "bg-slate-500" },
 ];
 
 const PATHS = [
