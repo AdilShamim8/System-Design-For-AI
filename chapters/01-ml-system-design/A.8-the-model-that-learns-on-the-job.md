@@ -30,7 +30,7 @@ The table's last column is the real decision variable. Scheduled retraining is *
 
 ## Why online learning is rare (the honest catalog)
 
-**Feedback-loop speed cuts both ways.** [A.2](A.2-the-recommender-echo-chamber.md)'s popularity spiral tightens when the model updates per-impression: the model amplifies what it just showed, users click what was shown, the loop compounds *within hours*. Batch retraining is a natural circuit breaker — the loop still turns, but at human-observable speed.
+**Feedback-loop speed cuts both ways.** [A.2](A.2-the-front-page-mind-reader.md)'s popularity spiral tightens when the model updates per-impression: the model amplifies what it just showed, users click what was shown, the loop compounds *within hours*. Batch retraining is a natural circuit breaker — the loop still turns, but at human-observable speed.
 
 **Data quality has no editor.** Online updates consume *whatever arrives*: bots, outages, a stuck client double-clicking, an upstream schema change quietly emitting zeros. In batch retraining, the training-data suite (lab a3's leakage checks) filters this; online, a poisoned hour of traffic is a poisoned model. You must build the filters *inline*, under the same latency budget as serving.
 
@@ -49,7 +49,7 @@ Before choosing a regime, answer in order:
 3. **What's the rollback story for a bad update?** Regime 1: promote the previous registry version — minutes. Regime 2: you must snapshot weights on a schedule and detect degradation from *live* metrics alone, which means your monitoring SLOs are now your safety system. If you can't answer this question crisply, you haven't earned regime 2.
 4. **Who audits the learning?** Regulated domains (credit, health) often require explainable *training data provenance* per decision — trivially satisfiable by batch, painful online.
 
-**The modern compromise that keeps winning:** batch-retrain the model (regime 1) + online-update everything *around* it (regime 3): retrieval corpus, trending features, exploration quotas, thresholds, and — in the GenAI stack — [B.6](../02-genai-system-design/B.6-the-fine-tuning-fork-in-the-road.md)'s prompt/cache/routing configs. You get most of the freshness at a fraction of the risk, because everything that changes fast is *inspectable and reversible by configuration*, not by gradient.
+**The modern compromise that keeps winning:** batch-retrain the model (regime 1) + online-update everything *around* it (regime 3): retrieval corpus, trending features, exploration quotas, thresholds, and — in the GenAI stack — [B.6](../02-genai-system-design/B.6-picking-the-brain-you-can-afford.md)'s prompt/cache/routing configs. You get most of the freshness at a fraction of the risk, because everything that changes fast is *inspectable and reversible by configuration*, not by gradient.
 
 ## Where this lands in the AI stack
 

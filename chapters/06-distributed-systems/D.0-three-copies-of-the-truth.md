@@ -91,7 +91,7 @@ Common configurations and what they trade:
 | R=N, W=1 | write one, read all | durable writes | a dead replica halts all reads |
 | **R=W=(N+1)/2** | majority both ways | consistency that survives ⌊N/2⌋ failures | +1 RTT of latency vs single node |
 
-The majority row is the workhorse: N=3 survives 1 failure, N=5 survives 2. Notice what the table is really saying: **every replication setting is a latency-vs-freshness dial**, and there is no setting that maximizes both. This is the trade-off shape the whole course keeps finding — the same shape as [B.6](../02-genai-system-design/B.6-the-fine-tuning-fork-in-the-road.md)'s fine-tune-vs-RAG fork and [X.4](../04-cross-cutting/X.4-the-bill-nobody-warned-you-about.md)'s cost ladder.
+The majority row is the workhorse: N=3 survives 1 failure, N=5 survives 2. Notice what the table is really saying: **every replication setting is a latency-vs-freshness dial**, and there is no setting that maximizes both. This is the trade-off shape the whole course keeps finding — the same shape as [B.6](../02-genai-system-design/B.6-picking-the-brain-you-can-afford.md)'s fine-tune-vs-RAG fork and [X.4](../04-cross-cutting/X.4-the-bill-nobody-warned-you-about.md)'s cost ladder.
 
 ### When a quorum read is still stale
 
@@ -101,7 +101,7 @@ R+W>N guarantees the *last acknowledged* write is visible — eventually, and sp
 2. **Linearizability when writers overlap.** Two writers acknowledged by different quorums can both believe they won. Dynamo-class stores resolve this with vector clocks or last-write-wins (LWW) — and LWW means **a genuinely newer write can be silently overwritten by an older one whose timestamp skew won**. If that sentence bothers you, good: it's the motivation for [D.3](D.3-the-committee-that-cannot-lie.md), where we make one node per partition the legitimate leader *by election*.
 3. **Fresh reads during a failover window.** While a new primary is being chosen, in-flight writes may be rolled back or replayed.
 
-The bridge to the interview layer: the deepest treatment of read-your-writes in this course is Q-BR-9 in [the round-2 bridge bank](../../interview-prep/06b-classical-bridge-questions-round2.md), which walks a RAG citation-freshness scenario on top of exactly this arithmetic.
+The bridge to the interview layer: the deepest treatment of read-your-writes in this course is Q-BR-9 in [the round-2 bridge bank](../../interview-prep/06-classical-bridge-questions-round2.md), which walks a RAG citation-freshness scenario on top of exactly this arithmetic.
 
 ## Failure modes to be able to name
 
@@ -117,7 +117,7 @@ The bridge to the interview layer: the deepest treatment of read-your-writes in 
 
 - **Vector databases.** A RAG index at production scale shards across nodes (that's [D.1](D.1-one-key-three-doors.md)) and replicates each shard; the freshness of "did last night's document re-index make it to my query?" is exactly a quorum/replication-lag question. Case study [09](../../case-studies/09-semi-supervised-platform.md)'s freshness SLO is a replication-lag budget in disguise.
 - **Agent state.** C.7's durable agent checkpoints are replicated writes with the same quorum arithmetic — "did my checkpoint land on 2 of 3 storage nodes before the process died?"
-- **Feature stores.** A.1's online/offline tables are a replication problem wearing a different hat: the offline (training) copy and online (serving) copy must not diverge silently, or you get training/serving skew — which is drift's evil twin (see [A.1](../01-ml-system-design/A.1-the-recipe-box.md)).
+- **Feature stores.** A.1's online/offline tables are a replication problem wearing a different hat: the offline (training) copy and online (serving) copy must not diverge silently, or you get training/serving skew — which is drift's evil twin (see [A.1](../01-ml-system-design/A.1-the-recipe-box-everyone-cooks-from.md)).
 - **Model registries.** X.0's registry is a small metadata store, but it's usually *the* thing that must never lose a write — teams over-replicate it (N=5) precisely because a lost "promote model X" record is a silent production incident.
 
 ## The five questions this chapter should have planted

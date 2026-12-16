@@ -79,7 +79,7 @@ Now you can *explain* the artifacts instead of laughing at them:
 - **Cost.** [X.4](../04-cross-cutting/X.4-the-bill-nobody-warned-you-about.md)'s metering starts at the tokenizer: you cannot estimate a bill without the exact tokenizer, because "4 characters per token" is an English average, not a law.
 - **Context budget.** B.2's context window arithmetic — how many retrieved chunks fit — is decided in tokens, so chunking strategies (lab b3) inherit tokenizer behavior: code and tables tokenize differently than prose (more boundary symbols, shorter merges).
 - **Retrieval.** BM25 over *subword* tokens rescues morphological mismatch ("running" → "run"+"ing" matches "runs" → "run"+"s") — one reason subword analyzers are the default in real search stacks.
-- **Prompt caching.** [B.6](B.6-the-fine-tuning-fork-in-the-road.md)'s cache economics depend on the *shared prefix being token-identical* — a tokenizer that merges differently after a one-character change (rare, but real) quietly breaks your cache hit rate.
+- **Prompt caching.** [B.6](B.6-picking-the-brain-you-can-afford.md)'s cache economics depend on the *shared prefix being token-identical* — a tokenizer that merges differently after a one-character change (rare, but real) quietly breaks your cache hit rate.
 - **Security.** Token-boundary confusion is a documented prompt-injection vector (splitting forbidden strings across tokens so they re-form after detokenization) — the sanitizer must run on *text*, not on token counts ([C.5](../03-agentic-system-design/C.5-the-guardrail-problem.md)).
 
 ## The five questions this chapter should have planted

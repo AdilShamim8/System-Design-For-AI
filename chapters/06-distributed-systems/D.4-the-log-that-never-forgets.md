@@ -48,7 +48,7 @@ An **event-driven** system is one where stages communicate by appending facts to
 
 What you gain: **decoupling, buffering, replay, fan-out.** What you pay (the honest column):
 
-1. **Eventual consistency everywhere.** "Uploaded" and "indexed" are seconds apart by design. UIs need the PENDING states from [D.2](D.2-the-two-phase-promise.md), and readers must tolerate staleness — or consult the store with the freshness SLO that [case study 09](../../case-studies/09-semi-supervised-platform.md) budgets.
+1. **Eventual consistency everywhere.** "Uploaded" and "indexed" are seconds apart by design. UIs need the PENDING states from [D.2](D.2-the-two-phase-promise.md), and readers must tolerate staleness — or consult the store with the freshness SLO that [case study 09](../../case-studies/09-ai-search-engine.md) budgets.
 2. **Debugging becomes archaeology.** No single stack trace crosses an event boundary. You need the correlation IDs from [X.3](../04-cross-cutting/X.3-the-stethoscope-on-the-system.md) on every event, or incidents become un-investigable.
 3. **Schema evolution.** Events are contracts between teams that don't talk daily. A renamed field breaks a consumer you forgot existed. Evolve additively (new optional fields yes, renames no), or version event types.
 4. **Ordering is per-key, not global.** A log with partitions (Kafka) guarantees order *within* a partition, and keys choose partitions (D.1's ring again). Events about the same document must share a key or the "update" may be processed before the "create."
