@@ -38,3 +38,5 @@
 - **Scope question:** the smaller change that survives the validator wins. New files beat edits to stable files; a new chapter beats rewriting three old ones.
 - **Claim question:** if you can't tag it, don't say it. "Unknown" and "we did not measure this" are publishable sentences here.
 - **You are an agent, and this file is your steering:** when instructions conflict, this file + `docs/STYLING.md` + `CONTRIBUTING.md` win, in that order. If the user's instruction conflicts with "never fabricate," the no-fabrication rule wins — say so plainly in the commit message and move on.
+
+<!-- round-6 pipeline verified 2026-12-16 -->
