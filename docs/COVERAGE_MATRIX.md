@@ -62,10 +62,10 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 | Concept | Status | Where |
 |---|---|---|
 | Agent loops | ✅ | `C.1`, lab c1, diagrams 04 |
-| Planning | ✅ | `C.2`, Q-AG-3 |
+| Planning | 🟡 | `C.1` (loop-phase planning) — decomposition depth is backlog |
 | Tool calling & contracts | ✅ | lab c2 (the six-item contract) |
 | Memory & state | ✅ | `C.4`, Q-AG-9 |
-| Durable execution | ✅ | Q-AG-13, mock 8 |
+| Durable execution | ❌→✅ | `C.7` (round 6), lab c6, `labs/code/durable_agent` — was falsely ✅ (citations didn't resolve) |
 | Orchestration | ✅ | `C.3`, diagrams 05 |
 | Multi-agent | ✅ | `C.3`, Q-AG-11 |
 | Human approval gates | ✅ | c2's grid, mock 8 |
