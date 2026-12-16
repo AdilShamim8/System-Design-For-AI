@@ -115,7 +115,7 @@ The bridge to the interview layer: the deepest treatment of read-your-writes in 
 
 ## Where you'll meet this in the AI stack
 
-- **Vector databases.** A RAG index at production scale shards across nodes (that's [D.1](D.1-one-key-three-doors.md)) and replicates each shard; the freshness of "did last night's document re-index make it to my query?" is exactly a quorum/replication-lag question. Case study [09](../../case-studies/09-semi-supervised-platform.md)'s freshness SLO is a replication-lag budget in disguise.
+- **Vector databases.** A RAG index at production scale shards across nodes (that's [D.1](D.1-one-key-three-doors.md)) and replicates each shard; the freshness of "did last night's document re-index make it to my query?" is exactly a quorum/replication-lag question. Case study [09](../../case-studies/03-enterprise-rag-platform.md)'s freshness SLO is a replication-lag budget in disguise.
 - **Agent state.** C.7's durable agent checkpoints are replicated writes with the same quorum arithmetic — "did my checkpoint land on 2 of 3 storage nodes before the process died?"
 - **Feature stores.** A.1's online/offline tables are a replication problem wearing a different hat: the offline (training) copy and online (serving) copy must not diverge silently, or you get training/serving skew — which is drift's evil twin (see [A.1](../01-ml-system-design/A.1-the-recipe-box-everyone-cooks-from.md)).
 - **Model registries.** X.0's registry is a small metadata store, but it's usually *the* thing that must never lose a write — teams over-replicate it (N=5) precisely because a lost "promote model X" record is a silent production incident.
