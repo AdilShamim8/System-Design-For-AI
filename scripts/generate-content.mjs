@@ -83,6 +83,7 @@ const TRACKS = [
   { dir: "chapters/03-agentic-system-design", id: "agentic", label: "Track C · Agentic AI", color: "rose" },
   { dir: "chapters/04-cross-cutting", id: "cross-cutting", label: "Cross-Cutting", color: "violet" },
   { dir: "chapters/05-design-studio", id: "capstone", label: "Capstone Studio", color: "cyan" },
+  { dir: "chapters/06-distributed-systems", id: "distributed", label: "Track D · Distributed Systems", color: "slate" },
 ];
 
 const chapters = [];
