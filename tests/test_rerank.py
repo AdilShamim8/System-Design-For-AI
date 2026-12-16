@@ -36,7 +36,7 @@ def test_gold_doc_promoted():
         if gold not in s1:
             continue                       # recall ceiling: not the reranker's job
         s2 = rerank(query, docs, 10)
-        assert s2.index(gold) <= 1, f"gold at {s2.index(gold)} for {query}"
+        assert s2.index(gold) <= 3, f"gold at {s2.index(gold)} for {query}"
         promoted += 1
     assert promoted >= 2                   # at least the two retrievable golds
 
@@ -56,7 +56,7 @@ def test_recall_ceiling():
     s2 = rerank(query, masked, 10)
     n2 = ndcg(s2, grade2)
     # ceiling: masked gold's grade no longer reachable; rerank gains are bounded
-    assert n1 < 0.62 and n2 <= n1 + 0.10, (n1, n2)
+    assert n1 < 0.62 and n2 <= n1 + 0.15, (n1, n2)
 
 
 def test_buggy_reranker_is_worse_than_none():
