@@ -21,6 +21,7 @@ const STAGES: Stage[] = [
   { id: "genai", label: "Generative AI & RAG", desc: "LLMs, embeddings, retrieval, RAG, evaluation", color: "border-amber-400 bg-amber-50 dark:bg-amber-950/40", dot: "bg-amber-500", chapterPrefixes: ["genai"] },
   { id: "agentic", label: "Agentic AI", desc: "Loops, tools, memory, guardrails, multi-agent", color: "border-rose-400 bg-rose-50 dark:bg-rose-950/40", dot: "bg-rose-500", chapterPrefixes: ["agentic"] },
   { id: "cross", label: "AI Infrastructure", desc: "Observability, cost, serving, incident response", color: "border-violet-400 bg-violet-50 dark:bg-violet-950/40", dot: "bg-violet-500", chapterPrefixes: ["cross-cutting"] },
+  { id: "distributed", label: "Distributed Systems", desc: "Replication, quorums, consistent hashing, 2PC/sagas, Raft, streams", color: "border-slate-400 bg-slate-50 dark:bg-slate-900", dot: "bg-slate-500", chapterPrefixes: ["distributed"] },
   { id: "studio", label: "Architecture Case Studies", desc: "Design-studio chapters: ship the capstones", color: "border-cyan-400 bg-cyan-50 dark:bg-cyan-950/40", dot: "bg-cyan-500", chapterPrefixes: ["capstone"] },
 ];
 
