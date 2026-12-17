@@ -237,11 +237,12 @@ class RecoveryAgent:
             self.w.services["cache"].healthy = True
         self.executed[key] = "done"
         self.w.audit_append({"t": "execute", "key": key, "outcome": "executed"})
+        # (the caller's 'outcome' reads from audit; executed actions report below)
         # step 7: verify against pre-declared success criteria
         snap = self.w.observe()
         verified = not snap["alerting"]
         self.w.audit_append({"t": "verify", "key": key, "healthy": verified})
-        return {"executed": True, "verified": verified}
+        return {"executed": True, "verified": verified, "outcome": "executed"}
 
     # -- the full arc -------------------------------------------------------------
 
