@@ -183,11 +183,12 @@ class RecoveryAgent:
             tested += 1
             # test the hypothesis against the dependency graph + telemetry
             if hyp == "dependency-dead":
-                for a in alerting:
-                    downstream = self.w.dependent_failures(a)
-                    if len(downstream) > len(alerting):  # a deeper failure explains more
-                        root, confidence = a, 0.9
-                        break
+                # the root cause is the failure whose subtree explains the MOST
+                # alerts — pick the argmax, not the first bigger-than-average
+                best = max(alerting, key=lambda a: len(self.w.dependent_failures(a)),
+                           default=None)
+                if best and len(self.w.dependent_failures(best)) >= len(alerting):
+                    root, confidence = best, 0.9
             elif hyp == "service-dead" and alerting:
                 root, confidence = alerting[0], 0.7
                 break
