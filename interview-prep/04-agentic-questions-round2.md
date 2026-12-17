@@ -72,3 +72,45 @@ The audit has five gates; anything failing a gate gets demoted until fixed. (1) 
 
 ---
 
+
+---
+
+## Q-AG-14 — The Pod Restart Mid-Episode
+
+**Scenario:** Your research agent is on step 7 of 12: it has spent $0.30 across three LLM calls, searched twice, and drafted half a report when Kubernetes reschedules the pod. On restart, what re-executes, what replays, and what do you owe the user?
+
+**Your task:** Narrate the recovery, then name the design rules that made it possible.
+
+### Worked answer
+
+Recovery is **replay, not re-execution**. The episode's state is an event log (C.7): decisions, tool results, and LLM outputs were appended durably as they happened. On restart the engine loads the last checkpoint and replays events forward — rebuilding "planned X, searched Y, drafting Z" *without re-running anything*. What re-executes: exactly the interrupted step. What replays: everything before it. What the user is owed: one step of ambiguity — the crash may have landed before or after the interrupted step's side effect, so the retry carries an idempotency key (`episode:step7`); a dedupe-aware tool makes the retry a no-op if the effect already landed. The three rules that made this possible: (1) intent logged before acting, result after — that gap is the *only* ambiguous window; (2) non-deterministic outputs (LLM calls) are recorded, never recomputed — re-asking costs money and gives a different answer, both wrong; (3) every side effect carries `episode:step` as its idempotency key. The bill proves it: 3 pre-crash LLM calls + 1 resumed = 4 total, not 7 (lab c6's measured numbers — `[measured]`, 2 email calls → 1 send despite the retry).
+
+**Grounding:** Chapter C.7 · Lab c6 · diagram 15 · `labs/code/durable_agent` (6 tests)
+
+---
+
+## Q-AG-15 — The Recovery Agent That Wanted to Help
+
+**Scenario:** Five services alert simultaneously at 2 a.m. Your ops agent diagnoses "api is down" and asks to restart it. You look at the dashboard: api is *fine* — storage died and everything above it is collateral. What went wrong in the agent's reasoning, and what gates should have caught it?
+
+**Your task:** Name the diagnostic error, then design the guards.
+
+### Worked answer
+
+The error: **root cause ≠ loudest symptom.** The agent picked the first (or noisiest) alert instead of the failure with the largest *explanatory power*. The fix is structural: diagnosis over the dependency graph — the root cause is the failure whose downstream subtree accounts for the most alerts (storage explains 5 alerts; api explains 1; pick the argmax). The guards that catch a misfire anyway: (1) **bounded diagnosis with confidence** — hypotheses cheapest-first, a search budget, and a confidence score; (2) **the approval gate** — restart-service is disruptive, so it requires a human regardless of confidence (the agent proposes, logs, waits); (3) **the safe stop** — disruptive action + confidence < 0.5 is *blocked*, the agent escalates instead of guessing; (4) **the idempotency ledger** — a retried recovery action is a duplicate, suppressed; (5) **the audit trail** — every step (diagnosis, proposal, approval, execution, verification) is append-only, so the 2 a.m. decision is defensible at the 2 p.m. review. The kicker: restarting api would have *failed to fix* anything (it's collateral) while adding restart churn to a storage incident — recovery agents cause incidents precisely when they act on symptoms.
+
+**Grounding:** Chapter C.7, X.3 · Lab c7 · diagram 16 · `labs/code/agent_reliability` (9 tests)
+
+---
+
+## Q-AG-16 — What Durability Does NOT Fix
+
+**Scenario:** Your teammate argues: "We made the agent durable — event log, checkpoints, idempotency keys. So we can skip the eval suite and the permission model, right?" Give the three-part correction.
+
+**Your task:** Name what durable execution guarantees, and the two things it explicitly does not.
+
+### Worked answer
+
+Durable execution guarantees **execution integrity**: no lost progress, no duplicate side effects, no re-billed LLM calls, bounded ambiguity. It does not guarantee (1) **decision quality** — a buggy plan replays faithfully; durability preserves whatever you were doing, including the wrong thing. The plan's *correctness* still comes from the tool contracts (C.2) and the eval suite (B.8); durability makes failures consistent, not absent. And it does not guarantee (2) **authorization** — a durable execution of an action the agent shouldn't have taken is still an unauthorized action, now perfectly logged. Permissions (C.5's reversibility×cost grid, the approval gate) decide *may it act*; durability only decides *does the action survive crashes*. The synthesis: durability is an availability-and-integrity property; correctness and authorization are separate axes with separate mechanisms. The teammate has built a very reliable way to reliably do the wrong thing — say that sentence in the interview.
+
+**Grounding:** Chapters C.7, C.5, C.2 · Lab c6's "what durability does NOT fix" · Q-AG-13's sibling question
