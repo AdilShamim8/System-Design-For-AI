@@ -14,6 +14,7 @@ const NAV = [
   { href: "/case-studies", label: "Case Studies" },
   { href: "/interview", label: "Interview" },
   { href: "/playground", label: "Playground" },
+  { href: "/reading-library", label: "Library" },
 ];
 
 function ThemeToggle() {
