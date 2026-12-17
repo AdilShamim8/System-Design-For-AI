@@ -289,6 +289,7 @@ const cheatsheets = simple("cheatsheets");
 const fieldNotes = simple("field-notes");
 const datasets = simple("datasets");
 const diagramNotes = simple("diagrams");
+const readingLibrary = simple("docs/learn");
 
 // glossary terms
 const glossary = [];
@@ -331,6 +332,7 @@ write("one-pagers.json", onePagers);
 write("cheatsheets.json", cheatsheets);
 write("field-notes.json", fieldNotes);
 write("datasets.json", datasets);
+write("reading-library.json", readingLibrary);
 write("diagrams.json", diagramNotes);
 write("glossary.json", glossary);
 write("stats.json", stats);
