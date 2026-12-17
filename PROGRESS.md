@@ -75,7 +75,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 
 ---
 
-## Track C — Agentic System Design (9 chapters · 6 labs)
+## Track C — Agentic System Design (9 chapters · 7 labs)
 
 - [ ] C.0 The Bot That Thinks vs. The Bot That Talks
 - [ ] C.1 The Loop That Won't Stop (the agent loop)
@@ -86,6 +86,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] C.6 The Agent That Drives Your Computer
 - [ ] C.6b The Universal Adapter (MCP)
 - [ ] C.7 The Checkpoint and the Resume (durable execution)
+- [ ] Lab c7 — the recovery agent (8-step incident arc)
 
 **Labs:**
 
