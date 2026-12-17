@@ -72,3 +72,31 @@ Shadow first, agree — but shadow proves *plumbing*, not *superiority*: it veri
 
 ---
 
+
+---
+
+## Q-ML-15 — "Our Users Change Fast" (the online-learning trap)
+
+**Scenario:** A PM pushes for online learning: "Users change hourly — the model must adapt hourly." Your daily retrain already runs. Walk the decision: what do you actually turn on, what do you refuse, and why?
+
+**Your task:** Give the framework answer with the staleness arithmetic.
+
+### Worked answer
+
+First, decompose "users change fast" — *what* drifts? Input distributions? Label relationships? Retrieval corpus? The honest answer is usually the **inputs**, and the fix for stale inputs is not new weights: it's regime 3 — online correction of everything *around* the frozen model (retrieval corpus refresh, trending features, threshold re-fit, prompts). That captures most of the freshness at a fraction of the risk, because everything fast-changing is inspectable config, not gradients. Online weight updates (regime 2) are earned, not default: the staleness cost must exceed the engineering+risk budget — and the risk catalog is real (feedback loops that compound *within hours* — A.2's spiral with the brake line cut; no data editor, so bots/outages become gradients; catastrophic forgetting; debuggability inverting from diffs to trajectories). If regime 2 is genuinely justified (ads, high-frequency fraud — minutes of staleness = money), then the learner runs *gated*: drift monitors as update gates, freeze-on-degradation, paged humans, weight snapshots for instant rollback. The arithmetic to say out loud: "Our drift costs ~$X/day of staleness; online learning's risk+engineering budget is multiples of that; so we retrain daily and refresh inputs continuously — here's the number where that decision flips." A.8's framework, in one answer.
+
+**Grounding:** Chapter A.8 · A.7, A.2 · lab a7 · cheatsheet 18
+
+---
+
+## Q-ML-16 — RAG as Continual Learning
+
+**Scenario:** An interviewer asks: "How does a RAG system 'learn' new information without retraining?" Use it as a continual-learning question, not a retrieval question.
+
+**Your task:** Explain RAG through A.8's three regimes.
+
+### Worked answer
+
+RAG is continual learning's compromise, embodied: **frozen weights, living knowledge** (regime 3 as architecture). The generator never updates — no forgetting, no feedback-loop compounding through gradients, full reproducibility of any answer. What "learns" is the retrieval corpus, updated continuously through the ingestion log: documents land, chunk, embed, index — freshness = consumer lag (D.4's budget), typically minutes, versus retraining's days. The trade-offs are equally clean: the knowledge is bounded by retrieval quality (a doc the index can't find is knowledge the system doesn't have — B.5's reranking exists to defend exactly this boundary), the context window becomes the effective memory per query (B.2's budget), and citation-freshness questions are replication-lag questions wearing new clothes (Q-DS-8). When *does* the model itself need to change? When the task changes, not the facts: new output formats, new domains of reasoning, cost/latency tiers — that's fine-tuning territory (B.6's decision tree). The one-liner the interviewer wants: "RAG = continual learning without learning — the knowledge updates continuously, the weights don't, and that separation is exactly what makes it auditable."
+
+**Grounding:** Chapters A.8, B.6, D.4 · lab b6 · S.5's feedback loop
