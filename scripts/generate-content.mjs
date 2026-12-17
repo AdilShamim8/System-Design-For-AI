@@ -356,7 +356,7 @@ const total = {
     `${SITE}/interview`, `${SITE}/interview/banks`, `${SITE}/interview/coding`,
     `${SITE}/interview/mocks`, `${SITE}/interview/flashcards`, `${SITE}/interview/one-pagers`,
     `${SITE}/cheatsheets`, `${SITE}/field-notes`, `${SITE}/datasets`, `${SITE}/glossary`,
-    `${SITE}/playground`,
+    `${SITE}/playground`, `${SITE}/reading-library`,
   ];
   for (const c of chapters) urls.push(`${SITE}/learn/${c.slug}`);
   for (const s of caseStudies) urls.push(`${SITE}/case-studies/${s.slug}`);
