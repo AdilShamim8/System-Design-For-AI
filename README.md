@@ -3,9 +3,10 @@
 > **A free, open-source course that teaches you to design AI systems by actually building them — recommenders, RAG chatbots, agents — on real data, then shows you how to explain your designs in interviews.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Chapters: 40](https://img.shields.io/badge/Chapters-40-brightgreen)](#the-curriculum-at-a-glance)
-[![Labs: 28](https://img.shields.io/badge/Hands--on_Labs-28-blue)](#the-curriculum-at-a-glance)
+[![Chapters: 49](https://img.shields.io/badge/Chapters-49-brightgreen)](#the-curriculum-at-a-glance)
+[![Labs: 32](https://img.shields.io/badge/Hands--on_Labs-32-blue)](#the-curriculum-at-a-glance)
 [![Mocks: 16](https://img.shields.io/badge/Interview_Mocks-16-orange)](#get-interview-ready)
+[![Playground: 10](https://img.shields.io/badge/Interactive_Playground-10-purple)](https://adilshamim8.github.io/System-Design-For-AI/playground/)
 [![Price: $0](https://img.shields.io/badge/Cost-$0-success)](#faq)
 
 **Beginner friendly · no GPU needed · $0–5 total API spend · 30/60/90-day plans · free forever (MIT)**
@@ -17,7 +18,8 @@
 
 | I want to… | Go to | Time |
 |---|---|---|
-| **Just start learning** | [`00-start-here`](./chapters/00-start-here/0.0-the-friday-night-problem.md) — the first chapter | 20 min |
+| **Just start learning** | [`START_HERE`](./START_HERE.md) — the 10-minute orientation, then chapter [`0.0`](./chapters/00-start-here/0.0-the-friday-night-problem.md) | 10 min |
+| **Browse the nicer version** | [the official website](https://adilshamim8.github.io/System-Design-For-AI/) — same content, searchable, with progress tracking + 10 interactive sims | browse |
 | **See the whole curriculum** | [The curriculum at a glance](#the-curriculum-at-a-glance) | 5 min |
 | **Pick a path for MY background** | [Pick your path](#pick-your-path-step-2-expanded) | 5 min |
 | **Get hands-on right now** | [`labs/`](./labs/) — pick any lab with its dataset | 1–2 h each |
@@ -40,7 +42,7 @@ By the end you can say: *"I built it, I broke it, I fixed it, and I can defend e
 ## What you'll be able to do
 
 1. **Design** an AI system end-to-end: from "what's the actual problem?" to boxes-and-arrows architecture to "what breaks at 3AM?"
-2. **Build** working prototypes of the four core AI products: recommenders, fraud/risk models, RAG chatbots, and agents.
+2. **Build** working prototypes of the core AI products — recommenders, fraud/risk models, RAG chatbots, agents — **plus the substrate they run on**: a ring-sharded key-value store, a replicated quorum store, and a crash-recoverable durable agent.
 3. **Debug** the failures that only happen in production: data leakage, drift, hallucination, runaway costs.
 4. **Pass** AI system-design interviews: a repeatable 6-step framework, 67 practice questions, 12 coding problems, and 16 full mock interviews with grading rubrics.
 
@@ -50,11 +52,11 @@ Every topic follows the same five steps. This structure is the whole course:
 
 | Step | Folder | What you do | Roughly |
 |---|---|---|---|
-| 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 40 chapters |
-| 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) | 25 labs + 3 capstones (28 total) |
+| 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 49 chapters |
+| 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) or a seeded fixture — 9 executable modules ship with the repo, tested in CI | 29 labs + 3 capstones (32 total) |
 | 3. **Break** | [`field-notes/`](./field-notes/) | Study a real, documented AI failure — Amazon's biased hiring tool, the chatbot that lost in court — and the lesson it teaches | 12 incidents |
-| 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 67 questions · 12 coding problems · 16 mocks |
-| 5. **Review** | [`cheatsheets/`](./cheatsheets/) + [`flashcards/`](./interview-prep/flashcards/) | One-page reference cards and 232 flashcards so it sticks | 14 cards · 10 decks |
+| 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 83 questions · 12 coding problems · 16 mocks |
+| 5. **Review** | [`cheatsheets/`](./cheatsheets/) + [`flashcards/`](./interview-prep/flashcards/) | One-page reference cards and flashcards so it sticks | 18 cards · 11 decks · 252 cards |
 
 **New here?** That table is all you need to remember. Start at step 1 for Module 0, and the course will pull you through the rest.
 
@@ -153,7 +155,7 @@ Everything is also plain markdown — GitHub renders it all, including the diagr
 
 Found a wrong number, a broken link, or a lab that confused you? [Open an issue](https://github.com/AdilShamim8/System-Design-For-AI/issues) — every fix makes the course better. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for how each layer accepts help, and [`docs/STYLING.md`](./docs/STYLING.md) for the writing rules.
 
-This course complements (and cites — it never copies) excellent free resources: [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide), [ByteByteGo](https://bytebytego.com), [Awesome-Agentic-System-Design](https://github.com/gtzheng/Awesome-Agentic-System-Design), and [Stanford CS 329S](https://stanford-cs329s.github.io/). Sources for every real incident live in [`field-notes/`](./field-notes/) and [`docs/CITATIONS.md`](./docs/CITATIONS.md).
+This course complements (and cites — it never copies) excellent free resources: [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide), [ByteByteGo](https://bytebytego.com), [Awesome-Agentic-System-Design](https://github.com/gtzheng/Awesome-Agentic-System-Design), and [Stanford CS 329S](https://stanford-cs329s.github.io/). Sources for every real incident live in [`field-notes/`](./field-notes/) and [`docs/CITATIONS.md`](./docs/CITATIONS.md). Our engineering reading library — five professional books (used as concept lineages only), the primary papers behind them, and what's free instead — is in [`docs/learn/READING_LIBRARY.md`](./docs/learn/READING_LIBRARY.md).
 
 ## License
 
