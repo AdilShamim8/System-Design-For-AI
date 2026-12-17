@@ -9,7 +9,7 @@ Building an AI demo is easy; **keeping it alive is engineering**. System design 
 ## Who it's for (pick your line)
 
 - **"I'm new to AI systems"** → start at chapter [`0.0`](./chapters/00-start-here/0.0-the-friday-night-problem.md). No AI background assumed; Python + high-school math is enough. The course carries you forward.
-- **"I'm a software engineer"** → you already know APIs and databases; skim Module 0, then go straight to Track B ([`B.0`](./chapters/02-genai-system-design/B.0-.md)) for LLM systems and Track D ([`D.0`](./chapters/06-distributed-systems/D.0-three-copies-of-the-truth.md)) for the substrate.
+- **"I'm a software engineer"** → you already know APIs and databases; skim Module 0, then go straight to Track B ([`B.0`](./chapters/02-genai-system-design/B.0-the-box-that-predicts-the-next-word.md)) for LLM systems and Track D ([`D.0`](./chapters/06-distributed-systems/D.0-three-copies-of-the-truth.md)) for the substrate.
 - **"I'm an ML engineer"** → you know training; the gaps that matter to you are serving, drift, and feedback loops: Track A labs, then [X.0](./chapters/04-cross-cutting/X.0-the-pipes-behind-the-magic.md).
 - **"I have an interview coming"** → [the framework](./interview-prep/01-the-framework.md), then the [7-day sprint](./interview-prep/17-the-7-day-sprint.md). If it's this week: sprint. If it's this month: framework + one mock per weekend.
 
