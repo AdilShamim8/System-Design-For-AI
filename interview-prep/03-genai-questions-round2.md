@@ -72,3 +72,29 @@ v1 has four assets. (1) A frozen golden set: 100–300 real production queries s
 
 ---
 
+
+---
+
+## Q-GEN-R2-6 — The Tokenizer Question Behind a Cost Question
+
+**Scenario:** Your multilingual product's token costs are 3× your English market's, for identical features. The CFO wants "prompt compression." Diagnose properly.
+
+**Your task:** Explain the root cause and give the mitigation ladder.
+
+### Worked answer
+
+Root cause: **tokenizer language skew**. BPE merges are learned from the training corpus's language mix; an underrepresented language gets fewer productive merges, so its text splits into more tokens — the *same sentence* costs 2–4× the tokens, context, and money (B.9's equity point). Prompt compression treats the symptom and taxes every language. The mitigation ladder, cheapest first: (1) measure — `count()` the *actual* tokenization of real user traffic per locale (the tokenizer module makes this three lines); (2) reduce prompt overhead shared across locales (system-prompt caching — the cache hit needs token-identical prefixes, which the tokenizer also governs); (3) route — cheaper tiers for the high-token locales is a *policy* decision with equity implications, say so out loud; (4) fine-tune or swap a tokenizer with better multilingual coverage — real engineering, breaks embedding/cache compatibility, only worth it at scale. The interview point: the number behind every LLM bill is a tokenizer statistic, and tokenizer fairness is a product decision hiding inside an infrastructure line item.
+
+**Grounding:** Chapters B.9, X.4 · `labs/code/tokenizer` · cheatsheet 17
+
+---
+
+## Q-GEN-R2-7 — Explain a Weird Split
+
+**Scenario:** A teammate shows you `"Strawberry"` tokenizing to three pieces and asks if the model is broken. Explain the mechanism, then the one case where it actually matters.
+
+### Worked answer
+
+Not broken — expected. BPE merges are learned frequency facts: `Str`, `aw`, `berry` were each frequent in training *independently*, so no merge ever joined them; the word arrives at the model as three units and counting its letters is a real inference task over subwords. The mechanism generalizes: leading spaces are distinct tokens (` the` ≠ `the` — why prompt templates are whitespace-picky); numbers split without place value (`1234` → `123`+`4`, not thousands+ hundreds+tens+ones — part of why arithmetic is hard); and rare scripts decompose to bytes (the byte-level fallback, GPT-2 onward — the fix for the one genuine gap: *unseen symbols*, which word-level BPE can't encode at all). The case where it matters: anything downstream that assumes token boundaries mirror word boundaries — injection filters must run on *text* not tokens (a forbidden string split across tokens re-forms on detokenization — C.5's attack surface), and prompt-cache hits require *token-identical* prefixes (a one-character change that shifts a merge boundary quietly zeroes the cache). "The model doesn't see letters or words — it sees these pieces, and every downstream system inherits that fact."
+
+**Grounding:** Chapter B.9 · `labs/code/tokenizer` (7 tests) · C.5
