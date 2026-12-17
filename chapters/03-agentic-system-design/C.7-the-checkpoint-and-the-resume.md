@@ -92,7 +92,7 @@ Replaying 400 events to resume a 500-step episode is fine; replaying 50,000 is n
 
 ---
 
-**DO** — build it: [lab c6](../../labs/track-c/lab-c6/README.md) implements a durable agent from scratch (~150 lines), then kills it at every step boundary and asserts: no step re-executes, no side effect duplicates, LLM outputs replay from the log, and budget survives the crash.
+**DO** — build it: [lab c6](../../labs/track-c/lab-c6/README.md) implements a durable agent from scratch (~150 lines), then kills it at every step boundary and asserts: no step re-executes, no side effect duplicates, LLM outputs replay from the log, and budget survives the crash. Then [lab c7](../../labs/track-c/lab-c7/README.md) extends durability into *governed autonomy*: the 8-step recovery agent (diagnose → propose → approve → execute → verify → audit) with the approval gate, the safe stop, and the idempotency ledger — diagram [16](../../diagrams/16-recovery-agent.md) is its map.
 
 **PERFORM** — Q-AG-14 through Q-AG-16 (round-6 additions to the agent bank) grade crash-recovery narration, the idempotency contract, and the "what does NOT get fixed" honesty.
 
