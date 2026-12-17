@@ -10,10 +10,10 @@ export const CONTENT_STATS: Record<string, number> = {
   "flashcard_cards": 252,
   "cheatsheets": 18,
   "chapters": 49,
-  "labs": 32,
+  "labs": 33,
   "capstones": 3,
   "one_pagers": 10,
   "dataset_cards": 13,
   "field_notes": 13,
-  "diagram_notes": 15
+  "diagram_notes": 16
 };
