@@ -79,12 +79,24 @@ class World:
     # -- telemetry (step 2) ----------------------------------------------------
 
     def observe(self) -> dict:
-        """The 'monitoring plane': per-service health, latency, call counts."""
+        """The 'monitoring plane': per-service health, latency, call counts.
+        Alerting includes CORRELATED alerts: a service whose dependency is
+        down reports unhealthy too (its calls fail even though it 'runs')."""
+        alerting = [n for n, s in self.services.items() if not s.healthy]
+        changed = True                                 # fixpoint: cascades can chain
+        while changed:
+            changed = False
+            for n, s in self.services.items():
+                if n in alerting:
+                    continue
+                if any(d in alerting for d in s.depends_on):
+                    alerting.append(n)                # cascade: dependency down
+                    changed = True
         snap = {
             "services": {n: {"healthy": s.healthy, "latency_s": s.latency_s,
                              "calls": s.calls}
                          for n, s in self.services.items()},
-            "alerting": [n for n, s in self.services.items() if not s.healthy],
+            "alerting": sorted(alerting),
         }
         self.telemetry.append({"t": "snapshot", "alerting": snap["alerting"]})
         return snap
