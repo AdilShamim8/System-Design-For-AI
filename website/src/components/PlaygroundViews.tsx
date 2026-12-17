@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 /* ============================================================================
- * The Playground — three illustrative simulations.
+ * The Playground — ten illustrative simulations, all client-side.
  * Everything runs client-side on simple, EXPLAINED models. These are
  * teaching visualizations, NOT production measurements (labeled everywhere).
  * ==========================================================================*/
@@ -241,19 +241,388 @@ function BatchingSim() {
   );
 }
 
+
+/* ---------------- 4. Replication lag & stale-read simulator ---------------- */
+function ReplicationSim() {
+  const [lag, setLag] = useState(0.4);
+  const [rate, setRate] = useState(50);
+  const [readReplica, setReadReplica] = useState(60);
+
+  // Model: each write is acknowledged at W of N replicas; the remaining N-W
+  // catch up after `lag` seconds. A read hitting a not-yet-caught-up replica
+  // is stale. With random routing, stale probability = fraction of reads sent
+  // to replicas × probability that replica lags (lag > 0 assumed at the tail).
+  // We model the lagging fraction as lag/(lag+1): heavier lag = more stale window.
+  const laggingFraction = lag / (lag + 1);
+  const stalePct = (readReplica / 100) * laggingFraction * 100;
+  const freshAfterAck = 2 + 2 > 3; // R=2,W=2,N=3: quorum overlap guarantees freshness
+
+  return (
+    <Panel title="Replication Lag & Stale Reads" tag="Illustrative model"
+      note="Async replicas acknowledge fast but catch up late. Stale-read chance ≈ (share of reads routed to replicas) × (lagging fraction). With a quorum read (R+W>N — D.0), the overlap guarantees freshness after ack, at +1 round trip. Lab d2 measures this for real.">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="rl" className="text-slate-600 dark:text-slate-300">Replica lag (s)</label>
+        <input id="rl" type="range" min={0.05} max={5} step={0.05} value={lag} onChange={(e) => setLag(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{lag.toFixed(2)}s</output>
+        <label htmlFor="rq" className="text-slate-600 dark:text-slate-300">Reads to replicas (%)</label>
+        <input id="rq" type="range" min={0} max={100} step={5} value={readReplica} onChange={(e) => setReadReplica(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{readReplica}%</output>
+        <label htmlFor="wr" className="text-slate-600 dark:text-slate-300">Write rate (writes/s)</label>
+        <input id="wr" type="range" min={1} max={500} step={1} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{rate}/s</output>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl bg-rose-50 p-4 text-center dark:bg-rose-950/40">
+          <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">{stalePct.toFixed(1)}%</p>
+          <p className="mt-1 text-xs text-slate-500">stale-read chance (R=1)</p>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-4 text-center dark:bg-slate-800">
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{(rate * stalePct / 100).toFixed(1)}</p>
+          <p className="mt-1 text-xs text-slate-500">potentially stale reads/s</p>
+        </div>
+        <div className="rounded-xl bg-emerald-50 p-4 text-center dark:bg-emerald-950/40">
+          <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{freshAfterAck ? "0%" : "?"}</p>
+          <p className="mt-1 text-xs text-slate-500">stale after ack (R=2, W=2, N=3)</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        The fix isn't "less lag" (you can't order the network to hurry): it's routing. Pin consistency-sensitive reads to the primary or a quorum; let the tolerant 90% read replicas with a lag bound (D.0's config table).
+      </p>
+    </Panel>
+  );
+}
+
+/* ---------------- 5. Queue backpressure simulator ---------------- */
+function BackpressureSim() {
+  const [arrive, setArrive] = useState(120);
+  const [service, setService] = useState(100);
+  const [queueMax, setQueueMax] = useState(50);
+
+  // Model (M/M/1-flavored, illustrative): utilization ρ = λ/μ. Queue grows
+  // when ρ > 1. With a bounded queue, arrivals beyond capacity are rejected
+  // (load shedding) instead of piling latency — the admission-control ladder.
+  const rho = arrive / service;
+  const rejectPct = Math.max(0, (arrive - service) / arrive) * 100;
+  const waitP50 = rho < 1 ? 1 / (service - arrive) : queueMax / service;
+  const mode = rho < 1 ? "draining" : arrive > service + queueMax ? "shedding" : "filling";
+
+  return (
+    <Panel title="Queue Backpressure & Load Shedding" tag="Illustrative model"
+      note="ρ = arrival/service rate. Under 1, the queue drains; over 1, it grows without bound — unless you shed load. A bounded queue converts 'everything is slow' into 'some requests are fast, the excess is rejected fast' (labs x3 + d2).">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="ar" className="text-slate-600 dark:text-slate-300">Arrivals (req/s)</label>
+        <input id="ar" type="range" min={10} max={300} step={5} value={arrive} onChange={(e) => setArrive(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{arrive}</output>
+        <label htmlFor="sr" className="text-slate-600 dark:text-slate-300">Service rate (req/s)</label>
+        <input id="sr" type="range" min={10} max={300} step={5} value={service} onChange={(e) => setService(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{service}</output>
+        <label htmlFor="qm" className="text-slate-600 dark:text-slate-300">Queue capacity</label>
+        <input id="qm" type="range" min={10} max={200} step={10} value={queueMax} onChange={(e) => setQueueMax(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{queueMax}</output>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className={`rounded-xl p-4 text-center ${rho < 1 ? "bg-emerald-50 dark:bg-emerald-950/40" : "bg-amber-50 dark:bg-amber-950/40"}`}>
+          <p className={`text-2xl font-bold ${rho < 1 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>{rho.toFixed(2)}</p>
+          <p className="mt-1 text-xs text-slate-500">utilization ρ ({mode})</p>
+        </div>
+        <div className="rounded-xl bg-rose-50 p-4 text-center dark:bg-rose-950/40">
+          <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">{rejectPct.toFixed(0)}%</p>
+          <p className="mt-1 text-xs text-slate-500">shed when saturated</p>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-4 text-center dark:bg-slate-800">
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{rho < 1 ? `${waitP50.toFixed(2)}s` : "∞→shed"}</p>
+          <p className="mt-1 text-xs text-slate-500">p50 wait (illustrative)</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        The design question is never "how do we avoid rejecting" — at ρ&gt;1 you must reject or die. It's <em>who</em> gets rejected (cheap early at the gateway), and what the client sees (a fast 503 with Retry-After, not a 30s timeout).
+      </p>
+    </Panel>
+  );
+}
+
+/* ---------------- 6. Vector similarity explorer ---------------- */
+const VECS: [string, number, number][] = [
+  ["king", 0.95, 0.05], ["queen", 0.92, 0.12], ["man", 0.85, 0.02],
+  ["woman", 0.88, 0.10], ["apple", 0.10, 0.90], ["banana", 0.12, 0.88],
+  ["cherry", 0.08, 0.85], ["database", 0.55, 0.60], ["query", 0.50, 0.65],
+];
+function VectorSim() {
+  const [qx, setQx] = useState(0.9);
+  const [qy, setQy] = useState(0.1);
+  const q = [qx, qy];
+  const norm = (v: number[]) => Math.hypot(...v) || 1;
+  const cos = (a: number[], b: number[]) =>
+    (a[0] * b[0] + a[1] * b[1]) / (norm(a) * norm(b));
+  const ranked = VECS.map(([w, x, y]) => ({ w, s: cos(q, [x, y]) }))
+    .sort((a, b) => b.s - a.s);
+
+  return (
+    <Panel title="Vector Similarity Explorer" tag="Cosine similarity, 2-D"
+      note="Ranking = cosine(query, doc). Drag the query point and watch the ranking flip: similarity is geometry, not magic. Real embeddings are 768–3072-D, but every property here — direction matters, magnitude doesn't; near-synonyms cluster — survives the jump (B.2, lab a5).">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="vx" className="text-slate-600 dark:text-slate-300">Query x</label>
+        <input id="vx" type="range" min={-1} max={1} step={0.01} value={qx} onChange={(e) => setQx(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{qx.toFixed(2)}</output>
+        <label htmlFor="vy" className="text-slate-600 dark:text-slate-300">Query y</label>
+        <input id="vy" type="range" min={-1} max={1} step={0.01} value={qy} onChange={(e) => setQy(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{qy.toFixed(2)}</output>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {ranked.map((r, i) => (
+          <span key={r.w} className={`rounded-lg px-2.5 py-1.5 text-xs font-medium ${i === 0 ? "bg-sky-600 text-white" : i < 3 ? "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"}`}>
+            {i + 1}. {r.w} <span className="font-mono opacity-70">{r.s.toFixed(2)}</span>
+          </span>
+        ))}
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Now set the query near <code>apple</code> then near <code>king</code>: each is a "topic." Hybrid retrieval (B.5) exists because this geometry misses vocabulary — "money back" never cosines near "refund" — and BM25 catches exactly that.
+      </p>
+    </Panel>
+  );
+}
+
+/* ---------------- 7. Agent retry & recovery simulator ---------------- */
+function AgentRetrySim() {
+  const [flaky, setFlaky] = useState(40);
+  const [maxRetry, setMaxRetry] = useState(3);
+  const [jitter, setJitter] = useState(true);
+
+  // Model: per-attempt success = 1 - flaky%. With up to maxRetry retries,
+  // eventual success = 1 - flaky^(attempts). Jitter converts synchronized
+  // retry storms into spread-out ones (0.4's lesson, quantified).
+  const attempts = 1 + maxRetry;
+  const pFailAll = Math.pow(flaky / 100, attempts);
+  const pSuccess = (1 - pFailAll) * 100;
+  const expectedCalls = Array.from({ length: attempts }, (_, i) =>
+    Math.pow(flaky / 100, i)).reduce((a, b) => a + b, 0);
+  const stormFactor = jitter ? 1 : Math.min(10, 1 + (flaky / 100) * attempts);
+
+  return (
+    <Panel title="Agent Retries, Backoff & Jitter" tag="Illustrative model"
+      note="Each tool call succeeds with (1 − flakiness). Retries multiply eventual success: 1 − flaky^attempts. But retries also multiply load — expected calls per operation grows, and WITHOUT jitter, every failed call retries on the same clock: the synchronized storm (0.4, C.2's retry budget).">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="fk" className="text-slate-600 dark:text-slate-300">Tool flakiness (%)</label>
+        <input id="fk" type="range" min={0} max={90} step={5} value={flaky} onChange={(e) => setFlaky(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{flaky}%</output>
+        <label htmlFor="mr" className="text-slate-600 dark:text-slate-300">Max retries</label>
+        <input id="mr" type="range" min={0} max={6} step={1} value={maxRetry} onChange={(e) => setMaxRetry(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{maxRetry}</output>
+        <label htmlFor="jt" className="text-slate-600 dark:text-slate-300">Jitter</label>
+        <button id="jt" role="switch" aria-checked={jitter} onClick={() => setJitter(!jitter)}
+          className={`w-16 justify-self-start rounded-full px-1 py-0.5 text-xs font-medium ${jitter ? "bg-emerald-600 text-white" : "bg-slate-300 text-slate-700 dark:bg-slate-700 dark:text-slate-300"}`}>
+          {jitter ? "ON" : "OFF"}
+        </button>
+        <output className="text-right font-mono text-xs text-slate-500">{jitter ? "spread" : "synced"}</output>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl bg-emerald-50 p-4 text-center dark:bg-emerald-950/40">
+          <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{pSuccess.toFixed(1)}%</p>
+          <p className="mt-1 text-xs text-slate-500">eventual success</p>
+        </div>
+        <div className="rounded-xl bg-amber-50 p-4 text-center dark:bg-amber-950/40">
+          <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{expectedCalls.toFixed(2)}</p>
+          <p className="mt-1 text-xs text-slate-500">expected calls / op</p>
+        </div>
+        <div className="rounded-xl bg-rose-50 p-4 text-center dark:bg-rose-950/40">
+          <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">×{stormFactor.toFixed(1)}</p>
+          <p className="mt-1 text-xs text-slate-500">thundering-herd factor</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Diminishing returns are the lesson: at 40% flaky, retry #3 buys ~2.6 points; retry #6 buys ~0.1 — while expected load keeps climbing. Pair retries with a circuit breaker (C.2) so a hard-down tool stops costing calls at all.
+      </p>
+    </Panel>
+  );
+}
+
+
+/* ---------------- 8. Cache hit-rate simulator ---------------- */
+function CacheSim() {
+  const [size, setSize] = useState(20);
+  const [skew, setSkew] = useState(70);
+  const [hotKeys, setHotKeys] = useState(10);
+
+  // Model: a Zipf-flavored working set. `hotKeys`% of keys draw `skew`% of the
+  // traffic. Hit rate = traffic drawn by whatever fits in the cache. With the
+  // hot set cached: hit ≈ skew%. With a cache too small for the hot set, hit
+  // collapses toward uniform (size/100).
+  const hotFit = Math.min(1, size / Math.max(1, hotKeys));
+  const hitPct = skew * hotFit + (100 - skew) * (Math.max(0, size - hotKeys) / Math.max(1, 100 - hotKeys));
+  const originLoad = 100 - hitPct;
+
+  return (
+    <Panel title="Cache Hit Rate & Origin Load" tag="Illustrative model (Zipf-flavored)"
+      note="Real traffic is skewed: a small hot set draws most requests. Hit rate ≈ the hot traffic share you can fit — not cache_size/keys. The miss storm on key change is the risk the model hides (D.1's hot-key ladder).">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="cs" className="text-slate-600 dark:text-slate-300">Cache size (% of keys)</label>
+        <input id="cs" type="range" min={1} max={100} step={1} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{size}%</output>
+        <label htmlFor="sk" className="text-slate-600 dark:text-slate-300">Traffic to hot set (%)</label>
+        <input id="sk" type="range" min={10} max={99} step={1} value={skew} onChange={(e) => setSkew(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{skew}%</output>
+        <label htmlFor="hk" className="text-slate-600 dark:text-slate-300">Hot set size (% of keys)</label>
+        <input id="hk" type="range" min={1} max={50} step={1} value={hotKeys} onChange={(e) => setHotKeys(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{hotKeys}%</output>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl bg-emerald-50 p-4 text-center dark:bg-emerald-950/40">
+          <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{hitPct.toFixed(0)}%</p>
+          <p className="mt-1 text-xs text-slate-500">hit rate</p>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-4 text-center dark:bg-slate-800">
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{originLoad.toFixed(0)}%</p>
+          <p className="mt-1 text-xs text-slate-500">origin load remaining</p>
+        </div>
+        <div className="rounded-xl bg-sky-50 p-4 text-center dark:bg-sky-950/40">
+          <p className="text-2xl font-bold text-sky-600 dark:text-sky-400">{hotFit >= 1 ? "fits" : `${Math.round(hotFit * 100)}%`}</p>
+          <p className="mt-1 text-xs text-slate-500">hot set cached</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Shrink the cache below the hot-set size and watch hit rate collapse non-linearly: half a hot set is not half the hits. That cliff is why cache sizing debates are working-set debates (0.3, X.2).
+      </p>
+    </Panel>
+  );
+}
+
+/* ---------------- 9. Capacity estimator ---------------- */
+function CapacitySim() {
+  const [rps, setRps] = useState(200);
+  const [p95Ms, setP95Ms] = useState(300);
+  const [replicas, setReplicas] = useState(4);
+  const [vcpu, setVcpu] = useState(4);
+
+  // Little's Law, the honest core: L = λW. Concurrent in-flight requests =
+  // arrival rate × latency. Each request occupies one execution slot; slots
+  // come from replicas × vCPU × (small per-core concurrency factor 1.5).
+  const inflight = rps * (p95Ms / 1000);
+  const slots = replicas * vcpu * 1.5;
+  const utilization = inflight / slots;
+  const headroom = Math.max(0, slots - inflight);
+
+  return (
+    <Panel title="Capacity Estimator — Little's Law" tag="Illustrative model"
+      note="In-flight requests = rate × latency (Little's Law: L = λW). Each occupies a slot; slots = replicas × vCPU × a small concurrency factor. At utilization > 1 you're queueing; at > 1 with tail amplification you're dying (0.4's percentile math).">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="cr" className="text-slate-600 dark:text-slate-300">Requests / sec</label>
+        <input id="cr" type="range" min={10} max={2000} step={10} value={rps} onChange={(e) => setRps(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{rps}</output>
+        <label htmlFor="cl" className="text-slate-600 dark:text-slate-300">p95 latency (ms)</label>
+        <input id="cl" type="range" min={20} max={2000} step={10} value={p95Ms} onChange={(e) => setP95Ms(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{p95Ms}ms</output>
+        <label htmlFor="rp" className="text-slate-600 dark:text-slate-300">Replicas</label>
+        <input id="rp" type="range" min={1} max={64} step={1} value={replicas} onChange={(e) => setReplicas(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{replicas}</output>
+        <label htmlFor="vc" className="text-slate-600 dark:text-slate-300">vCPU / replica</label>
+        <input id="vc" type="range" min={1} max={32} step={1} value={vcpu} onChange={(e) => setVcpu(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{vcpu}</output>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl bg-slate-50 p-4 text-center dark:bg-slate-800">
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{Math.round(inflight)}</p>
+          <p className="mt-1 text-xs text-slate-500">requests in flight</p>
+        </div>
+        <div className={`rounded-xl p-4 text-center ${utilization < 0.7 ? "bg-emerald-50 dark:bg-emerald-950/40" : utilization <= 1 ? "bg-amber-50 dark:bg-amber-950/40" : "bg-rose-50 dark:bg-rose-950/40"}`}>
+          <p className={`text-2xl font-bold ${utilization < 0.7 ? "text-emerald-600 dark:text-emerald-400" : utilization <= 1 ? "text-amber-600 dark:text-amber-400" : "text-rose-600 dark:text-rose-400"}`}>{(utilization * 100).toFixed(0)}%</p>
+          <p className="mt-1 text-xs text-slate-500">slot utilization</p>
+        </div>
+        <div className="rounded-xl bg-sky-50 p-4 text-center dark:bg-sky-950/40">
+          <p className="text-2xl font-bold text-sky-600 dark:text-sky-400">{Math.round(headroom)}</p>
+          <p className="mt-1 text-xs text-slate-500">headroom (slots free)</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Two honest caveats: the 1.5 concurrency factor is an assumption — measure yours; and p95 × rate counts the tail, so a latency regression IS a capacity incident (X.4's cost and 0.4's percentiles, one dial).
+      </p>
+    </Panel>
+  );
+}
+
+/* ---------------- 10. Latency budget splitter ---------------- */
+function LatencyBudgetSim() {
+  const [budget, setBudget] = useState(800);
+  const [retrieval, setRetrieval] = useState(120);
+  const [rerank, setRerank] = useState(40);
+  const [llmTtft, setLlmTtft] = useState(300);
+  const [llmGen, setLlmGen] = useState(200);
+
+  // A RAG answer's latency = retrieval + rerank + TTFT + (tokens × per-token).
+  // The budget bar shows what dominates — and what to cut when over.
+  const total = retrieval + rerank + llmTtft + llmGen;
+  const over = total > budget;
+  const parts = [
+    ["Retrieval", retrieval, "bg-sky-500"],
+    ["Rerank", rerank, "bg-violet-500"],
+    ["LLM first token", llmTtft, "bg-amber-500"],
+    ["LLM generation", llmGen, "bg-rose-500"],
+  ] as const;
+
+  return (
+    <Panel title="Latency Budget — RAG Answer" tag="Illustrative model"
+      note="total = retrieval + rerank + time-to-first-token + generation. Every ms is spent somewhere; the bar shows where. When you're over budget, the color that dominates is the component you negotiate with (B.5's k, the model tier, streaming).">
+      <div className="grid grid-cols-[150px_1fr_90px] items-center gap-3 py-1.5 text-sm">
+        <label htmlFor="bd" className="text-slate-600 dark:text-slate-300">Budget (ms)</label>
+        <input id="bd" type="range" min={200} max={3000} step={50} value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full" />
+        <output className="text-right font-mono text-xs text-slate-500">{budget}ms</output>
+        {([["rt", "Retrieval (ms)", retrieval, setRetrieval], ["rr", "Rerank k docs (ms)", rerank, setRerank], ["tt", "LLM TTFT (ms)", llmTtft, setLlmTtft], ["lg", "Generation (ms)", llmGen, setLlmGen]] as const).map(([id, label, val, set]) => (
+          <React.Fragment key={id}>
+            <label htmlFor={id} className="text-slate-600 dark:text-slate-300">{label}</label>
+            <input id={id} type="range" min={0} max={1500} step={10} value={val} onChange={(e) => set(Number(e.target.value))} className="w-full" />
+            <output className="text-right font-mono text-xs text-slate-500">{val}ms</output>
+          </React.Fragment>
+        ))}
+      </div>
+      <div className="mt-4">
+        <div className="flex h-8 w-full overflow-hidden rounded-lg" role="img" aria-label={`Latency split: ${parts.map(([n, v]) => `${n} ${v}ms`).join(", ")}`}>
+          {parts.map(([name, val, color]) => (
+            <div key={name} className={color} style={{ width: `${(val / Math.max(1, total)) * 100}%` }} title={`${name}: ${val}ms`} />
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+          {parts.map(([name, val, color]) => (
+            <span key={name} className="flex items-center gap-1.5">
+              <span className={`inline-block h-2.5 w-2.5 rounded-full ${color}`} />{name} {val}ms
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className={`rounded-xl p-4 text-center ${over ? "bg-rose-50 dark:bg-rose-950/40" : "bg-emerald-50 dark:bg-emerald-950/40"}`}>
+          <p className={`text-2xl font-bold ${over ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"}`}>{total}ms</p>
+          <p className="mt-1 text-xs text-slate-500">total vs {budget}ms budget</p>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-4 text-center dark:bg-slate-800">
+          <p className="text-2xl font-bold text-slate-900 dark:text-white">{over ? `−${total - budget}` : `+${budget - total}`}ms</p>
+          <p className="mt-1 text-xs text-slate-500">{over ? "over — cut the dominant block" : "headroom"}</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        The classic save: stream the generation. TTFT stays, but generation overlaps with the user reading — the perceived budget grows without touching the model (B.2's streaming, S.5's design).
+      </p>
+    </Panel>
+  );
+}
+
 export function PlaygroundView() {
-  const [tab, setTab] = useState<"rag" | "cost" | "batch">("rag");
+  const [tab, setTab] = useState("rag");
+  const TABS: [string, string][] = [
+    ["rag", "RAG retrieval"], ["cost", "Token & cost"], ["batch", "Batching"],
+    ["replag", "Replication lag"], ["backpressure", "Backpressure"], ["vector", "Vector similarity"],
+    ["retry", "Agent retries"], ["cache", "Cache hits"], ["capacity", "Capacity"], ["latency", "Latency budget"],
+  ];
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-bold tracking-tight">The Playground</h1>
       <p className="mt-2 max-w-2xl text-slate-500 dark:text-slate-400">
-        Interactive engineering visualizers — adjust the inputs, watch the trade-offs move. All three run entirely in
+        Interactive engineering visualizers — adjust the inputs, watch the trade-offs move. All ten run entirely in
         your browser on simplified, explained models. <strong>Illustrative simulations, not production benchmarks.</strong>
       </p>
-      <div role="tablist" aria-label="Playground simulations" className="mt-6 flex gap-1.5 rounded-xl border border-slate-200 p-1 dark:border-slate-800">
-        {([["rag", "RAG retrieval"], ["cost", "Token & cost"], ["batch", "Inference batching"]] as const).map(([id, label]) => (
+      <div role="tablist" aria-label="Playground simulations"
+        className="mt-6 flex flex-wrap gap-1.5 rounded-xl border border-slate-200 p-1 dark:border-slate-800">
+        {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-medium ${tab === id ? "bg-sky-600 text-white" : "text-slate-600 hover:text-sky-600 dark:text-slate-300"}`}>
+            className={`rounded-lg px-3 py-2 text-sm font-medium ${tab === id ? "bg-sky-600 text-white" : "text-slate-600 hover:text-sky-600 dark:text-slate-300"}`}>
             {label}
           </button>
         ))}
@@ -262,11 +631,18 @@ export function PlaygroundView() {
         {tab === "rag" && <RagViz />}
         {tab === "cost" && <CostCalc />}
         {tab === "batch" && <BatchingSim />}
+        {tab === "replag" && <ReplicationSim />}
+        {tab === "backpressure" && <BackpressureSim />}
+        {tab === "vector" && <VectorSim />}
+        {tab === "retry" && <AgentRetrySim />}
+        {tab === "cache" && <CacheSim />}
+        {tab === "capacity" && <CapacitySim />}
+        {tab === "latency" && <LatencyBudgetSim />}
       </div>
       <p className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-        More playgrounds are on the backlog: vector-similarity explorer, recommendation pipeline, capacity estimator,
-        cache hit-rate simulator — tracked in docs/COVERAGE_MATRIX.md. The executable versions of these ideas live in{" "}
-        <code>labs/code/</code> (tested, seeded, measured).
+        Every model above states its assumptions in its note — they are teaching simplifications, not benchmarks.
+        The executable, measured versions of these ideas live in <code>labs/code/</code> (tested, seeded) and the
+        measured numbers in the labs&apos; REPRO blocks.
       </p>
     </div>
   );
