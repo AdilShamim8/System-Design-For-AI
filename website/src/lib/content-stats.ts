@@ -3,7 +3,7 @@
 //             python3 scripts/sync_website_stats.py
 // The JSON is the single source of truth for every count this repo claims.
 export const CONTENT_STATS: Record<string, number> = {
-  "bank_questions": 67,
+  "bank_questions": 74,
   "mocks": 16,
   "coding_problems": 12,
   "flashcard_decks": 11,
