@@ -1,0 +1,30 @@
+{
+ "module": "labs.code.circuit_breaker",
+ "git_sha": "57fa944",
+ "seed": 20261222,
+ "dependency_pattern": "healthy 10 calls -> failing 20 -> healthy 30 [seeded schedule]",
+ "table": [
+  {
+   "mode": "bare",
+   "calls": 60,
+   "attempted": 60,
+   "succeeded": 40,
+   "user_failures": 20,
+   "refused_fast": 0,
+   "wasted_calls_during_burst": 20,
+   "final_breaker_state": null
+  },
+  {
+   "mode": "breaker",
+   "calls": 60,
+   "attempted": 32,
+   "succeeded": 26,
+   "user_failures": 6,
+   "refused_fast": 28,
+   "wasted_calls_during_burst": 6,
+   "final_breaker_state": "closed"
+  }
+ ],
+ "reading": "bare: 20 user-facing failures; breaker: 6 failures with 28 refused fast (no slow timeout burn) \u2014 the isolation buy",
+ "note": "[measured] seeded simulation; threshold/cooldown are parameters"
+}

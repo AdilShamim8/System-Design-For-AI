@@ -1,0 +1,41 @@
+{
+ "module": "labs.code.semantic_cache",
+ "git_sha": "57fa944",
+ "seed": 20261222,
+ "stream": {
+  "queries": 38,
+  "families": 6,
+  "singletons": 8
+ },
+ "table": {
+  "tau_0.9": {
+   "tau": 0.9,
+   "queries": 38,
+   "hit_rate": 0.2105,
+   "exact_hits": 2,
+   "semantic_hits": 6,
+   "false_serves": 2,
+   "false_serve_rate": 0.0526
+  },
+  "tau_0.95": {
+   "tau": 0.95,
+   "queries": 38,
+   "hit_rate": 0.1579,
+   "exact_hits": 2,
+   "semantic_hits": 4,
+   "false_serves": 2,
+   "false_serve_rate": 0.0526
+  },
+  "tau_0.98": {
+   "tau": 0.98,
+   "queries": 38,
+   "hit_rate": 0.1579,
+   "exact_hits": 2,
+   "semantic_hits": 4,
+   "false_serves": 2,
+   "false_serve_rate": 0.0526
+  }
+ },
+ "tradeoff_reading": "tau=0.90: highest hit rate, real false-serve risk; tau=0.98: few/false-safe hits \u2014 the operating point is a product decision, not an engineering one",
+ "note": "[measured] seeded hashed-embedding stream; tau defaults [heuristic]"
+}

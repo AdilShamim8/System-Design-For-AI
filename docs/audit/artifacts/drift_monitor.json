@@ -1,0 +1,30 @@
+{
+ "module": "labs.code.drift_monitor",
+ "git_sha": "57fa944",
+ "seed": 20261222,
+ "scenarios": {
+  "stable": {
+   "psi": 0.0056,
+   "kl": 0.0028
+  },
+  "mean_shift": {
+   "psi": 0.2452,
+   "kl": 0.1213
+  },
+  "variance_change": {
+   "psi": 0.2247,
+   "kl": 0.1046
+  }
+ },
+ "psi_thresholds": {
+  "watch": 0.1,
+  "act": 0.25,
+  "class": "[heuristic] industry rule of thumb"
+ },
+ "concept_drift": {
+  "accuracy_first_30d": 0.907,
+  "accuracy_last_15d": 0.882,
+  "drift_start_day": 35
+ },
+ "note": "[measured] seeded run of this module; thresholds heuristic"
+}

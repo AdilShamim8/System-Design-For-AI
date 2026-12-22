@@ -174,4 +174,9 @@ def run() -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=1))
+    from labs.code.artifact_writer import write_artifact
+
+    out = run()
+    path = write_artifact("labs.code.ab_testing", out)
+    print(json.dumps(out, indent=1))
+    print(f"artifact: {path}")

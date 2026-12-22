@@ -1,0 +1,39 @@
+{
+ "module": "labs.code.idempotency",
+ "git_sha": "57fa944",
+ "seed": 20261222,
+ "table": [
+  {
+   "strategy": "none",
+   "episodes": 100,
+   "requests_issued": 400,
+   "intended_effects": 100,
+   "effects_landed": 100,
+   "duplicate_effects": 138,
+   "duplicates_suppressed": 0,
+   "net_effects": 238
+  },
+  {
+   "strategy": "memory",
+   "episodes": 100,
+   "requests_issued": 400,
+   "intended_effects": 100,
+   "effects_landed": 146,
+   "duplicate_effects": 0,
+   "duplicates_suppressed": 254,
+   "net_effects": 146
+  },
+  {
+   "strategy": "durable",
+   "episodes": 100,
+   "requests_issued": 400,
+   "intended_effects": 100,
+   "effects_landed": 100,
+   "duplicate_effects": 0,
+   "duplicates_suppressed": 300,
+   "net_effects": 100
+  }
+ ],
+ "reading": "intended = 100 sends; the 'none' row re-executes on retries, 'memory' suppresses within a process but loses the ledger on restart, 'durable' holds exactly-once EFFECT at the ledger",
+ "note": "[measured] seeded simulation; effect = one counted send"
+}

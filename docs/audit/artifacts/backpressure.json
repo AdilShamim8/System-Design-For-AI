@@ -1,0 +1,32 @@
+{
+ "module": "labs.code.backpressure",
+ "git_sha": "57fa944",
+ "seed": 20261222,
+ "setup": "queue capacity 20, worker drains 4/step, bursty arrivals",
+ "table": [
+  {
+   "policy": "drop_tail",
+   "capacity": 20,
+   "arrivals_issued": 664,
+   "admitted": 336,
+   "completed": 336,
+   "dropped_young": 328,
+   "dropped_old": 0,
+   "mean_wait": 3.81,
+   "p95_wait": 4
+  },
+  {
+   "policy": "drop_oldest",
+   "capacity": 20,
+   "arrivals_issued": 664,
+   "admitted": 664,
+   "completed": 336,
+   "dropped_young": 0,
+   "dropped_old": 328,
+   "mean_wait": 1.72,
+   "p95_wait": 3
+  }
+ ],
+ "reading": "drop-tail rejects arrivals once full (dropped-young = never waited); drop-oldest evicts invested waiters to admit fresh work \u2014 same completions, different victims. The policy choice is 'whose loss?'",
+ "note": "[measured] seeded discrete-event simulation"
+}

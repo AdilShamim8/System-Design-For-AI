@@ -1,0 +1,60 @@
+{
+ "module": "labs.code.embeddings",
+ "git_sha": "57fa944",
+ "seed": 20261222,
+ "neighbor_retrieval": {
+  "how do refunds work": [
+   {
+    "doc": "returns and refunds require the original",
+    "sim": 0.28
+   },
+   {
+    "doc": "the refund policy covers returns within ",
+    "sim": 0.0
+   },
+   {
+    "doc": "shipping options include standard ground",
+    "sim": 0.0
+   }
+  ],
+  "password help": [
+   {
+    "doc": "password reset uses a verification link ",
+    "sim": 0.248
+   },
+   {
+    "doc": "the refund policy covers returns within ",
+    "sim": 0.0
+   },
+   {
+    "doc": "returns and refunds require the original",
+    "sim": 0.0
+   }
+  ]
+ },
+ "oov_behavior": {
+  "query": "RMA process for damaged goods",
+  "top3_docs": [
+   1,
+   10,
+   0
+  ],
+  "top_similarity": 0.008,
+  "note": "all content words out-of-vocabulary: retrieval rides on shared function words only \u2014 top similarity is near-noise (the honest limitation of surface embeddings, shown not hidden; a real embedding model would still map 'RMA' near 'returns')"
+ },
+ "chunking_effect": {
+  "chunk_size_1": {
+   "fact_recall_at_5_of_3": 2,
+   "chunks": 12
+  },
+  "chunk_size_3": {
+   "fact_recall_at_5_of_3": 2,
+   "chunks": 4
+  },
+  "chunk_size_5": {
+   "fact_recall_at_5_of_3": 2,
+   "chunks": 3
+  }
+ },
+ "note": "[measured] seeded hashed surface embedding; a real embedding model would retrieve OOV semantics too"
+}
