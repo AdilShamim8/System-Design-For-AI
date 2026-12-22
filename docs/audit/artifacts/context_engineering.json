@@ -1,0 +1,42 @@
+{
+ "module": "labs.code.context_engineering",
+ "git_sha": "f1b679b",
+ "budget_tokens": 1200,
+ "corpus": {
+  "docs": 8,
+  "total_tokens": 1550
+ },
+ "packing": {
+  "naive": {
+   "docs": 5,
+   "tokens": 1100,
+   "facts": 5
+  },
+  "greedy_fit": {
+   "docs": 6,
+   "tokens": 1110,
+   "facts": 6
+  },
+  "summary_fit": {
+   "docs": 8,
+   "tokens": 540,
+   "facts": 6
+  }
+ },
+ "cost_per_fact": {
+  "greedy": 185.0,
+  "summary": 90.0
+ },
+ "lost_in_middle_weights": [
+  1.0,
+  0.8,
+  0.6,
+  0.4,
+  0.4,
+  0.6,
+  0.8,
+  1.0
+ ],
+ "lost_in_middle_min": 0.4,
+ "note": "[measured] deterministic packing arithmetic; the 75%-fact-survival and U-shaped-attention are labeled assumptions (illustrative of B.6), not model results"
+}
