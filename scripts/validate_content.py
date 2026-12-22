@@ -120,7 +120,7 @@ def main(write_stats=False):
                                 for f in glob.glob("interview-prep/flashcards/*.md") if "README" not in f),
         "cheatsheets": len(glob.glob("cheatsheets/[0-9]*.md")),
         "chapters": len(glob.glob("chapters/*/[!R]*.md")),
-        "labs": len(glob.glob("labs/*/*/README.md")),
+        "labs": len(glob.glob("labs/*/*/README.md")) - len(glob.glob("labs/code/*/README.md")),
         "capstones": len(glob.glob("labs/capstones/cap*/README.md")),
         "one_pagers": len(glob.glob("interview-prep/one-pagers/[0-9]*.md")),
         "dataset_cards": len(glob.glob("datasets/*.md")),

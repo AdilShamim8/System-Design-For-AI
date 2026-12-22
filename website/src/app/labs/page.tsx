@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { CONTENT_STATS } from "@/lib/content-stats";
 import { DocIndex } from "@/components/DocViews";
 
 export const metadata: Metadata = {
   title: "Labs",
-  description: "28 hands-on labs on real public datasets — build recommenders, RAG pipelines, and agents, then break them on purpose.",
+  description: `${CONTENT_STATS["labs"]} hands-on labs on real public datasets — build recommenders, RAG pipelines, and agents, then break them on purpose.`,
 };
 
 export default function LabsPage() {

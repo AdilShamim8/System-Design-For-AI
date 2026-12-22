@@ -4,7 +4,7 @@
 
 ## The project's identity (do not break)
 
-- **System Design for AI** — a free, MIT-licensed course: 49 chapters, 33 labs (30 + 3 capstones), 16 mocks, 74 scenario questions, 252 flashcards. Story-driven, numbers-with-provenance, zero-to-production.
+- **System Design for AI** — a free, MIT-licensed course: 49 chapters, 36 labs (33 + 3 capstones), 16 mocks, 74 scenario questions, 252 flashcards. Story-driven, numbers-with-provenance, zero-to-production.
 - **The five-stage method** — READ → DO → BREAK → PERFORM → REVIEW — is the pedagogy. Every piece of content belongs to one of the five stages and must link across them (chapter → lab → bank → deck).
 - **GitHub is the complete experience**; the website is a renderer of the same Markdown. Never move content to website-only.
 
@@ -24,7 +24,7 @@
 | Path | What lives there | The contract |
 |---|---|---|
 | `chapters/<track>/` | 49 chapters with YAML frontmatter | frontmatter schema validated: unique `chapter_id`, `prerequisites` must resolve, no cycles, `primary_diagram` paths must exist |
-| `labs/<track>/lab-*/` | 30 labs + 3 capstones, each `README.md` + `DATA.md` + `SOLUTION.md` | the anatomy; flagship five also carry REPRO blocks |
+| `labs/<track>/lab-*/` | 33 labs + 3 capstones, each `README.md` + `DATA.md` + `SOLUTION.md` | the anatomy; flagship five also carry REPRO blocks |
 | `labs/code/` | 10 executable modules (recommender, hybrid search, RAG eval, agent, server, agent reliability, durable agent, distkv, rerank, tokenizer) | offline, seeded, <30s, tested in `tests/` |
 | `interview-prep/` | banks, mocks, coding, decks, one-pagers, process | stable question IDs; mock quartet shape; kernel grading |
 | `case-studies/` | 10 reference architectures | build-view (requirements→deployment), mock-disjoint, evidence tags |

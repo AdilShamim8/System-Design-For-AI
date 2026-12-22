@@ -1,6 +1,6 @@
 # Your Progress Tracker
 
-Fork this repo (or copy this file) and check boxes off as you go. This file is your single source of truth for where you are. Total commitment: **49 chapters · 33 labs (30 + 3 capstones) · 12 field notes · 11 question banks · 16 mock interviews · 12 coding problems**.
+Fork this repo (or copy this file) and check boxes off as you go. This file is your single source of truth for where you are. Total commitment: **49 chapters · 36 labs (33 + 3 capstones) · 12 field notes · 11 question banks · 16 mock interviews · 12 coding problems**.
 
 **Legend:** `[ ]` todo · `[x]` done · `[~]` in progress. Every module is done when all its boxes are checked AND you can complete its "explain it back" without re-reading.
 

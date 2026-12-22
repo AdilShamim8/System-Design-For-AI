@@ -53,7 +53,7 @@ Every topic follows the same five steps. This structure is the whole course:
 | Step | Folder | What you do | Roughly |
 |---|---|---|---|
 | 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 49 chapters |
-| 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) or a seeded fixture — 10 executable modules ship with the repo, tested in CI | 30 labs + 3 capstones (33 total) |
+| 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) or a seeded fixture — 10 executable modules ship with the repo, tested in CI | 33 labs + 3 capstones (36 total) |
 | 3. **Break** | [`field-notes/`](./field-notes/) | Study a real, documented AI failure — Amazon's biased hiring tool, the chatbot that lost in court — and the lesson it teaches | 12 incidents |
 | 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 74 questions · 12 coding problems · 16 mocks |
 | 5. **Review** | [`cheatsheets/`](./cheatsheets/) + [`flashcards/`](./interview-prep/flashcards/) | One-page reference cards and flashcards so it sticks | 18 cards · 11 decks · 252 cards |

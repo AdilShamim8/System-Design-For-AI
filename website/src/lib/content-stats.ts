@@ -5,7 +5,7 @@
 export const CONTENT_STATS: Record<string, number> = {
   "bank_questions": 74,
   "mocks": 16,
-  "coding_problems": 12,
+  "coding_problems": 13,
   "flashcard_decks": 11,
   "flashcard_cards": 252,
   "cheatsheets": 18,
