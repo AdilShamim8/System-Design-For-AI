@@ -26,15 +26,18 @@ Over a 39-query stream (6 paraphrase families, 8 singletons, the trap):
 
 | tau | hit rate | semantic hits | false serves |
 |---:|---:|---:|---:|
-| 0.90 | 0.2368 | 7 | **2** |
-| 0.95 | 0.1579 | 4 | **2** |
-| 0.98 | 0.1579 | 4 | **2** |
+| 0.90 | 0.1579 | 4 | **1** |
+| 0.95 | 0.1579 | 4 | **1** |
+| 0.98 | 0.1579 | 4 | **1** |
 
-**The honest reading, in one paragraph.** Tightening tau from 0.90 to
-0.98 trims the semantic hit rate — the controllable half of the trade.
-But the false serves **do not go away at any tau**: the trap pair embeds
-at cosine 1.0 (the deliberate collision: the negation word is invisible
-to surface similarity), so a threshold cannot defend against it. A real
+**The honest reading, in one paragraph.** On this stream the paraphrase
+similarities sit above 0.98, so the three tau operating points all hit
+the same (0.1579) — tau cannot trim what is already above its ceiling,
+and the README reports that rather than engineering a split-looking
+table. The false serve **does not go away at any tau**: the trap pair
+embeds at cosine 1.0 (the deliberate collision: the negation word is
+invisible to surface similarity), so a threshold cannot defend against
+it. A real
 embedding model also struggles with one-word intent negations — that is
 the lesson B.4 teaches and this module now shows: **the tau knob trades
 latency against sloppy hits; it does not make the cache correct.** Correct

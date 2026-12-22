@@ -16,6 +16,7 @@ module as the REPRO; the tau thresholds are [heuristic] (field defaults).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -84,7 +85,10 @@ def _hash_embedding(text: str, dim: int = 24) -> list[float]:
     """
     vec = [0.0] * dim
     for tok in re.findall(r"[a-z]+", text.lower()):
-        h = hash(tok + str(SEED)) % dim
+        # hashlib, NOT builtin hash(): hash() is salted per process
+        # (PYTHONHASHSEED), so 'deterministic' was a false claim across
+        # interpreter restarts — found live by a flaky test 2026-12-22.
+        h = int(hashlib.sha256((tok + str(SEED)).encode()).hexdigest(), 16) % dim
         vec[h] += 1.0
     # the deliberate collision: the negation word is invisible to the
     # surface — exactly what a real embedding model also struggles with
@@ -171,7 +175,7 @@ def _family_of(q: str) -> str | None:
 
 
 def _id_of(q: str) -> int:
-    return abs(hash(q)) % 100000
+    return int(hashlib.sha256(q.encode()).hexdigest(), 16) % 100000
 
 
 def run() -> dict:
