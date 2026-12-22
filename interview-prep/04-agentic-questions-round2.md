@@ -75,7 +75,7 @@ The audit has five gates; anything failing a gate gets demoted until fixed. (1) 
 
 ---
 
-## Q-AG-14 — The Pod Restart Mid-Episode
+## Q-AG-17 — The Pod Restart Mid-Episode
 
 **Scenario:** Your research agent is on step 7 of 12: it has spent $0.30 across three LLM calls, searched twice, and drafted half a report when Kubernetes reschedules the pod. On restart, what re-executes, what replays, and what do you owe the user?
 
