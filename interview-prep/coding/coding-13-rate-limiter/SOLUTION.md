@@ -87,4 +87,4 @@ taxing it.
 | Storm question | "add jitter" | jitter + phase explanation | cites the 40-vs-9 recovery-slot table and the tail-latency cost |
 | Shipping choice | one algorithm everywhere | per-surface choice | justifies by whose traffic it is + breaker for the dependency |
 
-**Grounding:** chapter [0.4](../../chapters/00-start-here/0.4-networks-apis-and-the-request.md) · [X.2](../../chapters/04-cross-cutting/X.2.md) · labs [x2](../../../labs/cross-cutting/lab-x2/README.md) · `labs/code/rate_limiter` (8 tests) · `labs/code/timeout_retry` (8 tests) · `labs/code/circuit_breaker` (9 tests) · Q-BR-4 · Q-CC-11/12
+**Grounding:** chapter [0.4](../../../chapters/00-start-here/0.4-networks-apis-and-the-request.md) · [X.5](../../../chapters/04-cross-cutting/X.5-when-production-breaks.md) · labs [x2](../../../labs/cross-cutting/lab-x2/README.md) · `labs/code/rate_limiter` (8 tests) · `labs/code/timeout_retry` (8 tests) · `labs/code/circuit_breaker` (9 tests) · Q-BR-4 · Q-CC-11/12
