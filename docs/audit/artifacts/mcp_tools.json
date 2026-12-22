@@ -1,0 +1,69 @@
+{
+ "module": "labs.code.mcp_tools",
+ "git_sha": "e192d81",
+ "handshake": {
+  "client_1.0": {
+   "result": {
+    "negotiated": "1.0"
+   }
+  },
+  "client_1.2_skew": {
+   "result": {
+    "negotiated": "1.1",
+    "note": "server 1.1; client asked 1.2 \u2014 downgraded"
+   }
+  },
+  "client_0.9_rejected": {
+   "error": {
+    "code": -32600,
+    "message": "unsupported version 0.9"
+   }
+  }
+ },
+ "bounded_response": {
+  "result": {
+   "pages": [
+    {
+     "id": 0,
+     "title": "page-0",
+     "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 1,
+     "title": "page-1",
+     "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "id": 2,
+     "title": "page-2",
+     "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "query": "remote work",
+   "truncated": true,
+   "next_offset": 3
+  },
+  "meta": {
+   "original_tokens": 5025,
+   "served_tokens": 567
+  }
+ },
+ "unknown_tool_error": {
+  "error": {
+   "code": -32602,
+   "message": "unknown tool nuke_prod"
+  }
+ },
+ "injection_refused": {
+  "error": {
+   "code": -31001,
+   "message": "resource content refused: instruction-like payload in data channel"
+  }
+ },
+ "clean_resource_ok": {
+  "result": {
+   "content": "Remote work: 3 days/week approved by manager."
+  }
+ },
+ "note": "[measured] contract-behavior record of this module's own run; protocol SHAPED like MCP (verbs + obligations), not a wire-format clone"
+}
