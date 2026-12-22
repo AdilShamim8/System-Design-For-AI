@@ -70,6 +70,7 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] Lab b6 — Fine-tune vs. RAG: The Decision Lab (`labs/track-b/lab-b6/`)
 - [ ] Lab b7 — Structured Outputs That Don't Break (`labs/track-b/lab-b7/`)
 - [ ] Lab b8 — Multimodal Embeddings · Flickr8k (`labs/track-b/lab-b8/`)
+- [ ] Lab b9 — The Second Look: Cross-Encoder Reranking, Measured (`labs/track-b/lab-b9/`)
 
 **Track B done when:** you can draw the full RAG pipeline from memory, name its three failure modes, and defend chunk-size and top-k choices with numbers from your own labs.
 
@@ -95,6 +96,8 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] Lab c3 — Multi-Agent Handoff (`labs/track-c/lab-c3/`)
 - [ ] Lab c4 — Memory and State (`labs/track-c/lab-c4/`)
 - [ ] Lab c5 — Agent Evaluation and Guardrails (`labs/track-c/lab-c5/`)
+- [ ] Lab c6 — The Durable Agent: Checkpoint, Crash, Resume (`labs/track-c/lab-c6/`)
+- [ ] Lab c7 — The Recovery Agent (8-step incident arc) (`labs/track-c/lab-c7/`)
 
 **Track C done when:** you can write the agent loop pseudocode from memory and list three ways each of its stages fails in production.
 
@@ -157,8 +160,8 @@ Fork this repo (or copy this file) and check boxes off as you go. This file is y
 - [ ] D.2 The Two-Phase Promise (2PC & sagas)
 - [ ] D.3 The Committee That Cannot Lie (consensus & Raft)
 - [ ] D.4 The Log That Never Forgets (streams & exactly-once)
-- [ ] Lab d1 — the ring-sharded store
-- [ ] Lab d2 — quorums & exactly-once, measured
+- [ ] Lab d1 — the ring-sharded store (`labs/track-d/lab-d1/`)
+- [ ] Lab d2 — quorums & exactly-once, measured (`labs/track-d/lab-d2/`)
 
 **Track D done when:** you can derive R+W>N freshness, explain why modulo sharding is a migration bomb, narrate a Raft election with real terms, and say what exactly-once effect actually costs.
 
