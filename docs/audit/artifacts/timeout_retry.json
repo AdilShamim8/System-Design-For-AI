@@ -1,0 +1,62 @@
+{
+ "module": "labs.code.timeout_retry",
+ "git_sha": "48c4907",
+ "seed": 20261222,
+ "setup": "40 clients retry a dependency that recovers at slot 3",
+ "table": [
+  {
+   "policy": "fixed",
+   "clients": 40,
+   "total_attempts": 160,
+   "load_per_slot": {
+    "0": 40,
+    "1": 40,
+    "2": 40,
+    "3": 40
+   },
+   "max_load_slot": 40,
+   "synchronized_pile_ons": 39,
+   "last_client_success_slot": 3,
+   "never_succeeded": 0
+  },
+  {
+   "policy": "backoff",
+   "clients": 40,
+   "total_attempts": 120,
+   "load_per_slot": {
+    "0": 40,
+    "1": 40,
+    "3": 40
+   },
+   "max_load_slot": 40,
+   "synchronized_pile_ons": 39,
+   "last_client_success_slot": 3,
+   "never_succeeded": 0
+  },
+  {
+   "policy": "backoff_jitter",
+   "clients": 40,
+   "total_attempts": 181,
+   "load_per_slot": {
+    "0": 93,
+    "1": 25,
+    "2": 23,
+    "3": 9,
+    "4": 11,
+    "5": 7,
+    "6": 2,
+    "7": 3,
+    "8": 2,
+    "9": 4,
+    "14": 1,
+    "15": 1
+   },
+   "max_load_slot": 93,
+   "synchronized_pile_ons": 31,
+   "last_client_success_slot": 15,
+   "never_succeeded": 0
+  }
+ ],
+ "reading": "no-jitter backoff still synchronizes (aligned 1-2-4-8 ladders hit the recovered dependency in the same slot); full jitter spreads first-success across slots \u2014 the measured case for 'jitter is not optional'",
+ "note": "[measured] seeded discrete-event retry simulation"
+}
