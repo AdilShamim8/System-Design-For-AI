@@ -1,0 +1,42 @@
+{
+ "module": "labs.code.rate_limiter",
+ "git_sha": "19d16e3",
+ "seed": 20261222,
+ "setup": "rate=5/s; client bursts 10 requests at t=0.95 (window edge) then steady 3/s",
+ "table": [
+  {
+   "algorithm": "FixedWindow",
+   "requests": 23,
+   "admitted": 21,
+   "rejected": 2,
+   "edge_admissions": 10,
+   "max_per_second": 5
+  },
+  {
+   "algorithm": "SlidingLog",
+   "requests": 23,
+   "admitted": 16,
+   "rejected": 7,
+   "edge_admissions": 5,
+   "max_per_second": 5
+  },
+  {
+   "algorithm": "TokenBucket",
+   "requests": 23,
+   "admitted": 18,
+   "rejected": 5,
+   "edge_admissions": 5,
+   "max_per_second": 5
+  },
+  {
+   "algorithm": "SlidingWindow",
+   "requests": 23,
+   "admitted": 19,
+   "rejected": 4,
+   "edge_admissions": 6,
+   "max_per_second": 5
+  }
+ ],
+ "reading": "fixed window admits the burst's straddlers twice-over (2x-rate edge); sliding log rejects exactly; token bucket admits up to capacity then refills; sliding window approximates the log's fairness",
+ "note": "[measured] seeded discrete-event simulation of the four algorithms"
+}
