@@ -109,3 +109,34 @@ The rule this matrix enforces: **no new content without a row justifying it.** G
 | ID | Fill | Type | Lands |
 |---|---|---|---|
 All five fills landed (F1: `0.4` chapter · F2: lab a3 extension D · F3: cheatsheet 15 · F4: chapter `C.6b` · F5: `interview-prep/sandboxing-and-permissions.md`). Rows above are ✅; the matrix and reality were updated in the same round — the validator keeps links honest from here.
+
+---
+
+## Round 7 — the executable-evidence pass (2026-12-22 mission)
+
+Twelve new `labs/code/` modules, each justified by this rule: the concept
+was already covered as *reasoning*; the module adds the *measured,
+seeded, tested* layer the evidence contract (`docs/STYLING.md`) demands.
+No new chapters; no renumbering; every module grounds to existing
+chapters/labs/questions.
+
+| Module | Concept it makes executable | Grounds to |
+|---|---|---|
+| `drift_monitor` | PSI/KL/concept drift detectors | A.7, X.1, lab a7 |
+| `ab_testing` | sample size, peeking inflation, novelty washout | a8, Q-ML-14, mock 6 |
+| `semantic_cache` | exact vs semantic cache, the false-serve trap | B.4, Q-BR-6 |
+| `idempotency` | exactly-once effect accounting | C.7, Q-AG-17/16 |
+| `circuit_breaker` | failure isolation, the three-state machine | X.2, Q-CC-12 |
+| `backpressure` | drop-tail vs drop-oldest, the whose-loss trade | X.3, lab x3, Q-BR-2 |
+| `embeddings` | collision-free surface embedding, OOV limits | B.3, lab b5 |
+| `rate_limiter` | the four classic algorithms, boundary artifact | 0.4, lab x2 |
+| `timeout_retry` | backoff without jitter still synchronizes | X.2, Q-CC-11, FN-02 |
+| `mcp_tools` | MCP obligations: skew, bounded responses, injection | C.6b, Q-AG-4/5 |
+| `context_engineering` | budget packing arithmetic, cost-per-fact | B.0, X.4, B.6 |
+| `artifact_writer` | the shared evidence convention | AGENTS rule 1/3 |
+
+Each module: deterministic, stdlib-only, seeded, <2s, tested in CI
+(`tests/`), writing a JSON artifact to `docs/audit/artifacts/` with the
+git SHA. Curriculum-integrity fixes landed first (Q-AG-14 duplicate →
+Q-AG-17; README/ROADMAP/PROGRESS/AGENTS count reconciliation; four
+missing PROGRESS lab entries).
