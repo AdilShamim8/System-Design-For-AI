@@ -23,7 +23,7 @@
 | **See the whole curriculum** | [The curriculum at a glance](#the-curriculum-at-a-glance) | 5 min |
 | **Pick a path for MY background** | [Pick your path](#pick-your-path-step-2-expanded) | 5 min |
 | **Get hands-on right now** | [`labs/`](./labs/) — pick any lab with its dataset | 1–2 h each |
-| **Prepare for interviews** | [`interview-prep/`](./interview-prep/) — framework, 67 questions, 16 mocks, coding drills | start [here](./interview-prep/01-the-framework.md) |
+| **Prepare for interviews** | [`interview-prep/`](./interview-prep/) — framework, 74 questions, 16 mocks, coding drills | start [here](./interview-prep/01-the-framework.md) |
 | **Cram for an interview THIS week** | [the 7-day sprint](./interview-prep/17-the-7-day-sprint.md) | 7 days |
 | **Read a real AI failure story** | [`field-notes/`](./field-notes/) — 12 documented incidents | 10 min each |
 | **Skim one concept fast** | [`cheatsheets/`](./cheatsheets/) — 14 one-page cards | 2 min each |
@@ -53,9 +53,9 @@ Every topic follows the same five steps. This structure is the whole course:
 | Step | Folder | What you do | Roughly |
 |---|---|---|---|
 | 1. **Read** | [`chapters/`](./chapters/) | Read one short story-driven chapter that makes the concept click | 49 chapters |
-| 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) or a seeded fixture — 9 executable modules ship with the repo, tested in CI | 29 labs + 3 capstones (32 total) |
+| 2. **Do** | [`labs/`](./labs/) | Build it yourself, on a **real public dataset** (movie ratings, taxi trips, real fraud data…) or a seeded fixture — 10 executable modules ship with the repo, tested in CI | 30 labs + 3 capstones (33 total) |
 | 3. **Break** | [`field-notes/`](./field-notes/) | Study a real, documented AI failure — Amazon's biased hiring tool, the chatbot that lost in court — and the lesson it teaches | 12 incidents |
-| 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 83 questions · 12 coding problems · 16 mocks |
+| 4. **Perform** | [`interview-prep/`](./interview-prep/) | Answer scenario questions, run timed mocks, drill the coding screen | 74 questions · 12 coding problems · 16 mocks |
 | 5. **Review** | [`cheatsheets/`](./cheatsheets/) + [`flashcards/`](./interview-prep/flashcards/) | One-page reference cards and flashcards so it sticks | 18 cards · 11 decks · 252 cards |
 
 **New here?** That table is all you need to remember. Start at step 1 for Module 0, and the course will pull you through the rest.
@@ -85,7 +85,7 @@ Not sure? If you can write a for-loop, pick the closest match and don't overthin
 
 ## The curriculum at a glance
 
-**40 chapters · 28 hands-on labs (25 labs + 3 capstones) · 12 real failure case studies · a full interview layer.** Every chapter pairs with labs, every lab uses a real dataset, every concept shows up again in the interview layer.
+**49 chapters · 33 labs (30 + 3 capstones) · 12 real failure case studies · a full interview layer (74 scenario questions, 252 flashcards).** Every chapter pairs with labs, every lab uses a real dataset, every concept shows up again in the interview layer.
 
 | Track | Read (chapters) | Do (labs) | You finish able to… |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Full catalog with sizes, licenses, and known gotchas: [`datasets/`](./datasets/)
 Everything you built becomes interview material in [`interview-prep/`](./interview-prep/) — start from the [selection map](./interview-prep/00-interview-selection-map.md), which routes every artifact by your timeline, round type, level, and gap:
 
 - **The framework** — a 6-step answer structure with minute-by-minute timing ([`01-the-framework.md`](./interview-prep/01-the-framework.md))
-- **67 scenario questions** with worked answers across two rounds: [ML](./interview-prep/02-ml-questions.md), [GenAI](./interview-prep/03-genai-questions.md), [agents](./interview-prep/04-agentic-questions.md), [cross-cutting](./interview-prep/05-cross-cutting-questions.md), and [classical-to-AI bridge](./interview-prep/06-classical-bridge-questions.md) — plus senior-level [round 2](./interview-prep/02-ml-questions-round2.md) banks
+- **74 scenario questions** with worked answers across two rounds: [ML](./interview-prep/02-ml-questions.md), [GenAI](./interview-prep/03-genai-questions.md), [agents](./interview-prep/04-agentic-questions.md), [cross-cutting](./interview-prep/05-cross-cutting-questions.md), and [classical-to-AI bridge](./interview-prep/06-classical-bridge-questions.md) — plus senior-level [round 2](./interview-prep/02-ml-questions-round2.md) banks
 - **12 ML coding problems** with worked solutions — the coding screen, rehearsed ([`coding/`](./interview-prep/coding/))
 - **16 full mock interviews** — 45-minute walkthroughs with curveballs and grading rubrics ([`mock-interviews/`](./interview-prep/mock-interviews/)), plus the [interviewer's guide](./interview-prep/interviewer-guide.md) for running them
 - **STAR story bank + deep-dive defense** — your labs, told as stories, and the five attack patterns that follow ([`09a`](./interview-prep/09a-star-story-bank.md), [`09b`](./interview-prep/09b-deep-dive-defense.md))
