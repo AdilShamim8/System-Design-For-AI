@@ -1,0 +1,28 @@
+{
+ "module": "labs.code.leaky_bucket",
+ "git_sha": "b6a32ca",
+ "seed": 20261223,
+ "arrival_pattern": "quiet (0-2/tick) + bursts (8-12) in two windows",
+ "table": [
+  {
+   "mode": "passthrough",
+   "ticks": 40,
+   "arrivals_total": 158,
+   "emitted_total": 158.0,
+   "dropped_total": 0,
+   "max_burst_at_consumer": 12,
+   "mean_output_per_tick": 3.95
+  },
+  {
+   "mode": "shaped",
+   "ticks": 40,
+   "arrivals_total": 158,
+   "emitted_total": 52.0,
+   "dropped_total": 106,
+   "max_burst_at_consumer": 2,
+   "mean_output_per_tick": 1.3
+  }
+ ],
+ "reading": "passthrough: burst amplitude 12 at the consumer; shaped: max 2 (the drain rate) \u2014 the burst is spread, not transmitted",
+ "note": "[measured] seeded discrete-event shaping simulation"
+}
