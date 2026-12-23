@@ -1,6 +1,6 @@
 {
  "module": "labs.code.model_routing",
- "git_sha": "58f89b0",
+ "git_sha": "1692ddf",
  "seed": 20261223,
  "tiers": {
   "small": {

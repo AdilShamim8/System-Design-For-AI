@@ -1,6 +1,6 @@
 {
  "module": "labs.code.leaky_bucket",
- "git_sha": "b6a32ca",
+ "git_sha": "1692ddf",
  "seed": 20261223,
  "arrival_pattern": "quiet (0-2/tick) + bursts (8-12) in two windows",
  "table": [

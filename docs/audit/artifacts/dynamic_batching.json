@@ -1,0 +1,50 @@
+{
+ "module": "labs.code.dynamic_batching",
+ "git_sha": "1692ddf",
+ "seed": 20261223,
+ "cost_model": "per-batch overhead 0.4 + work saturating at 8-way parallelism (stated model, not hardware claim)",
+ "table": [
+  {
+   "policy": "unbatched",
+   "arrivals": 183,
+   "completed": 183,
+   "throughput_per_tick": 0.5,
+   "mean_latency": 34.36,
+   "p95_latency": 67,
+   "batch_fill_mean": 1.0,
+   "fill_histogram": {
+    "1": 183
+   }
+  },
+  {
+   "policy": "static",
+   "arrivals": 183,
+   "completed": 183,
+   "throughput_per_tick": 0.608,
+   "mean_latency": 6.88,
+   "p95_latency": 14,
+   "batch_fill_mean": 7.96,
+   "fill_histogram": {
+    "7": 1,
+    "8": 22
+   }
+  },
+  {
+   "policy": "dynamic",
+   "arrivals": 183,
+   "completed": 183,
+   "throughput_per_tick": 0.608,
+   "mean_latency": 2.73,
+   "p95_latency": 4,
+   "batch_fill_mean": 2.77,
+   "fill_histogram": {
+    "1": 5,
+    "2": 19,
+    "3": 28,
+    "4": 14
+   }
+  }
+ ],
+ "reading": "batching raises throughput via the parallelism effect; static pays for it in latency when the batch doesn't fill (waits for stragglers); dynamic keeps the throughput and caps the wait at the window \u2014 the production default",
+ "note": "[measured] seeded discrete-event serving simulation; cost curve is a stated model"
+}
