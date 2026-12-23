@@ -1,6 +1,6 @@
 {
  "module": "labs.code.load_balancer",
- "git_sha": "1692ddf",
+ "git_sha": "919abff",
  "seed": 20261223,
  "backends": {
   "b1": 1.0,
@@ -47,24 +47,24 @@
    "policy": "hash",
    "requests": 300,
    "routed": {
-    "b1": 87,
-    "b2": 94,
-    "b3": 119
+    "b1": 86,
+    "b2": 110,
+    "b3": 104
    },
    "final_depths": {
-    "b1": 29,
-    "b2": 35,
-    "b3": 1
+    "b1": 26,
+    "b2": 53,
+    "b3": 0
    },
-   "max_backend_depth": 35,
-   "depth_imbalance": 17.5,
+   "max_backend_depth": 53,
+   "depth_imbalance": 53.0,
    "work_per_routed": null
   }
  ],
  "redistribution": {
   "clients": 40,
-  "rendezvous_moved": 12,
-  "modulo_moved": 29
+  "rendezvous_moved": 17,
+  "modulo_moved": 27
  },
  "reading": "round-robin balances COUNT not WORK (the 3x backend idles while the 1x backends pile up); least-connections balances work; hash buys client affinity at the price of imbalance but survives failure with minimal client moves (rendezvous) where modulo reshuffles almost everyone",
  "note": "[measured] seeded discrete-event simulation; backends' capacities are stated parameters"

@@ -49,10 +49,10 @@ hash policy's redistribution side-question).
 |---|---|---|---:|
 | round_robin | 100/100/100 | 45/30/0 | **45** |
 | least_conn | 72/64/164 | 3/3/2 | **3** |
-| hash (rendezvous) | 122/56/122 | 54/7/1 | 54 |
+| hash (rendezvous) | 86/110/104 | 26/53/0 | 53 |
 
 Max queue depth falls **15×** (45 → 3) from the policy choice alone.
-The redistribution side-result: killing b2 moves 13 of 40 clients under
+The redistribution side-result: killing b2 moves 17 of 40 clients under
 rendezvous hashing vs 27 of 40 under modulo — the consistent-hashing
 lesson (D.1) measured at the connection tier.
 

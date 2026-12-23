@@ -24,6 +24,7 @@ Deterministic (seeded), stdlib only, <1s.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 
@@ -71,10 +72,19 @@ def lc_choice(inflight: dict[str, int]) -> str:
     return min(inflight, key=inflight.get)
 
 
+def _stable_hash(s: str) -> int:
+    """hashlib, NOT builtin hash(): builtin is salted per process via
+    PYTHONHASHSEED, so 'deterministic' was false across interpreters —
+    caught by CI (2026-12-23) as a run-to-run routing change: the same
+    defect class semantic_cache had yesterday, reproduced in a new
+    module because the lesson wasn't written down where I read it."""
+    return int(hashlib.sha256(s.encode()).hexdigest(), 16)
+
+
 def hash_choice(client: str, ring: dict[str, str]) -> str:
     # rendezvous (highest random weight) hashing: stable, no ring tables
     def score(b):
-        return hash(client + b)  # deterministic per pair
+        return _stable_hash(client + b)  # deterministic per pair, across processes
     return max(ring, key=lambda b: (score(b), b))
 
 
@@ -134,7 +144,7 @@ def redistribution_on_failure() -> dict:
     # modulo baseline
     def modulo(cl, n, skip=None):
         ring = [b for b in live if b != skip]
-        return ring[hash(cl) % len(ring)] if ring else None
+        return ring[_stable_hash(cl) % len(ring)] if ring else None
     m_before = {c: modulo(c, 3) for c in clients}
     m_after = {c: modulo(c, 2, skip="b2") for c in clients}
     modulo_moved = sum(1 for c in clients if m_before[c] != m_after[c])

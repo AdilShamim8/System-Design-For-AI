@@ -30,7 +30,7 @@ backends b1/b2 at capacity 1.0 and b3 at 3.0:
 |---|---|---|---:|
 | round_robin | 100/100/100 | **45/30/0** | 45 |
 | least_conn | 72/64/**164** | 3/3/2 | **3** |
-| hash | 122/56/122 | 54/7/1 | 54 |
+| hash | 86/110/104 | 26/53/0 | 53 |
 
 **The reading.** Round-robin balances counts, not work: the two 1×
 backends each take 100 requests (mean 1.45 work each = 145 units over
@@ -43,7 +43,7 @@ lands on the same backend — session-safe) at the price of imbalance
 (depths 54/7/1 by hash luck).
 
 **The redistribution result** (the affinity story under failure): kill
-b2, count client moves. Rendezvous hashing moves **13 of 40** clients
+b2, count client moves. Rendezvous hashing moves **17 of 40** clients
 (only b2's share); modulo hashing moves **27 of 40** — the near-total
 reshuffle that D.1 teaches as the migration bomb, measured here at the
 load-balancer tier.
