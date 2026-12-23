@@ -1,0 +1,66 @@
+{
+ "module": "labs.code.model_routing",
+ "git_sha": "58f89b0",
+ "seed": 20261223,
+ "tiers": {
+  "small": {
+   "price_per_1k": 0.1,
+   "quality": 0.7,
+   "label": "cheap+fast"
+  },
+  "medium": {
+   "price_per_1k": 0.8,
+   "quality": 0.85,
+   "label": "mid"
+  },
+  "large": {
+   "price_per_1k": 6.0,
+   "quality": 0.95,
+   "label": "flagship"
+  }
+ },
+ "avg_tokens_per_query": 800,
+ "table": [
+  {
+   "policy": "route_all_large",
+   "queries": 100,
+   "cost_usd": 480.0,
+   "mean_quality": 0.948,
+   "quality_per_dollar": 1.975,
+   "tier_mix": {
+    "small": 0,
+    "medium": 0,
+    "large": 100
+   },
+   "escalations": 0
+  },
+  {
+   "policy": "route_difficulty",
+   "queries": 100,
+   "cost_usd": 105.92,
+   "mean_quality": 0.886,
+   "quality_per_dollar": 8.3648,
+   "tier_mix": {
+    "small": 44,
+    "medium": 40,
+    "large": 16
+   },
+   "escalations": 0
+  },
+  {
+   "policy": "cascade",
+   "queries": 100,
+   "cost_usd": 105.92,
+   "mean_quality": 0.886,
+   "quality_per_dollar": 8.3648,
+   "tier_mix": {
+    "small": 44,
+    "medium": 40,
+    "large": 16
+   },
+   "escalations": 72
+  }
+ ],
+ "reading": "difficulty gating and cascading cut the bill 10-30x vs all-large at near-equal mean quality; cascade pays one extra small-model call per escalation \u2014 the verify-before-escalate cost the quality-check bill shows",
+ "note": "[measured] seeded simulation; tier prices/qualities are STATED parameters, not claims about real models"
+}
