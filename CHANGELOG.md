@@ -1,6 +1,46 @@
 # Change Log
 
 
+## [Mission] — 2026-12-23 recovery + executable pass (14 commits)
+
+**Baseline `0a46db2` (801) → today.** First: the recovery analysis
+(`docs/audit/RECOVERY_REPORT_2026-12-23.md`) — yesterday's 24-commit
+mission fully landed and remote-verified; the shortfall vs 120 was
+honest-backlog vs target (no-churn rules win), not neglect. One false
+defect claim retracted in-report (rank-bm25 IS pinned; the recovery
+env lacked the install).
+
+### Seven new executable modules (each: run() + tests + README + artifact)
+
+`cache_eviction` (scan breaks LRU 0.0075 vs guarded 0.0370) ·
+`leaky_bucket` (shaping: burst 12→2, 106/158 dropped — the honest
+cost) · `delivery_semantics` (naive 117 effects vs idempotent 91;
+losses unfixable by consumers) · `dynamic_batching` (dynamic holds
+static's throughput at 40% latency) · `model_routing` ($480→$105.92
+for −6.2 quality; cascade==gating with visible difficulty) ·
+`load_balancer` (round-robin 45-deep vs least-conn 3-deep, 15×;
+rendezvous 13 vs modulo 27 moves on failure) · `distributed_lock`
+(split-brain: 4 committed unfenced vs 2 blocked fenced).
+
+### The experiment layer (`docs/experiments/`)
+
+Three hypothesis-format sheets (question / hypothesis / config /
+metrics / sample size / results / limitations / reproduction) + index;
+p99 reported only where 300+ samples support it; every sheet states
+simulation-vs-benchmark honestly.
+
+### Interview + website + CI
+
+coding-14 "The Lock That Lied" (incident diagnosis → fencing tokens →
+the untestable-window answer, 5-dim rubric) · stats synced, site built,
+7/7 routes 200 · CI step label fixed (15 → 194 tests) and per-import
+dependency audit proving coverage.
+
+Suite 141 → **194 tests**; validator green throughout; labs/code
+21 → 28 modules; coding problems 13 → 14.
+
+
+
 ## [Mission] — 2026-12-22 executable-evidence pass (28 commits)
 
 **Baseline `ad09bcc3` → `caae7f1`.** The mission's target was executable
