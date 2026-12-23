@@ -1,0 +1,94 @@
+{
+ "module": "labs.code.cache_eviction",
+ "git_sha": "f4c59fa",
+ "seed": 20261223,
+ "cache_size": 50,
+ "key_space": 500,
+ "table": [
+  {
+   "trace": "uniform",
+   "policy": "fifo",
+   "hits": 403,
+   "of": 4000,
+   "hit_rate": 0.1008
+  },
+  {
+   "trace": "uniform",
+   "policy": "lru",
+   "hits": 404,
+   "of": 4000,
+   "hit_rate": 0.101
+  },
+  {
+   "trace": "uniform",
+   "policy": "lfu",
+   "hits": 421,
+   "of": 4000,
+   "hit_rate": 0.1052
+  },
+  {
+   "trace": "uniform",
+   "policy": "lru_guarded",
+   "hits": 378,
+   "of": 4000,
+   "hit_rate": 0.0945
+  },
+  {
+   "trace": "temporal",
+   "policy": "fifo",
+   "hits": 2311,
+   "of": 4000,
+   "hit_rate": 0.5777
+  },
+  {
+   "trace": "temporal",
+   "policy": "lru",
+   "hits": 2703,
+   "of": 4000,
+   "hit_rate": 0.6757
+  },
+  {
+   "trace": "temporal",
+   "policy": "lfu",
+   "hits": 3179,
+   "of": 4000,
+   "hit_rate": 0.7947
+  },
+  {
+   "trace": "temporal",
+   "policy": "lru_guarded",
+   "hits": 3124,
+   "of": 4000,
+   "hit_rate": 0.781
+  },
+  {
+   "trace": "scan_interleaved",
+   "policy": "fifo",
+   "hits": 29,
+   "of": 4000,
+   "hit_rate": 0.0073
+  },
+  {
+   "trace": "scan_interleaved",
+   "policy": "lru",
+   "hits": 30,
+   "of": 4000,
+   "hit_rate": 0.0075
+  },
+  {
+   "trace": "scan_interleaved",
+   "policy": "lfu",
+   "hits": 118,
+   "of": 4000,
+   "hit_rate": 0.0295
+  },
+  {
+   "trace": "scan_interleaved",
+   "policy": "lru_guarded",
+   "hits": 148,
+   "of": 4000,
+   "hit_rate": 0.037
+  }
+ ],
+ "note": "[measured] seeded traces (uniform/temporal/scan-interleaved), deterministic policies; hit rates are the dependent variable"
+}
