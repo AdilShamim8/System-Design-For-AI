@@ -1,0 +1,37 @@
+{
+ "module": "labs.code.delivery_semantics",
+ "git_sha": "2936552",
+ "seed": 20261223,
+ "transport": {
+  "events": 100,
+  "delivered": 117,
+  "unique_delivered": 91,
+  "lost": 9
+ },
+ "table": [
+  {
+   "config": "naive",
+   "effects": 117,
+   "duplicates": 26,
+   "intended": 100,
+   "net_loss": 9
+  },
+  {
+   "config": "idempotent",
+   "effects": 91,
+   "duplicates": 26,
+   "intended": 100,
+   "net_loss": 9
+  },
+  {
+   "config": "transactional",
+   "effects": 91,
+   "duplicates": 26,
+   "ambiguous_window": 0,
+   "intended": 100,
+   "net_loss": 9
+  }
+ ],
+ "reading": "naive passes duplicates through to effects; idempotent suppresses them (at-least-once + dedupe = exactly-once EFFECT, at the price of losses remaining); transactional shows the same effect count with a zero-width record/effect window",
+ "note": "[measured] seeded transport simulation (30% duplicate / 10% loss windows)"
+}
