@@ -30,7 +30,7 @@ jobs:
       - name: Content validator (frontmatter schema, prereq graph, links, fences, counts)
         run: python3 scripts/validate_content.py
 
-      - name: Flagship module test suite (15 tests, <30s)
+      - name: Executable module test suite (194 tests, <30s)
         run: python -m pytest tests/ -q
 
       - name: Website stats snapshot drift check
