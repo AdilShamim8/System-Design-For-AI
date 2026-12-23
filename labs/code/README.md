@@ -1,6 +1,6 @@
 # labs/code/ — The Runnable Flagship Modules
 
-The course's labs are Markdown-guided (README + DATA + SOLUTION). This directory adds the **executable core** (21 modules): small, dependency-light Python modules that make the flagship systems *runnable and testable* — the "testable evidence" layer the mission's Phase 5 asked for. Each module is:
+The course's labs are Markdown-guided (README + DATA + SOLUTION). This directory adds the **executable core** (28 modules): small, dependency-light Python modules that make the flagship systems *runnable and testable* — the "testable evidence" layer the mission's Phase 5 asked for. Each module is:
 
 - **Self-contained** — stdlib + numpy/pandas/sklearn only (all pinned in `labs/requirements.txt`); no network, no paid APIs, seeds fixed.
 - **Tested** — `tests/` (repo root) runs the suite in CI and locally: `python -m pytest tests/ -q`.
@@ -31,6 +31,13 @@ The course's labs are Markdown-guided (README + DATA + SOLUTION). This directory
 | [`agent_reliability/`](./agent_reliability/) | c5, c7 | the failure-mode battery: loop detection, budget exhaustion, invalid tool responses |
 | [`durable_agent/`](./durable_agent/) | c6 | checkpoint, crash, resume — the event-log replay with no duplicate sends |
 | [`distkv/`](./distkv/) | d1, d2 | ring-sharded KV with quorum reads/writes and the R+W>N freshness math |
+| [`cache_eviction/`](./cache_eviction/) | b4, Q-BR-6 | FIFO/LRU/LFU + admission-guard hit rates on three traces; scan breaks plain LRU (0.0075 vs guarded 0.0370) |
+| [`leaky_bucket/`](./leaky_bucket/) | 0.4, x2 | traffic SHAPING vs admission: consumer burst 12→2 at the honest cost of 106/158 dropped |
+| [`delivery_semantics/`](./delivery_semantics/) | d4, Q-BR-2 | at-least-once + dedupe = exactly-once EFFECT, counted: naive 117 effects vs idempotent 91; losses unfixable by consumers |
+| [`dynamic_batching/`](./dynamic_batching/) | a4, B.1 | unbatched/static/dynamic: throughput +22%, dynamic keeps static's throughput at 1/4 the latency (window knob) |
+| [`model_routing/`](./model_routing/) | x4, coding-12 | tiered routing: $480→$105.92 for −6.2 quality points; cascade==gating with visible difficulty (stated) |
+| [`load_balancer/`](./load_balancer/) | 0.4, Q-BR-3 | heterogeneous cluster: round-robin 45-deep vs least-conn 3-deep (15×); rendezvous vs modulo on failure (13 vs 27 moved) |
+| [`distributed_lock/`](./distributed_lock/) | d2, D.4 | TTL leases + fencing: split-brain double-writes 4 committed (unfenced) vs 2 blocked (fenced) — the token is the contract |
 
 Each subdirectory has a `README.md` (how it maps to the lab chapters), the module(s), and a fixtures file if needed. The `SOLUTION.md` labs still teach the *reasoning*; these modules let you run, break, and test the systems for real.
 

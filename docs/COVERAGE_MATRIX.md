@@ -140,3 +140,25 @@ Each module: deterministic, stdlib-only, seeded, <2s, tested in CI
 git SHA. Curriculum-integrity fixes landed first (Q-AG-14 duplicate →
 Q-AG-17; README/ROADMAP/PROGRESS/AGENTS count reconciliation; four
 missing PROGRESS lab entries).
+
+---
+
+## Round 8 — the 2026-12-23 executable pass
+
+Seven more `labs/code/` modules, same rule as round 7: concept already
+covered as reasoning; the module adds the measured layer. Two were
+genuinely uncovered as *runnable* concepts (eviction, delivery
+semantics); five deepen existing chapter teachings.
+
+| Module | Concept it makes executable | Grounds to |
+|---|---|---|
+| `cache_eviction` | eviction policies + scan resistance | B.4, Q-BR-6 |
+| `leaky_bucket` | shaping vs admission control | 0.4, lab x2 |
+| `delivery_semantics` | at-least-once + idempotency = exactly-once effect | D.4, Q-BR-2 |
+| `dynamic_batching` | the throughput/latency window trade | a4, B.1 |
+| `model_routing` | cost/quality tiered routing | X.4, coding-12 |
+| `load_balancer` | count-vs-work balancing, affinity redistribution | 0.4, Q-BR-3, D.1 |
+| `distributed_lock` | TTL leases, split-brain, fencing tokens | lab d2, D.4 |
+
+Suite 141 → 194 tests; every module deterministic, seeded, artifacted
+with git SHA.

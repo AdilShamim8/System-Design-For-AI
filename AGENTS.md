@@ -25,7 +25,7 @@
 |---|---|---|
 | `chapters/<track>/` | 49 chapters with YAML frontmatter | frontmatter schema validated: unique `chapter_id`, `prerequisites` must resolve, no cycles, `primary_diagram` paths must exist |
 | `labs/<track>/lab-*/` | 33 labs + 3 capstones, each `README.md` + `DATA.md` + `SOLUTION.md` | the anatomy; flagship five also carry REPRO blocks |
-| `labs/code/` | 10 executable modules (recommender, hybrid search, RAG eval, agent, server, agent reliability, durable agent, distkv, rerank, tokenizer) | offline, seeded, <30s, tested in `tests/` |
+| `labs/code/` | 28 executable modules (21 from rounds 1-7 + 7 from round 8: cache_eviction, leaky_bucket, delivery_semantics, dynamic_batching, model_routing, load_balancer, distributed_lock) | offline, seeded, <30s, tested in `tests/` |
 | `interview-prep/` | banks, mocks, coding, decks, one-pagers, process | stable question IDs; mock quartet shape; kernel grading |
 | `case-studies/` | 10 reference architectures | build-view (requirements→deployment), mock-disjoint, evidence tags |
 | `docs/audit/` | benchmark research, repository audit, artifacts | the paper trail for every claim this round made |
