@@ -1,0 +1,30 @@
+{
+ "module": "labs.code.distributed_lock",
+ "git_sha": "9ffa0de",
+ "seed": 20261223,
+ "ttl": 10,
+ "table": [
+  {
+   "mode": "unfenced",
+   "episodes": 40,
+   "acquisitions": 33,
+   "stale_holds": 17,
+   "split_brain_windows": 2,
+   "double_writes": 4,
+   "blocked_by_fencing": 0,
+   "committed_writes": 4
+  },
+  {
+   "mode": "fenced",
+   "episodes": 40,
+   "acquisitions": 33,
+   "stale_holds": 17,
+   "split_brain_windows": 2,
+   "double_writes": 4,
+   "blocked_by_fencing": 2,
+   "committed_writes": 2
+  }
+ ],
+ "reading": "TTL leases alone admit split-brain: the stalled holder still believes it owns the lock and writes with a stale claim; fencing tokens move the defense downstream \u2014 the store rejects the stale token, and the blocked count is the corruption that never happened",
+ "note": "[measured] seeded discrete-event lock simulation; TTL-lease model stated"
+}
