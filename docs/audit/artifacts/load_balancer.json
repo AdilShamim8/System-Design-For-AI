@@ -1,0 +1,71 @@
+{
+ "module": "labs.code.load_balancer",
+ "git_sha": "3c89c3d",
+ "seed": 20261223,
+ "backends": {
+  "b1": 1.0,
+  "b2": 1.0,
+  "b3": 3.0
+ },
+ "mix": "90% short (work 1.0) / 10% long (work 4.0)",
+ "table": [
+  {
+   "policy": "round_robin",
+   "requests": 300,
+   "routed": {
+    "b1": 100,
+    "b2": 100,
+    "b3": 100
+   },
+   "final_depths": {
+    "b1": 45,
+    "b2": 30,
+    "b3": 0
+   },
+   "max_backend_depth": 45,
+   "depth_imbalance": 45.0,
+   "work_per_routed": null
+  },
+  {
+   "policy": "least_conn",
+   "requests": 300,
+   "routed": {
+    "b1": 72,
+    "b2": 64,
+    "b3": 164
+   },
+   "final_depths": {
+    "b1": 3,
+    "b2": 3,
+    "b3": 2
+   },
+   "max_backend_depth": 3,
+   "depth_imbalance": 1.0,
+   "work_per_routed": null
+  },
+  {
+   "policy": "hash",
+   "requests": 300,
+   "routed": {
+    "b1": 122,
+    "b2": 56,
+    "b3": 122
+   },
+   "final_depths": {
+    "b1": 54,
+    "b2": 7,
+    "b3": 1
+   },
+   "max_backend_depth": 54,
+   "depth_imbalance": 27.0,
+   "work_per_routed": null
+  }
+ ],
+ "redistribution": {
+  "clients": 40,
+  "rendezvous_moved": 9,
+  "modulo_moved": 24
+ },
+ "reading": "round-robin balances COUNT not WORK (the 3x backend idles while the 1x backends pile up); least-connections balances work; hash buys client affinity at the price of imbalance but survives failure with minimal client moves (rendezvous) where modulo reshuffles almost everyone",
+ "note": "[measured] seeded discrete-event simulation; backends' capacities are stated parameters"
+}
