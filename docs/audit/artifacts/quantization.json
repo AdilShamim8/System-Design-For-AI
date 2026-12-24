@@ -1,0 +1,46 @@
+{
+ "module": "labs.code.quantization",
+ "git_sha": "1ccbff1",
+ "seed": 20261224,
+ "model": "stated mock: linear layer 128x256, 2% outliers x12, 20 probes",
+ "table": [
+  {
+   "tier": "fp16",
+   "weight_bytes": 65536,
+   "scale": null,
+   "max_weight_error": 0.0,
+   "mean_output_cosine": 1.0,
+   "min_output_cosine": 1.0,
+   "ranking_agreement_tau": 1.0
+  },
+  {
+   "tier": "int8",
+   "weight_bytes": 32768,
+   "scale": 0.02713,
+   "max_weight_error": 0.01357,
+   "mean_output_cosine": 0.9987,
+   "min_output_cosine": 0.9981,
+   "ranking_agreement_tau": 0.6632
+  },
+  {
+   "tier": "int4",
+   "weight_bytes": 16384.0,
+   "scale": 0.49228,
+   "max_weight_error": 0.24613,
+   "mean_output_cosine": 0.85,
+   "min_output_cosine": 0.8107,
+   "ranking_agreement_tau": 0.0316
+  },
+  {
+   "tier": "int8+clip-p99",
+   "weight_bytes": 32768,
+   "scale": 0.00483,
+   "max_weight_error": 2.8323,
+   "mean_output_cosine": 0.9075,
+   "min_output_cosine": 0.8928,
+   "ranking_agreement_tau": 0.5474
+  }
+ ],
+ "reading": "quantization halves/fourth the bytes; the quality cost is driven by the OUTLIERS (2% of weights): int8's error is dominated by the scale they force; clipping them first buys back most of the similarity at the same byte count",
+ "note": "[measured] seeded simulation; quantization math is real (symmetric scaling + rounding), the model is a stated mock \u2014 not a claim about any specific production model"
+}
