@@ -1,0 +1,122 @@
+{
+ "module": "labs.code.kv_cache",
+ "git_sha": "ff14326",
+ "conversation": "3 user turns (40/60/30) + 3 assistant turns (120/200/150)",
+ "table": [
+  {
+   "config": "no_cache",
+   "turns": 6,
+   "total_prefill_tokens": 710,
+   "total_attention_pairs": 863100,
+   "table": [
+    {
+     "turn": 1,
+     "role": "user",
+     "new_tokens": 40,
+     "prefill_tokens_processed": 40,
+     "kept_context": 0,
+     "attention_pairs": 1600
+    },
+    {
+     "turn": 2,
+     "role": "assistant",
+     "new_tokens": 120,
+     "prefill_tokens_processed": 0,
+     "kept_context": 40,
+     "attention_pairs": 38400
+    },
+    {
+     "turn": 3,
+     "role": "user",
+     "new_tokens": 60,
+     "prefill_tokens_processed": 220,
+     "kept_context": 160,
+     "attention_pairs": 83600
+    },
+    {
+     "turn": 4,
+     "role": "assistant",
+     "new_tokens": 200,
+     "prefill_tokens_processed": 0,
+     "kept_context": 220,
+     "attention_pairs": 168000
+    },
+    {
+     "turn": 5,
+     "role": "user",
+     "new_tokens": 30,
+     "prefill_tokens_processed": 450,
+     "kept_context": 420,
+     "attention_pairs": 391500
+    },
+    {
+     "turn": 6,
+     "role": "assistant",
+     "new_tokens": 150,
+     "prefill_tokens_processed": 0,
+     "kept_context": 450,
+     "attention_pairs": 180000
+    }
+   ]
+  },
+  {
+   "config": "cached",
+   "turns": 6,
+   "total_prefill_tokens": 130,
+   "total_attention_pairs": 414700,
+   "table": [
+    {
+     "turn": 1,
+     "role": "user",
+     "new_tokens": 40,
+     "prefill_tokens_processed": 40,
+     "kept_context": 0,
+     "attention_pairs": 1600
+    },
+    {
+     "turn": 2,
+     "role": "assistant",
+     "new_tokens": 120,
+     "prefill_tokens_processed": 0,
+     "kept_context": 40,
+     "attention_pairs": 38400
+    },
+    {
+     "turn": 3,
+     "role": "user",
+     "new_tokens": 60,
+     "prefill_tokens_processed": 60,
+     "kept_context": 160,
+     "attention_pairs": 13200
+    },
+    {
+     "turn": 4,
+     "role": "assistant",
+     "new_tokens": 200,
+     "prefill_tokens_processed": 0,
+     "kept_context": 220,
+     "attention_pairs": 168000
+    },
+    {
+     "turn": 5,
+     "role": "user",
+     "new_tokens": 30,
+     "prefill_tokens_processed": 30,
+     "kept_context": 420,
+     "attention_pairs": 13500
+    },
+    {
+     "turn": 6,
+     "role": "assistant",
+     "new_tokens": 150,
+     "prefill_tokens_processed": 0,
+     "kept_context": 450,
+     "attention_pairs": 180000
+    }
+   ]
+  }
+ ],
+ "compute_ratio_no_cache_over_cache": 2.1,
+ "reading": "without the KV cache the conversation reprocesses its whole history every turn (710 prefill tokens vs 130); the attention-work gap is 2.1x \u2014 the cache turns O(history^2) growth into O(new x kept) per turn, which is why multi-turn chat is affordable at all and why prefix caching is a billing line item on real providers",
+ "note": "[measured] seeded simulation; attention cost model is STATED (per-token linear over kept context), not a claim about any transformer"
+}
