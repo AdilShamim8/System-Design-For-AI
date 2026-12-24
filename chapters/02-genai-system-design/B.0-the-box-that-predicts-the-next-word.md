@@ -140,6 +140,12 @@ You're building a customer support bot. Estimate the monthly cost for 50,000 con
 
 ---
 
+## Run the arithmetic
+
+**RUN** — [`labs/code/kv_cache`](../../labs/code/kv_cache/README.md) makes the prefill/decode asymmetry of this chapter runnable: a 3-turn conversation with no cache reprocesses 710 tokens for 130 tokens of new content (the 2.1× total-work story), while [`labs/code/quantization`](../../labs/code/quantization/README.md) runs the fp16/int8/int4 trade with real quantization math on a stated mock layer — bytes halve, outputs stay nearly identical, and *ranking* gets fragile: the two numbers every eval-vs-cost argument needs.
+
+---
+
 ## References
 
 - **Vaswani, A., et al. (2017), "Attention Is All You Need," NeurIPS 2017.** The transformer paper. arXiv:1706.03762 — https://arxiv.org/abs/1706.03762

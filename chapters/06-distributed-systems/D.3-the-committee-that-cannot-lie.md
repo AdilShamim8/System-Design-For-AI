@@ -90,6 +90,8 @@ You rarely *run* Raft; you rent it. But you should know when you're leaning on i
 
 **DO** — [lab d1](../../labs/track-d/lab-d1/README.md)'s consensus exercise runs a term-based mini-election with three simulated nodes and a partition you control: you'll watch the minority side refuse writes (the correct behavior!) and the returning ex-leader discard its uncommitted entries.
 
+**RUN** — [`labs/code/leader_election`](../../labs/code/leader_election/README.md) is this chapter's full protocol, runnable: a 5-node seeded cluster where the leader dies mid-run — watch the void (the leaderless interval), the split vote retried at a new term, and the successor elected *because voters refuse stale candidates* (the log-up-to-dateness rule this chapter built from D.0's quorum arithmetic). Stale-candidate wins: 0, pinned by test.
+
 **PERFORM** — Q-DS-5 and Q-DS-6 in the [distributed-systems bank](../../interview-prep/07-distributed-systems-questions.md) ask you to narrate a full election and to explain, to a skeptical interviewer, why "just use heartbeats" is not an answer.
 
 **REVIEW** — flashcards [Distributed Systems](../../interview-prep/flashcards/11-distributed-systems.md) drill the terms: term, election timeout, log matching, commit-on-majority, ⌊(N−1)/2⌋.

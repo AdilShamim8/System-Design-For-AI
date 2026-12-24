@@ -201,6 +201,8 @@ The last lever, and the most labor-intensive. This is where you optimize the pro
 
 ---
 
+**RUN THE ARITHMETIC** — the levers of this chapter are runnable: [`labs/code/kv_cache`](../../labs/code/kv_cache/README.md) (the prefix-cache lever: 710 → 130 prefill tokens, the 2.1× work story), [`labs/code/quantization`](../../labs/code/quantization/README.md) (the quantize/self-host lever with its eval gate: cos 0.9987 vs tau 0.663), and [`labs/code/capacity_estimator`](../../labs/code/capacity_estimator/README.md) (the "do the math before the boxes" step this chapter's redesign exercise assumes). The cached-prefix billing line in the tables below is the kv_cache arithmetic at product scale.
+
 ## Analyze — where the $47K came from
 
 Back to our startup. Let's diagnose the $47K bill with real math.

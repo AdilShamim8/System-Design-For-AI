@@ -344,6 +344,8 @@ RAG is a system, not a trick. Treat it as a system, and you'll build something t
 
 ---
 
+**RUN** — [`labs/code/ann_vs_exact`](../../labs/code/ann_vs_exact/README.md) is the vector index's own trade, runnable: the probe dial (recall@10 0.42 → 0.84 → 1.0 as you scan 8% → 50% → 100% of the corpus) behind this chapter's retrieval stage — the knee where production defaults live, and the reason "the index is approximate" is a design decision, not a defect.
+
 ## Explain it back
 
 Close the laptop. Out loud, in your own words:
