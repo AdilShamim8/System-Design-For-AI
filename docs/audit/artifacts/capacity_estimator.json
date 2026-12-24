@@ -1,0 +1,41 @@
+{
+ "module": "labs.code.capacity_estimator",
+ "git_sha": "7264ef0",
+ "table": [
+  {
+   "scenario": "chat_assistant",
+   "spec": "100k DAU x 10 queries/day, 1.5k in + 0.5k out tokens, 1.5x replication",
+   "mean_qps": 11.6,
+   "peak_qps": 34.7,
+   "conv_per_day": 1000000,
+   "tokens_per_day": 2000000000,
+   "storage_per_day_gb": 12.0,
+   "storage_year_gb": 13140.0,
+   "bandwidth_mean_mbps": 0.09,
+   "formulas": "QPS=DAU*actions/86400; peak=3x mean; storage=conv*bytes*replication*growth"
+  },
+  {
+   "scenario": "rag_store",
+   "spec": "10M docs x 500-token chunks, 1536-d float32 embeddings, 2x replication",
+   "chunks": 30000000,
+   "embedding_storage_gb": 368.6,
+   "text_storage_gb": 120.0,
+   "index_total_gb": 586.4,
+   "ram_for_full_index_tb": 0.59,
+   "formulas": "chunks=docs*3; emb=chunks*1536*4B; index=1.2x (stated HNSW-ish overhead)"
+  },
+  {
+   "scenario": "agent_platform",
+   "spec": "5k agents x 20 tool-calls/day, state 50KB + logs 10KB/call, 3x replication",
+   "tool_calls_per_day": 100000,
+   "mean_cps": 1.16,
+   "peak_cps": 3.47,
+   "logs_per_day_gb": 1.0,
+   "state_gb": 0.25,
+   "storage_year_gb": 4383.0,
+   "formulas": "calls=agents*20; storage=(logs*365+state)*replication*growth"
+  }
+ ],
+ "reading": "the three shapes differ completely: chat is QPS/bandwidth-bound with modest storage; the vector store is STORAGE/RAM-bound (index-in-RAM is the design constraint, not QPS); the agent platform is WRITE-throughput-bound (every call logs state). Each shape dictates a different first architectural decision \u2014 which is the point of doing the math before the boxes",
+ "note": "[measured] arithmetic on STATED specs \u2014 real formulas, not real traffic; every derived number prints its formula"
+}
