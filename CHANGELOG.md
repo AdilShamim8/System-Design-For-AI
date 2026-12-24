@@ -1,6 +1,60 @@
 # Change Log
 
 
+## [Mission] — 2026-12-24 final recovery + executable pass (17 commits)
+
+**Baseline `06f3a23` (817) → `834` on remote main.** Phase Zero
+(`docs/audit/RECOVERY_REPORT_2026-12-24.md`): sandbox recycled
+between sessions; state re-established from the remote — clean tree,
+0 unpushed/branches/stashes/PRs, CI green on HEAD, yesterday's 16
+commits fully landed. Gap to the 1,000 milestone: **166 remain**
+(honest number; the verified backlog supported 17 more today).
+
+### Identity remediation (user directive)
+
+All 828 remote commits now authored by AdilShamim8 — the sandbox's
+`Z User` trail (51 commits across three missions, including today's)
+was rewritten to the account identity, **tree hashes verified
+byte-identical before the force-with-lease push** (only author/
+committer fields changed, no content); zero Z User commits remain on
+remote main; CI green on the rewritten HEAD (`3ef6da2`).
+
+### Ten new executable modules (each: run() + tests + README + artifact)
+
+`leader_election` (D.3's Raft runnable: leader dies → void → split
+vote → up-to-date-log successor; stale-candidate wins 0, pinned) ·
+`quantization` (int8: cos 0.9987 with tau 0.663 — similarity vs
+ordering divergence; int4 cliff; clip trade both directions) ·
+`message_queue` (no-DLQ never drains, 213 redeliveries; DLQ-3: full
+13/13 recall, zero false positives) · `db_index` (real B-tree: point
+lookup 3 nodes vs 10,000-row scan; 40% selectivity → 2.5× — the
+planner's crossover) · `kv_cache` (710 → 130 prefill tokens, 2.1×
+work, decode-equal accounting) · `event_ordering` (vector clock 0/0
+exact vs lamport's 150 false-causal = exactly the concurrent count —
+the theorem measured) · `tracing` (critical path re-routes through
+ad_fetch when the cache lands — the masked-optimization story) ·
+`capacity_estimator` (three product shapes, three binding
+constraints) · `ann_vs_exact` (probe dial knee: 84% recall at half
+scan) · `retry_amplification` (naive 1.8× storm buys 85.6% success;
+budget caps amplification at 1.2×; neither dominates — the honest
+three-way trade).
+
+### Interview + experiments + curriculum wiring
+
+coding-15..18 (DLQ policy, quantization gate, probe dial, second-turn
+arithmetic — each names its REPRO module and pins the measured
+numbers in rubrics; bank now 18) · experiment sheets 04-06 in the
+9-field format, with limitations and REPRO commands · RUN lines
+wired into D.3/B.0/B.2/X.4 (every module points back to its chapter;
+no disconnected curriculum).
+
+### Validation
+
+Suite 194 → **275 tests** (81 new); validator green at every commit;
+all 10 modules stdlib-only (per-import audit — no CI dependency
+change); website built, 7/7 routes 200; stats snapshots synced (CI
+drift check clean).
+
 ## [Mission] — 2026-12-23 recovery + executable pass (14 commits)
 
 **Baseline `0a46db2` (801) → today.** First: the recovery analysis
