@@ -1,0 +1,38 @@
+{
+ "module": "labs.code.tracing",
+ "git_sha": "49c3ec3",
+ "seed": 20261224,
+ "table": [
+  {
+   "scenario": "baseline",
+   "total_latency_ms": 44,
+   "span_count": 10,
+   "critical_path": [
+    "request",
+    "retrieval",
+    "render",
+    "template"
+   ],
+   "critical_path_spans": 4,
+   "largest_cp_span": "retrieval",
+   "largest_cp_span_ms": 29
+  },
+  {
+   "scenario": "cache_hit",
+   "total_latency_ms": 32,
+   "span_count": 10,
+   "critical_path": [
+    "request",
+    "ad_fetch",
+    "render",
+    "template"
+   ],
+   "critical_path_spans": 4,
+   "largest_cp_span": "ad_fetch",
+   "largest_cp_span_ms": 17
+  }
+ ],
+ "cache_retrofit_saved_ms": 12,
+ "reading": "the critical path is the latency budget's owner: baseline is set by retrieval (vector scan 24ms), and the cache retrofit saves what the scan cost \u2014 after which the PARALLEL ad_fetch branch owns the path: the optimization 'did nothing' to total latency beyond the cache's own win because the path moved. That invisible branch is the exact debugging story dashboards miss and traces catch",
+ "note": "[measured] synthetic trace with STATED timings (ms) \u2014 the span structure and critical-path algorithm are the lesson; timings are parameters, not a claim about any production service"
+}
