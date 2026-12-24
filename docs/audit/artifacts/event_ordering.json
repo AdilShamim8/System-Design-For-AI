@@ -1,0 +1,30 @@
+{
+ "module": "labs.code.event_ordering",
+ "git_sha": "64b5ab3",
+ "seed": 20261224,
+ "nodes": [
+  "A",
+  "B",
+  "C"
+ ],
+ "events": 30,
+ "pairs": 435,
+ "true_causal_edges": 285,
+ "concurrent_pairs": 150,
+ "table": [
+  {
+   "clock": "lamport (scalar)",
+   "bytes_per_event": 4,
+   "false_causal": 150,
+   "missed_causal": 0
+  },
+  {
+   "clock": "vector (per-node)",
+   "bytes_per_event": 12,
+   "false_causal": 0,
+   "missed_causal": 0
+  }
+ ],
+ "reading": "lamport gives a total order that never MISSES a causal edge but invents comparisons on concurrent events (false-causal count is exactly the concurrent pair count); vectors are exact both ways \u2014 0 false, 0 missed \u2014 at 3x the bytes and O(n) comparison cost. That trade is why real systems send vectors in the payload and why 'the log' (D.4) exists: it IMPOSES the total order lamport only pretends to have",
+ "note": "[measured] seeded simulation; causality ground truth = transitive closure of the generated happens-before edges"
+}
