@@ -1,6 +1,6 @@
 # labs/code/ — The Runnable Flagship Modules
 
-The course's labs are Markdown-guided (README + DATA + SOLUTION). This directory adds the **executable core** (28 modules): small, dependency-light Python modules that make the flagship systems *runnable and testable* — the "testable evidence" layer the mission's Phase 5 asked for. Each module is:
+The course's labs are Markdown-guided (README + DATA + SOLUTION). This directory adds the **executable core** (37 modules): small, dependency-light Python modules that make the flagship systems *runnable and testable* — the "testable evidence" layer the mission's Phase 5 asked for. Each module is:
 
 - **Self-contained** — stdlib + numpy/pandas/sklearn only (all pinned in `labs/requirements.txt`); no network, no paid APIs, seeds fixed.
 - **Tested** — `tests/` (repo root) runs the suite in CI and locally: `python -m pytest tests/ -q`.
@@ -38,6 +38,15 @@ The course's labs are Markdown-guided (README + DATA + SOLUTION). This directory
 | [`model_routing/`](./model_routing/) | x4, coding-12 | tiered routing: $480→$105.92 for −6.2 quality points; cascade==gating with visible difficulty (stated) |
 | [`load_balancer/`](./load_balancer/) | 0.4, Q-BR-3 | heterogeneous cluster: round-robin 45-deep vs least-conn 3-deep (15×); rendezvous vs modulo on failure (13 vs 27 moved) |
 | [`distributed_lock/`](./distributed_lock/) | d2, D.4 | TTL leases + fencing: split-brain double-writes 4 committed (unfenced) vs 2 blocked (fenced) — the token is the contract |
+| [`leader_election/`](./leader_election/) | D.3, Q-BR-8 | runnable Raft: leader dies → void → split vote → up-to-date-log successor; stale candidates never win |
+| [`quantization/`](./quantization/) | B.0, X.4, lab b1 | fp16/int8/int4 + clip-p99: bytes halve, cos 0.9987 but tau 0.663 — eval gates, not cosine |
+| [`message_queue/`](./message_queue/) | Q-BR-2, b7/b8 | poison/retry/DLQ: no-DLQ never drains (213 redeliveries); DLQ-3 full recall 13/13, zero false positives |
+| [`db_index/`](./db_index/) | Q-BR-1, a4 | real B-tree vs scan: point lookup 3 nodes vs 10,000 rows; 40% selectivity → advantage collapses to 2.5× |
+| [`kv_cache/`](./kv_cache/) | B.0, B.2, X.4 | prefill/decode: no-cache reprocesses 710 tokens for 130 new; 2.1× work gap in a 3-turn chat |
+| [`event_ordering/`](./event_ordering/) | D.4, Q-BR-2 | Lamport vs vector clocks: false-causal 150 = concurrent pairs (the theorem); vectors exact 0/0 |
+| [`tracing/`](./tracing/) | X.2, Q-BR-7 | critical path re-routes after cache retrofit — the optimization "that did nothing" because the path moved |
+| [`capacity_estimator/`](./capacity_estimator/) | every bank's step 4 | three shapes bind differently: chat QPS, RAG RAM (0.59 TB index), agents write-throughput |
+| [`ann_vs_exact/`](./ann_vs_exact/) | B.2, Q-B4 | recall dial: nprobe 8 = 84% recall at half the scan — the knee; cells ≈ clusters on clustered data |
 
 Each subdirectory has a `README.md` (how it maps to the lab chapters), the module(s), and a fixtures file if needed. The `SOLUTION.md` labs still teach the *reasoning*; these modules let you run, break, and test the systems for real.
 

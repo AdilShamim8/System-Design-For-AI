@@ -162,3 +162,28 @@ semantics); five deepen existing chapter teachings.
 
 Suite 141 → 194 tests; every module deterministic, seeded, artifacted
 with git SHA.
+
+---
+
+## Round 9 — the 2026-12-24 executable pass
+
+Nine more `labs/code/` modules from the recovery report's H-register
+(topics verified as taught-nowhere-as-runnable). Same rule: concept
+already taught as prose or missing entirely; the module adds the
+measured layer, grounded to existing chapters/questions.
+
+| Module | Concept it makes executable | Grounds to |
+|---|---|---|
+| `leader_election` | Raft election + log replication (the flagship gap H-01) | D.3, diagrams/13 |
+| `quantization` | precision/cost tier + the eval-gate lesson (H-02) | B.0, X.4 |
+| `message_queue` | poison, retry policy, DLQ routing (H-03) | Q-BR-2 |
+| `db_index` | B-tree vs scan, the selectivity ladder (H-04) | Q-BR-1, a4 |
+| `event_ordering` | Lamport/vector clocks, the causality theorem (H-05) | D.4 |
+| `tracing` | span trees, critical path re-routing (H-07) | X.2 |
+| `capacity_estimator` | back-of-envelope across three product shapes (H-08) | banks' step 4 |
+| `ann_vs_exact` | recall@k vs scan cost, the nprobe knee (H-09) | B.2, Q-B4 |
+| `kv_cache` | prefill/decode asymmetry, prefix-cache economics (H-10) | B.0, B.2 |
+
+H-06 (retry amplification) remains open: `timeout_retry` measures the
+retry ladder but no module measures the *amplification* multiplier
+under fan-out — recorded honestly as remaining work.
