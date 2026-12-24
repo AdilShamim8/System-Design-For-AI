@@ -1,0 +1,44 @@
+{
+ "module": "labs.code.db_index",
+ "git_sha": "eeeee7a",
+ "seed": 20261224,
+ "rows": 10000,
+ "btree_order": 64,
+ "tree_depth": 3,
+ "table": [
+  {
+   "query": "point lookup (a real row value)",
+   "rows_matched": 1,
+   "index_nodes_visited": 3,
+   "index_rows_touched": 1,
+   "scan_rows_touched": 10000,
+   "index_advantage": 10000.0
+  },
+  {
+   "query": "range 0.1%",
+   "rows_matched": 8,
+   "index_nodes_visited": 4,
+   "index_rows_touched": 8,
+   "scan_rows_touched": 10000,
+   "index_advantage": 1250.0
+  },
+  {
+   "query": "range 5%",
+   "rows_matched": 493,
+   "index_nodes_visited": 20,
+   "index_rows_touched": 493,
+   "scan_rows_touched": 10000,
+   "index_advantage": 20.3
+  },
+  {
+   "query": "range 40%",
+   "rows_matched": 4064,
+   "index_nodes_visited": 134,
+   "index_rows_touched": 4064,
+   "scan_rows_touched": 10000,
+   "index_advantage": 2.5
+  }
+ ],
+ "reading": "the index pays log-cost: point lookup touches ~depth nodes vs 10,000 scanned rows (a ~40x node advantage and a 10,000-row I/O story); at 40% selectivity the index LOSES \u2014 visiting thousands of tree nodes to reassemble most of the table that a sequential pass reads in order. The crossover is the planner's daily decision",
+ "note": "[measured] seeded in-memory simulation (row-touch and node-visit counters; not disk I/O \u2014 the I/O story is stated, not simulated)"
+}
