@@ -1,0 +1,43 @@
+{
+ "module": "labs.code.message_queue",
+ "git_sha": "113a3f8",
+ "seed": 20261224,
+ "poison_rate": 0.05,
+ "table": [
+  {
+   "config": "no_dlx (infinite retry)",
+   "messages": 300,
+   "good_total": 287,
+   "good_completed": 287,
+   "redeliveries": 213,
+   "dlq_population": 0,
+   "poison_in_dlq": 0,
+   "poison_total": 13,
+   "ticks_used": 500
+  },
+  {
+   "config": "dlq_at_3",
+   "messages": 300,
+   "good_total": 287,
+   "good_completed": 287,
+   "redeliveries": 26,
+   "dlq_population": 13,
+   "poison_in_dlq": 13,
+   "poison_total": 13,
+   "ticks_used": 326
+  },
+  {
+   "config": "dlq_at_1",
+   "messages": 300,
+   "good_total": 287,
+   "good_completed": 287,
+   "redeliveries": 0,
+   "dlq_population": 13,
+   "poison_in_dlq": 13,
+   "poison_total": 13,
+   "ticks_used": 300
+  }
+ ],
+ "reading": "without a DLQ, poison never resolves: 213 redeliveries and the queue still cycling at the loop guard (500 ticks, 13 poison messages in permanent orbit \u2014 FIFO requeue means good traffic still flows, but the queue NEVER drains and the retry load is 8x the DLQ configs); DLQ-at-3 drains in 326 ticks with every poison message captured (13/13, full recall, zero false positives); DLQ-at-1 drains fastest (300 ticks, 0 redeliveries) \u2014 correct on permanent poison but the config that would dead-letter TRANSIENT failures had any existed: the honest table differs only where the workload actually says so",
+ "note": "[measured] seeded discrete-event queue simulation"
+}
