@@ -2,7 +2,7 @@
 
 The consensus chapter teaches Raft with its real terms (term, election
 timeout, log matching) and its diagram
-([diagrams/13-raft.md](../../diagrams/13-raft.md)); this module runs
+(diagrams/13-raft.md (repo root)); this module runs
 the committee so the properties are *observed*, not recited.
 
 ## What it implements
